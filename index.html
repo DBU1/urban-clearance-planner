@@ -1052,6 +1052,46 @@ main .table-wrap{margin:var(--space-2) 0 var(--space-4)}
 body.side-collapsed .tabs button .kbd-n{display:none}
 @media(prefers-reduced-motion:reduce){.pie-svg path,.pie-svg circle.pie-ring,.chart-card svg:not(.pie-svg){animation:none}}
 </style>
+<style id="rtl-css">
+html[dir=rtl] body{font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif}
+html[dir=rtl] #map-svg,html[dir=rtl] .map-wrap,html[dir=rtl] iframe{direction:ltr}
+html[dir=rtl] input[type=url],html[dir=rtl] #url_b,html[dir=rtl] #url_r,html[dir=rtl] #url_e,html[dir=rtl] #url_ro,html[dir=rtl] #url_portal,html[dir=rtl] #ai-key{direction:ltr;text-align:left}
+</style>
+<style id="at-css">
+#tab-attributes .at-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+#tab-attributes .at-bar .seg>button{display:inline-flex;gap:6px;align-items:center;width:auto;margin:0}
+#tab-attributes .at-bar .seg small{opacity:.65}
+#tab-attributes #at-q{flex:1 1 220px;min-width:180px;padding:9px 12px;font-size:14px}
+#tab-attributes .at-size{display:inline-flex;gap:6px;align-items:center;font-size:13px;opacity:.9}
+#tab-attributes .at-size select{width:auto;padding:6px 8px}
+#tab-attributes .at-bar button.alt{width:auto;margin:0}
+#tab-attributes .at-bar button.on{outline:2px solid #d4533a}
+#tab-attributes .at-info{flex:1 1 220px;font-size:13px;opacity:.85}
+#tab-attributes .at-wrap{border:1px solid #606060;border-radius:10px;overflow:auto;max-height:calc(100vh - 330px);min-height:160px;background:#4a4a4a}
+#tab-attributes .at-tbl{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:13px;color:#f0f0f0}
+#tab-attributes .at-tbl th{position:sticky;top:0;z-index:2;background:#3a3a3a;padding:6px 8px;text-align:start;vertical-align:top;border-bottom:1px solid #666;border-inline-end:1px solid #555;font-weight:600;white-space:nowrap}
+#tab-attributes .at-tbl th[data-c]{cursor:pointer;min-width:110px}
+#tab-attributes .at-th{overflow:hidden;text-overflow:ellipsis;max-width:240px;margin-bottom:4px}
+#tab-attributes .at-sort{color:#ff9a7a}
+#tab-attributes .at-f{width:100%;box-sizing:border-box;padding:4px 6px;font-size:12px;margin:0;border-radius:6px}
+#tab-attributes .at-tbl td{padding:5px 8px;border-bottom:1px solid #5a5a5a;border-inline-end:1px solid #545454;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+#tab-attributes .at-tbl td.num,#tab-attributes .at-tbl th.num{text-align:end;font-variant-numeric:tabular-nums}
+#tab-attributes .at-tbl td.plan{background:rgba(212,83,58,.10)}
+#tab-attributes .at-tbl tbody tr:hover td{background:#555}
+#tab-attributes .at-tbl tbody tr.sel td{background:#6a4a40}
+#tab-attributes .at-ck,#tab-attributes .at-z{width:34px;min-width:34px;text-align:center}
+#tab-attributes .at-zoom{width:26px;height:26px;padding:0;margin:0;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
+#tab-attributes .at-zoom:disabled{opacity:.3}
+#tab-attributes .at-empty{padding:24px;text-align:center;opacity:.8}
+#tab-attributes .at-pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 20px;font-size:13px}
+#tab-attributes .at-pager button{width:auto;margin:0}
+#tab-attributes .at-colsmenu{position:relative}
+#tab-attributes .at-colsmenu summary{cursor:pointer;list-style:none;display:inline-block;padding:6px 12px}
+#tab-attributes .at-colslist{position:absolute;z-index:5;top:110%;inset-inline-start:0;min-width:230px;max-height:300px;overflow:auto;background:#3a3a3a;border:1px solid #666;border-radius:10px;padding:8px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#tab-attributes .at-col{display:flex;gap:8px;align-items:center;padding:3px 2px;font-size:13px}
+#tab-attributes .at-col input{width:auto;margin:0}
+html[dir=rtl] #tab-attributes .at-wrap,html[dir=rtl] #tab-attributes .at-f{direction:rtl}
+</style>
 </head>
 <body data-screen="login" cz-shortcut-listen="true">
 <div class="screen" id="screen-login">
@@ -1177,6 +1217,7 @@ body.side-collapsed .tabs button .kbd-n{display:none}
   <div class="tabs" role="tablist" aria-label="Sections">
       <button data-tab="map" title="Map" role="tab" aria-selected="true" class="on" tabindex="0"><svg class="ni" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg><span class="lbl">Map</span><span class="kbd-n" aria-hidden="true">1</span></button>
       <button data-tab="tasks" title="Tasks" role="tab" aria-selected="false" class="" tabindex="-1"><svg class="ni" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"></path></svg><span class="lbl">Tasks</span><span class="kbd-n" aria-hidden="true">2</span></button>
+      <button data-tab="attributes" title="Attribute table" role="tab" aria-selected="false" class="" tabindex="-1"><svg class="ni" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"></rect><path d="M3.5 10h17M3.5 15h17M9.5 4.5v15"></path></svg><span class="lbl">Attribute table</span><span class="kbd-n" aria-hidden="true">3</span></button>
       <button data-tab="sequence" title="Schedule" role="tab" aria-selected="false" class="" tabindex="-1"><svg class="ni" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M9 12h11M6 18h8"></path></svg><span class="lbl">Schedule</span><span class="kbd-n" aria-hidden="true">3</span></button>
       <button data-tab="charts" title="Charts" role="tab" aria-selected="false" class="" tabindex="-1"><svg class="ni" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"></path></svg><span class="lbl">Charts</span><span class="kbd-n" aria-hidden="true">4</span></button>
       <button data-tab="contamination" title="Contamination" role="tab" aria-selected="false" class="" tabindex="-1"><svg class="ni" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg><span class="lbl">Contamination</span><span class="kbd-n" aria-hidden="true">5</span></button>
@@ -1225,7 +1266,7 @@ body.side-collapsed .tabs button .kbd-n{display:none}
   <div class="side-spacer"></div>
   <div class="side-actions">
     <button id="load_arc" class="alt" title="Reload from ArcGIS"><svg class="ni" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg><span class="lbl">Reload from ArcGIS</span></button>
-    <button id="exp_csv" class="alt" title="Export tasks (CSV)"><svg class="ni" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg><span class="lbl">Export tasks (CSV)</span></button>
+    <button id="exp_csv" class="alt" title="Export tasks (CSV)"><svg class="ni" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg><span class="lbl">Export</span></button>
     <button id="side_ai" class="alt" title="AI Analyst"><svg class="ni" viewBox="0 0 100 100" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"></path></svg><span class="lbl">AI Analyst</span></button>
   </div>
   <div id="status" role="status" class="">Ready.</div>
@@ -1254,6 +1295,7 @@ body.side-collapsed .tabs button .kbd-n{display:none}
     <div id="taskq-summary" style="font-size:var(--fs-md);color:var(--mute);margin-bottom:14px"></div>
     <div id="taskq-results"><div class="empty">No tasks yet. Use "Reload from ArcGIS" in the left panel.</div></div>
   </section>
+  <section id="tab-attributes" hidden=""></section>
   <section id="tab-sequence" hidden=""></section>
   <section id="tab-charts" hidden=""></section>
   <section id="tab-contamination" hidden=""></section>
@@ -1509,7 +1551,7 @@ async function q(url,p){
   let d;
   try{const t0=performance.now();const r=await fetch(target);if(!r.ok)throw new Error('HTTP '+r.status);d=await r.json();if(NETLOG)NETLOG('GET '+logPath(u)+'   '+r.status+'   '+Math.round(performance.now()-t0)+' ms'+(d&&d.features?'   '+d.features.length+' features':'')+(d&&d.objectIds?'   '+d.objectIds.length+' ids':''),'ok');}
   catch(e){if(NETLOG)NETLOG('GET '+logPath(u)+'   FAILED   '+e.message,'err');const hint=PX?'':' This is likely CORS. Open through serve.py.';throw new Error('Network: '+e.message+hint);}
-  if(d.error&&(d.error.code===498||d.error.code===499)){const had=TOKEN;if(had)logOut();throw new Error(had?'Session expired. Please sign in again.':'This layer is private. Please sign in.')}
+  if(d.error&&(d.error.code===498||d.error.code===499)){const had=TOKEN;if(had){if(typeof MODEL!=='undefined'&&MODEL)showReauth('Your session has expired. Enter your password to continue. Your data is kept.');else logOut();}throw new Error(had?'Session expired. Please sign in again.':'This layer is private. Please sign in.')}
   if(d.error)throw new Error(d.error.message+(d.error.details&&d.error.details.length?' '+d.error.details.join(' '):''));
   return d;
 }
@@ -1541,7 +1583,7 @@ async function normalizeLayerUrl(url){
   if(/\/FeatureServer\/\d+$/i.test(url))return url;
   if(!/\/FeatureServer$/i.test(url))throw new Error('URL must be a FeatureServer service or layer.');
   let meta;
-  try{meta=await q(url,{f:'json'});}
+  try{meta=await jget(url,{f:'json'});}
   catch(e){if(/private|sign in/i.test(e.message))throw new Error('This service is private. Please sign in and try again.');throw e;}
   if(meta.fields&&!meta.layers)return url+'/0';
   const cands=(meta.layers||[]).filter(l=>l.type==='Feature Layer'&&l.geometryType);
@@ -1563,7 +1605,108 @@ function arcgisToGeoJSONFeature(af,geomType){
   if((geomType==='esriGeometryPoint'||geomType==='esriGeometryMultipoint')&&g.x!=null&&g.y!=null)return{type:'Feature',properties:p,geometry:{type:'Point',coordinates:[g.x,g.y,g.z||0]}};
   return{type:'Feature',properties:p,geometry:null};
 }
+
+/* ---------- ArcGIS Maps SDK for JavaScript integration ---------- */
+let ESRI=null,ESRI_P=null;
+const ESRI_VER='4.34';
+function loadEsriSdk(){
+  if(ESRI_P)return ESRI_P;
+  ESRI_P=new Promise(res=>{
+    const to=setTimeout(()=>res(null),20000);
+    const sc=document.createElement('script');
+    sc.src='https://js.arcgis.com/'+ESRI_VER+'/';
+    sc.onerror=()=>{clearTimeout(to);console.warn('ArcGIS Maps SDK failed to load');res(null);};
+    sc.onload=()=>{
+      try{
+        window.require(['esri/config','esri/identity/IdentityManager','esri/layers/FeatureLayer','esri/request','esri/geometry/geometryEngine','esri/geometry/Polygon','esri/geometry/Polyline'],(cfg,id,FL,req,ge,Polygon,Polyline)=>{
+          clearTimeout(to);ESRI={cfg,id,FL,req,ge,Polygon,Polyline};res(ESRI);
+        });
+      }catch(e){clearTimeout(to);console.warn('ArcGIS SDK init failed',e);res(null);}
+    };
+    document.head.appendChild(sc);
+  });
+  return ESRI_P;
+}
+function esriRegister(serverUrl){
+  if(!ESRI||!TOKEN)return;
+  try{ESRI.id.registerToken({server:serverUrl,token:TOKEN,ssl:true,expires:Date.now()+55*60*1000,userId:CURRENT_USER&&CURRENT_USER.username||undefined});}
+  catch(e){console.warn('registerToken failed',e);}
+}
+function esriRegisterFor(url){
+  const m=String(url).match(/^(.*?\/rest\/services)/i);
+  esriRegister(m?m[1]:new URL(url).origin);
+  try{esriRegister(portalFromConfig()+'/sharing/rest');}catch(e){}
+}
+function sdkLog(url,path,ms,extra){
+  if(!NETLOG)return;
+  try{NETLOG('GET '+logPath(new URL(url+path))+'   200   '+Math.round(ms)+' ms'+(extra?'   '+extra:''),'ok');}catch(e){}
+}
+async function jget(url,params){
+  if(!ESRI)return q(url,params);
+  esriRegisterFor(url);
+  const t0=performance.now();
+  try{
+    const r=await ESRI.req(url,{query:params,responseType:'json'});
+    if(NETLOG){const u=new URL(url);for(const k in params)u.searchParams.set(k,params[k]);NETLOG('GET '+logPath(u)+'   200   '+Math.round(performance.now()-t0)+' ms','ok');}
+    return r.data;
+  }catch(e){
+    throw new Error(e&&e.message?e.message:'Request failed');
+  }
+}
+const SDK_GEOM={polygon:'esriGeometryPolygon',polyline:'esriGeometryPolyline',point:'esriGeometryPoint',multipoint:'esriGeometryMultipoint'};
+async function fetchLayerSdk(url,onP){
+  onP=onP||function(){};
+  onP({stage:'connect'});
+  url=await normalizeLayerUrl(url);
+  esriRegisterFor(url);
+  let t=performance.now();
+  const layer=new ESRI.FL({url,outFields:['*']});
+  await layer.load();
+  sdkLog(url,'?f=json',performance.now()-t);
+  const meta={
+    name:(layer.sourceJSON&&layer.sourceJSON.name)||layer.title||'Layer',
+    fields:layer.fields.map(f=>f.toJSON()),
+    geometryType:SDK_GEOM[layer.geometryType]||'',
+    hasZ:!!layer.hasZ,
+    capabilities:(layer.sourceJSON&&layer.sourceJSON.capabilities)||''
+  };
+  if(!meta.fields.length)throw new Error('Not a valid layer: '+url);
+  meta.oidField=layer.objectIdField||(meta.fields.find(f=>f.type==='esriFieldTypeOID')||{}).name;
+  meta.geomType=meta.geometryType;
+  meta.canEdit=/Editing/i.test(meta.capabilities||'');
+  status('Reading '+meta.name+'...');
+  onP({stage:'meta',name:meta.name,geom:meta.geomType,fields:meta.fields.length});
+  t=performance.now();
+  const ids=await layer.queryObjectIds({where:'1=1'});
+  sdkLog(url,'/query?returnIdsOnly=true',performance.now()-t,ids.length+' ids');
+  onP({stage:'count',total:ids.length});
+  const features=[];
+  for(let i=0;i<ids.length;i+=300){
+    const chunk=ids.slice(i,i+300);
+    t=performance.now();
+    const fs=await layer.queryFeatures({objectIds:chunk,outFields:['*'],returnGeometry:true,returnZ:meta.hasZ,returnM:false,outSpatialReference:{wkid:4326},geometryPrecision:6});
+    sdkLog(url,'/query?objectIds=['+chunk.length+']',performance.now()-t,fs.features.length+' features');
+    for(const g of fs.features)features.push({attributes:g.attributes||{},geometry:g.geometry?g.geometry.toJSON():null});
+    status('Fetched '+features.length+' of '+ids.length+' from '+meta.name);
+    onP({stage:'fetch',done:features.length,total:ids.length});
+  }
+  try{layer.destroy&&layer.destroy();}catch(e){}
+  onP({stage:'done',count:features.length});
+  return {url,meta,features};
+}
 async function fetchLayer(url,onP){
+  if(!ESRI)await loadEsriSdk();
+  if(ESRI){
+    try{return await fetchLayerSdk(url,onP);}
+    catch(e){
+      if(/session expired|sign in/i.test(e.message))throw e;
+      console.warn('SDK load failed, falling back to REST:',e);
+      if(NETLOG)NETLOG('ArcGIS Maps SDK error ('+e.message+'). Retrying with REST.','err');
+    }
+  }
+  return fetchLayerRest(url,onP);
+}
+async function fetchLayerRest(url,onP){
   onP=onP||function(){};
   onP({stage:'connect'});
   url=await normalizeLayerUrl(url);
@@ -1678,6 +1821,7 @@ async function loadFromArcGIS(){
   const t0=performance.now();
   wlog('Starting load from '+urlShort(portalFromConfig()).split('/')[0]);
   wlog('Signed in as '+((CURRENT_USER&&(CURRENT_USER.fullName||CURRENT_USER.username))||'user')+'. Token valid for 60 minutes.');
+  wlog(ESRI?'Using ArcGIS Maps SDK for JavaScript '+ESRI_VER+' (FeatureLayer queries)':'ArcGIS Maps SDK unavailable, using REST fallback','lg-sec');
   wlog('Reading '+SRC.length+' layers in parallel: '+SRC.map(c=>c.label).join(', '),'lg-sec');
   const fetched={},layerUrls={},metas={};
   try{
@@ -1710,9 +1854,17 @@ async function loadFromArcGIS(){
   for(const c of SRC)layers[c.key]={type:'FeatureCollection',features:fetched[c.key].features.map(af=>arcgisToGeoJSONFeature(af,fetched[c.key].meta.geomType))};
   wlog('Converting ArcGIS features to GeoJSON (polygons, lines, points)','lg-sec');
   wlog('Building task model...','lg-sec');
+  window.LIVE_URLS=layerUrls;
   const ok=await ingest(layers,{kind:'arcgis',fetched,layerUrls,metas,t0});
   NETLOG=null;
   if(!ok){stepSet(2,'err','Could not build the task model. See the browser console.');wlog('Task model failed','err');await logDrain();LOADING=false;cmdState('err','Task model failed',CMD_N+' requests');$('w-load').disabled=false;$('w-load').textContent='Try again';return;}
+  if(ESRI&&ESRI.ge){try{
+    const gv=await verifyGeometry();
+    if(gv){
+      wlog('ArcGIS geometry check: '+gv.agree+' of '+gv.pairs+' rubble and road pairs agree with the planner'+(gv.diff.length?' ('+gv.diff.length+' differ, see Data issues)':''),gv.diff.length?'':'ok');
+      if(gv.diff.length)MODEL.issues.push({level:'warn',msg:'ArcGIS geometry check: '+gv.diff.length+' rubble and road pairs differ from the planner. First: '+gv.diff[0].rubble+' and '+gv.diff[0].road+'.'});
+    }
+  }catch(e){console.warn('Geometry check failed',e);}}
   const deps=TASKS.reduce((a,t)=>a+t.blocked_by.length,0);
   stepSet(2,'done',TASKS.length+' tasks, '+deps+' dependencies');
   stepSet(3,'done','estimated completion '+fmt(SCHEDULE.makespan)+' h with the current elements');
@@ -1726,7 +1878,18 @@ async function loadFromArcGIS(){
 }
 const ROLE_LABELS={org_admin:'Administrator',org_publisher:'Publisher',org_user:'User'};
 function roleLabel(r){return ROLE_LABELS[r]||r;}
+function plainError(m){
+  m=String(m||'');
+  if(/failed to fetch|network|cors/i.test(m))return 'Cannot reach the portal. Check your internet connection and the Portal URL in Connection settings. If you opened this file by double-clicking it, start it through serve.py instead.';
+  if(/invalid (username|credentials|password)|incorrect|unable to generate token/i.test(m))return 'The username or password is not correct.';
+  if(/HTTP 5\d\d/.test(m))return 'The portal had a problem. Please try again in a minute.';
+  if(/HTTP 404/.test(m))return 'The portal address looks wrong. Check the Portal URL in Connection settings.';
+  if(/different sign in method/i.test(m))return 'This portal uses a different sign-in method. Check the Portal URL in Connection settings.';
+  return m;
+}
 function showLoginError(main,detail){
+  const raw=main+' '+(detail||''),mapped=plainError(raw);
+  if(mapped!==raw){detail=detail||(main!==mapped?main:'');main=mapped;}
   const m=$('loginMsg');
   m.innerHTML=esc(main)+(detail?`<small>${esc(detail)}</small>`:'');
   m.hidden=false;
@@ -1742,9 +1905,10 @@ async function signIn(){
   try{
     const form=new URLSearchParams();
     form.set('username',u);form.set('password',w);
-    form.set('client',PX?'referer':'requestip');
+    await loadEsriSdk();
+    form.set('client',PX&&!ESRI?'referer':'requestip');
     form.set('expiration','60');form.set('f','json');
-    if(PX)form.set('referer',REF);
+    if(PX&&!ESRI)form.set('referer',REF);
     let d;
     try{d=await postQ(tokenUrl,form);}
     catch(postErr){showLoginError('Sign in failed.',postErr.message);status('Sign in failed.',1);return;}
@@ -1759,7 +1923,8 @@ async function signIn(){
       status('Sign in failed.',1);return;
     }
     if(!d.token){showLoginError('No token returned.','Endpoint: '+tokenUrl);status('Sign in failed.',1);return;}
-    TOKEN=d.token;
+    TOKEN=d.token;startSession(d,u);
+    if(ESRI)esriRegister(portal+'/sharing/rest');
     try{
       const self=await q(portal+'/sharing/rest/community/self',{f:'json'});
       if(self.error)throw new Error(self.error.message);
@@ -1782,7 +1947,52 @@ async function signIn(){
     status('Sign in failed.',1);
   }finally{$('si').disabled=false;$('si').textContent='Sign in';}
 }
+let TOKEN_EXP=0,SESSION_USER='',SESS_T=0;
+async function requestToken(u,w){
+  const form=new URLSearchParams();
+  form.set('username',u);form.set('password',w);
+  form.set('client',PX&&!ESRI?'referer':'requestip');form.set('expiration','60');form.set('f','json');
+  if(PX&&!ESRI)form.set('referer',REF);
+  return postQ(portalFromConfig()+'/sharing/rest/generateToken',form);
+}
+function startSession(d,u){
+  SESSION_USER=u;TOKEN_EXP=d.expires||Date.now()+55*60*1000;
+  clearInterval(SESS_T);SESS_T=setInterval(sessionTick,20000);hideReauth();
+}
+function sessionTick(){
+  if(!TOKEN)return;
+  const left=TOKEN_EXP-Date.now();
+  if(left<=0)showReauth('Your session has expired. Enter your password to continue. Your data is kept.');
+  else if(left<5*60*1000)showReauth('Your session ends in '+Math.max(1,Math.ceil(left/60000))+' min. Enter your password to extend it.');
+}
+function showReauth(msg){
+  let b=$('reauth');
+  if(!b){
+    b=document.createElement('div');b.id='reauth';b.setAttribute('role','alert');
+    b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#1f1f1e;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:14px Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4)';
+    b.innerHTML='<span id="reauth-msg" style="flex:1 1 260px"></span><input id="reauth-pw" type="password" placeholder="Password" autocomplete="new-password" style="padding:8px 10px;border-radius:8px;border:1px solid #888;min-width:160px"><button id="reauth-go" class="dark" style="padding:8px 14px">Extend session</button><span id="reauth-err" style="color:#ff9a8a;flex-basis:100%" hidden></span>';
+    document.body.appendChild(b);
+    $('reauth-go').onclick=reauth;
+    $('reauth-pw').onkeydown=e=>{if(e.key==='Enter')reauth();};
+  }
+  $('reauth-msg').textContent=msg;b.hidden=false;
+}
+function hideReauth(){const b=$('reauth');if(b){b.hidden=true;$('reauth-pw').value='';$('reauth-err').hidden=true;}}
+async function reauth(){
+  const w=$('reauth-pw').value,err=$('reauth-err'),go=$('reauth-go');
+  err.hidden=true;if(!w||!SESSION_USER){err.textContent='Please enter your password.';err.hidden=false;return;}
+  const old=TOKEN;go.disabled=true;TOKEN='';
+  try{
+    const d=await requestToken(SESSION_USER,w);
+    if(d.error||!d.token)throw new Error(plainError(d.error&&d.error.message||'Invalid credentials'));
+    TOKEN=d.token;startSession(d,SESSION_USER);
+    if(ESRI){esriRegister(portalFromConfig()+'/sharing/rest');if(window.LIVE_URLS)for(const k in window.LIVE_URLS)esriRegisterFor(window.LIVE_URLS[k]);}
+    status('Session extended.');
+  }catch(e){TOKEN=old;err.textContent=plainError(e.message);err.hidden=false;}
+  finally{go.disabled=false;}
+}
 function logOut(){
+  clearInterval(SESS_T);TOKEN_EXP=0;SESSION_USER='';hideReauth();
   resetAll();
   showScreen('login');
   status('Signed out. Everything was cleared.');
@@ -2665,8 +2875,8 @@ function esriFrameMain(){
   var EM=window.EM={ready:false};
   function fail(m){document.getElementById('v').innerHTML='<div style="color:#f0f0f0;font:14px/1.5 Arial,sans-serif;padding:24px">'+m+'</div>';}
   if(typeof window.require!=='function'){fail('The ArcGIS Maps SDK could not be loaded. Check your internet connection and reload.');return;}
-  window.require(['esri/Map','esri/views/MapView','esri/views/SceneView','esri/Basemap','esri/layers/TileLayer','esri/layers/GraphicsLayer','esri/Graphic','esri/geometry/Extent','esri/widgets/Home','esri/widgets/Compass','esri/widgets/ScaleBar','esri/widgets/Expand','esri/widgets/Fullscreen','esri/widgets/NavigationToggle','esri/widgets/BasemapGallery','esri/widgets/BasemapGallery/support/LocalBasemapsSource','esri/widgets/LayerList','esri/widgets/Search','esri/widgets/CoordinateConversion','esri/widgets/Slice','esri/widgets/DistanceMeasurement2D','esri/widgets/AreaMeasurement2D','esri/widgets/ElevationProfile','esri/widgets/LineOfSight','esri/widgets/DirectLineMeasurement3D','esri/widgets/AreaMeasurement3D','esri/widgets/Daylight','esri/widgets/Weather','esri/core/reactiveUtils'],
-  function(EsriMap,MapView,SceneView,Basemap,TileLayer,GraphicsLayer,Graphic,Extent,Home,Compass,ScaleBar,Expand,Fullscreen,NavigationToggle,BasemapGallery,LocalBasemapsSource,LayerList,Search,CoordinateConversion,Slice,DistanceMeasurement2D,AreaMeasurement2D,ElevationProfile,LineOfSight,DirectLineMeasurement3D,AreaMeasurement3D,Daylight,Weather,reactiveUtils){
+  window.require(['esri/Map','esri/views/MapView','esri/views/SceneView','esri/Basemap','esri/layers/TileLayer','esri/layers/GraphicsLayer','esri/Graphic','esri/geometry/Extent','esri/widgets/Home','esri/widgets/Compass','esri/widgets/ScaleBar','esri/widgets/Expand','esri/widgets/Fullscreen','esri/widgets/NavigationToggle','esri/widgets/BasemapGallery','esri/widgets/BasemapGallery/support/LocalBasemapsSource','esri/widgets/LayerList','esri/widgets/Search','esri/widgets/CoordinateConversion','esri/widgets/Slice','esri/widgets/DistanceMeasurement2D','esri/widgets/AreaMeasurement2D','esri/widgets/ElevationProfile','esri/widgets/LineOfSight','esri/widgets/DirectLineMeasurement3D','esri/widgets/AreaMeasurement3D','esri/widgets/Daylight','esri/widgets/Weather','esri/core/reactiveUtils','esri/layers/FeatureLayer'],
+  function(EsriMap,MapView,SceneView,Basemap,TileLayer,GraphicsLayer,Graphic,Extent,Home,Compass,ScaleBar,Expand,Fullscreen,NavigationToggle,BasemapGallery,LocalBasemapsSource,LayerList,Search,CoordinateConversion,Slice,DistanceMeasurement2D,AreaMeasurement2D,ElevationProfile,LineOfSight,DirectLineMeasurement3D,AreaMeasurement3D,Daylight,Weather,reactiveUtils,FeatureLayer){
     var SVC='https://services.arcgisonline.com/ArcGIS/rest/services/';
     var TH='https://js.arcgis.com/4.34/esri/images/basemap/';
     var PLAIN='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="133"><rect width="200" height="133" fill="#3a3a3a"/></svg>');
@@ -2702,7 +2912,16 @@ function esriFrameMain(){
     function mkMap(){
       var L={};ORDER.forEach(function(p){L[p[0]]=new GraphicsLayer({id:'g-'+p[0],title:p[1],listMode:'show'});});
       var bases=mkBases();
-      return {bases:bases,L:L,map:new EsriMap({basemap:bases[state.base]||bases.sat,ground:'world-elevation',layers:ORDER.map(function(p){return L[p[0]];})})};
+      var live=[];
+      try{
+        var LU=(window.parent&&window.parent.LIVE_URLS)||{};
+        [['buildings','Building levels'],['rubble','Rubble fields'],['eod','EO items'],['roads','Road segments']].forEach(function(p){
+          if(!LU[p[0]])return;
+          live.push(new FeatureLayer({url:LU[p[0]],id:'live-'+p[0],title:'Live: '+p[1],visible:false,outFields:['*'],popupEnabled:true,listMode:'show'}));
+        });
+      }catch(e){console.warn('Live layers unavailable',e);}
+      var all=ORDER.map(function(p){return L[p[0]];}).concat(live);
+      return {bases:bases,L:L,live:live,map:new EsriMap({basemap:bases[state.base]||bases.sat,ground:'world-elevation',layers:all})};
     }
     function closeRing(r){var a=r[0],b=r[r.length-1];if(a[0]!==b[0]||a[1]!==b[1]){r=r.slice();r.push([a[0],a[1]]);}return r;}
     function orient(r){var s=0;for(var i=0;i<r.length-1;i++)s+=(r[i+1][0]-r[i][0])*(r[i+1][1]+r[i][1]);return s>0?r:r.slice().reverse();}
@@ -2800,6 +3019,31 @@ function esriFrameMain(){
       var ui=v.ui;
       var srch=new Search({view:v});
       ui.add(new Expand({view:v,content:srch,expandIcon:'search',expandTooltip:'Search',group:'tr'}),'top-right');
+      try{
+        var liveLyrs=(M&&M.map&&M.map.layers?M.map.layers.toArray():[]).filter(function(l){return /^live-/.test(l.id||'');});
+        if(liveLyrs.length){
+          var fb=document.createElement('div');fb.className='esri-widget';
+          fb.style.cssText='padding:12px;width:290px;font:13px/1.4 Arial,sans-serif;color:#f0f0f0;background:#3a3a3a';
+          var fh=document.createElement('div');fh.textContent='Filter live layers (runs on the server)';fh.style.cssText='font-weight:700;margin-bottom:8px';
+          var fs=document.createElement('select');fs.style.cssText='width:100%;margin-bottom:6px';
+          liveLyrs.forEach(function(l){var o=document.createElement('option');o.value=l.id;o.textContent=l.title;fs.appendChild(o);});
+          var fi=document.createElement('input');fi.type='text';fi.placeholder="SQL where, e.g. damage = 'Destroyed'";fi.style.cssText='width:100%;box-sizing:border-box;margin-bottom:6px';
+          var fm=document.createElement('div');fm.style.cssText='font-size:12px;min-height:16px;margin-bottom:6px';
+          var fa=document.createElement('button');fa.textContent='Apply';fa.style.cssText='margin-right:6px';
+          var fc=document.createElement('button');fc.textContent='Clear';
+          function cur(){return M.map.findLayerById(fs.value);}
+          fa.onclick=function(){
+            var l=cur(),w=fi.value.trim()||'1=1';fm.style.color='#ddd';fm.textContent='Checking...';
+            l.queryFeatureCount({where:w}).then(function(n){
+              l.definitionExpression=w==='1=1'?null:w;l.visible=true;
+              fm.textContent=n+' feature'+(n===1?'':'s')+' match.';
+            }).catch(function(e){fm.style.color='#ff9a8a';fm.textContent='Invalid filter: '+((e&&e.message)||'error');});
+          };
+          fc.onclick=function(){var l=cur();fi.value='';l.definitionExpression=null;fm.style.color='#ddd';fm.textContent='Filter cleared.';};
+          [fh,fs,fi,fm,fa,fc].forEach(function(n){fb.appendChild(n);});
+          ui.add(new Expand({view:v,content:fb,expandIcon:'filter',expandTooltip:'Filter live layers',group:'tr'}),'top-right');
+        }
+      }catch(e){console.warn('Filter widget failed',e);}
       var gal=new BasemapGallery({view:v});
       ui.add(new Expand({view:v,content:gal,expandIcon:'basemap',expandTooltip:'Basemap',group:'tr'}),'top-right');
       var ll=new LayerList({
@@ -2942,6 +3186,24 @@ function esriFrameMain(){
     EM.getState=function(){
       var v=state.mode==='3d'&&v3?v3:v2;
       try{return {mode:state.mode,base:state.base,center:[v.center.longitude,v.center.latitude],scale:v.scale};}catch(e){return null;}
+    };
+    EM.zoomTo=function(b,geoms){
+      var v=state.mode==='3d'&&v3?v3:v2,M=state.mode==='3d'&&M3?M3:M2;
+      var dx=Math.max((b[2]-b[0])*0.6,0.0004),dy=Math.max((b[3]-b[1])*0.6,0.0004);
+      v.goTo({target:new Extent({xmin:b[0]-dx,ymin:b[1]-dy,xmax:b[2]+dx,ymax:b[3]+dy,spatialReference:{wkid:4326}})},{duration:600}).catch(function(){});
+      try{
+        [M2,M3].forEach(function(MM){
+          if(!MM)return;
+          if(!MM.sel){MM.sel=new GraphicsLayer({id:'g-sel',listMode:'hide'});MM.map.add(MM.sel);}
+          MM.sel.removeAll();
+          (geoms||[]).forEach(function(g){
+            var sym=g.rings?{type:'simple-fill',color:[0,229,255,0.15],outline:{color:[0,229,255,1],width:3}}
+              :g.paths?{type:'simple-line',color:[0,229,255,1],width:5}
+              :{type:'simple-marker',color:[0,229,255,0.4],size:18,outline:{color:[0,229,255,1],width:3}};
+            MM.sel.add(new Graphic({geometry:geometry(g),symbol:sym}));
+          });
+        });
+      }catch(e){console.warn('highlight failed',e);}
     };
     EM.ready=true;
   });
@@ -3968,6 +4230,7 @@ function renderAll(){
   const fns=[
     ['renderKPIs',renderKPIs],
     ['renderTasks',renderTasks],
+    ['renderAttributes',renderAttributes],
     ['renderSequence',renderSequence],
     ['renderCharts',renderCharts],
     ['renderContamination',renderContamination],
@@ -3980,7 +4243,7 @@ function renderAll(){
     catch(e){console.error('Render function '+name+' failed:',e);}
   }
 }
-$('si').onclick=signIn;
+$('si').onclick=signIn;loadEsriSdk();
 $('usr').onkeydown=e=>{if(e.key==='Enter')signIn();};
 $('pwd').onkeydown=e=>{if(e.key==='Enter')signIn();};
 $('so').onclick=logOut;
@@ -3996,7 +4259,7 @@ $('rescore').onclick=()=>{
   status('Regenerated. '+TASKS.length+' tasks with new IDs.');
 };
 const tabScrollPositions={};
-const TAB_ORDER=['map','tasks','sequence','charts','contamination','decisions','quality','method'];
+const TAB_ORDER=['map','tasks','attributes','sequence','charts','contamination','decisions','quality','method'];
 let currentTab=TAB_ORDER[0];
 const mainEl=document.querySelector('main');
 function goTab(name,reset){
@@ -4013,6 +4276,7 @@ function goTab(name,reset){
   if(name==='map'&&MODEL)setTimeout(()=>{applyViewBox();fixLeaflet();},20);
 }
 document.querySelectorAll('.tabs button').forEach((b,i)=>{
+  const kn=b.querySelector('.kbd-n');if(kn)kn.textContent=String(i+1);
   b.onclick=()=>goTab(b.dataset.tab);
   b.setAttribute('role','tab');
   if(!b.querySelector('.kbd-n')){const n=document.createElement('span');n.className='kbd-n';n.textContent=String(i+1);n.setAttribute('aria-hidden','true');b.appendChild(n);}
@@ -4028,7 +4292,7 @@ document.querySelector('.tabs').addEventListener('keydown',e=>{
 document.addEventListener('keydown',e=>{
   if(document.body.dataset.screen!=='app'||e.ctrlKey||e.metaKey||e.altKey)return;
   if(document.activeElement&&/input|textarea|select/i.test(document.activeElement.tagName))return;
-  if(/^[1-8]$/.test(e.key)){goTab(TAB_ORDER[+e.key-1],true);e.preventDefault();}
+  if(/^[1-9]$/.test(e.key)){goTab(TAB_ORDER[+e.key-1],true);e.preventDefault();}
 });
 goTab(TAB_ORDER[0],true);
 
@@ -4093,7 +4357,487 @@ function exportCSV(){
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   status('Exported '+TASKS.length+' tasks.');
 }
-$('exp_csv').onclick=exportCSV;
+
+/* ---------- ArcGIS geometry check ---------- */
+async function verifyGeometry(){
+  if(!ESRI||!ESRI.ge||!MODEL)return null;
+  const sr={wkid:4326};
+  const closeR=r=>{const a=r[0],b=r[r.length-1];return(a[0]===b[0]&&a[1]===b[1])?r:r.concat([[a[0],a[1]]]);};
+  const roads=MODEL.roads.filter(r=>r.coords&&r.coords.length>1).map(r=>({r,bb:bboxOf(r.coords),g:new ESRI.Polyline({paths:[r.coords],spatialReference:sr})}));
+  let pairs=0,agree=0,n=0;const diff=[];
+  for(const ru of MODEL.rubble.values()){
+    if(!ru.rings||!ru.rings.length)continue;
+    const bb=bboxOf(ru.rings.flat());
+    let poly;try{poly=new ESRI.Polygon({rings:ru.rings.filter(r=>r&&r.length>=3).map(closeR),spatialReference:sr});}catch(e){continue;}
+    for(const o of roads){
+      if(!bboxOverlap(bb,o.bb))continue;
+      let hit;try{hit=ESRI.ge.intersects(poly,o.g);}catch(e){continue;}
+      pairs++;
+      const mine=(ru.blocks_roads||[]).includes(o.r.road_id);
+      if(hit===mine)agree++;else diff.push({rubble:ru.rubble_id,road:o.r.road_id,esri:hit,planner:mine});
+    }
+    if(++n%50===0)await new Promise(r=>setTimeout(r));
+  }
+  return{pairs,agree,diff};
+}
+
+/* ---------- Export: Excel, GeoJSON, PDF ---------- */
+function crc32(buf){
+  let t=crc32.t;
+  if(!t){t=crc32.t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}}
+  let crc=0xFFFFFFFF;for(let i=0;i<buf.length;i++)crc=t[(crc^buf[i])&255]^(crc>>>8);
+  return(crc^0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  const enc=new TextEncoder(),out=[],cd=[];let off=0;
+  const u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];
+  for(const f of files){
+    const nm=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data),sz=data.length;
+    const lh=Uint8Array.from([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(sz),...u32(sz),...u16(nm.length),...u16(0)]);
+    out.push(lh,nm,data);
+    cd.push(Uint8Array.from([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(sz),...u32(sz),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);
+    off+=lh.length+nm.length+sz;
+  }
+  let cds=0;for(const c of cd)cds+=c.length;
+  const end=Uint8Array.from([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cds),...u32(off),...u16(0)]);
+  return new Blob([...out,...cd,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function xmlEsc(v){return String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function colName(i){let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+function sheetXml(rows){
+  const widths=[];
+  rows.forEach(r=>r.forEach((v,i)=>{widths[i]=Math.max(widths[i]||8,Math.min(48,String(v==null?'':v).length+2));}));
+  let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>';
+  rows.forEach((r,ri)=>{
+    x+='<row r="'+(ri+1)+'">';
+    r.forEach((v,ci)=>{
+      const ref=colName(ci)+(ri+1),st=ri===0?' s="1"':'';
+      if(v==null||v==='')return;
+      if(typeof v==='number'&&isFinite(v))x+='<c r="'+ref+'"'+st+'><v>'+v+'</v></c>';
+      else x+='<c r="'+ref+'"'+st+' t="inlineStr"><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>';
+    });
+    x+='</row>';
+  });
+  return x+'</sheetData></worksheet>';
+}
+function downloadBlob(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function xlsxBlob(names,data){
+  const files=[
+    {name:'[Content_Types].xml',text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+names.map((n,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>'},
+    {name:'_rels/.rels',text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml',text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+names.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels',text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+names.map((n,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(names.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/styles.xml',text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'}
+  ];
+  data.forEach((d,i)=>files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',text:sheetXml(d)}));
+  return zipStore(files);
+}
+function exportXLSX(){
+  if(!TASKS.length){status('No tasks to export.',1);return;}
+  const sorted=TASKS.slice().sort((a,b)=>b.priority_effective-a.priority_effective);
+  const r2=v=>typeof v==='number'?Math.round(v*100)/100:v;
+  const cols=['id','type','label','unit_label','team','effort_hours','risk','impact','enabler','urgency','efficiency','confidence','priority','priority_effective','downstream_count'];
+  const tasks=[cols.concat(['blocked_by','enables','lon','lat'])];
+  for(const t of sorted)tasks.push(cols.map(c=>r2(t[c])).concat([(t.blocked_by||[]).join(' '),(t.enables||[]).join(' '),t.centroid?t.centroid[0]:'',t.centroid?t.centroid[1]:'']));
+  const sched=[['team','task_id','label','start_h','end_h','effort_hours']];
+  for(const t of sorted.filter(t=>t.scheduled&&t.scheduled.team&&t.scheduled.team!=='unscheduled').sort((a,b)=>String(a.scheduled.team).localeCompare(String(b.scheduled.team))||a.scheduled.start-b.scheduled.start))
+    sched.push([t.scheduled.team,t.id,t.label,r2(t.scheduled.start),r2(t.scheduled.end),r2(t.effort_hours)]);
+  const sum=[['item','value'],['generated',new Date().toISOString()],['tasks',TASKS.length]];
+  if(MODEL){sum.push(['buildings',MODEL.buildings.size],['rubble fields',MODEL.rubble.size],['road segments',MODEL.roads.length],['live EO items',MODEL.liveEOs?MODEL.liveEOs.length:0]);}
+  if(SCHEDULE&&isFinite(SCHEDULE.makespan))sum.push(['estimated completion (h)',r2(SCHEDULE.makespan)]);
+  const names=['Tasks','Schedule','Summary'],data=[tasks,sched,sum];
+  downloadBlob(xlsxBlob(names,data),'clearance_plan_'+new Date().toISOString().slice(0,10)+'.xlsx');
+  status('Exported '+TASKS.length+' tasks to Excel.');
+}
+function exportGeoJSON(){
+  if(!MODEL){status('No data to export.',1);return;}
+  const closeR=r=>{const a=r[0],b=r[r.length-1];return(a[0]===b[0]&&a[1]===b[1])?r:r.concat([[a[0],a[1]]]);};
+  const F=[],ok=c=>Array.isArray(c)&&c.length>=2&&isFinite(c[0])&&isFinite(c[1]);
+  const add=(layer,geometry,props)=>{if(geometry)F.push({type:'Feature',properties:Object.assign({layer},props),geometry});};
+  const tById={};for(const t of TASKS)tById[t.id]=t;
+  for(const t of TASKS){
+    if(!ok(t.centroid))continue;
+    const sc=t.scheduled||{};
+    add('task',{type:'Point',coordinates:[t.centroid[0],t.centroid[1]]},{id:t.id,type:t.type,label:t.label,team:t.team,effort_hours:t.effort_hours,priority:t.priority_effective,blocked_by:(t.blocked_by||[]).join(' '),enables:(t.enables||[]).join(' '),start_h:sc.start,end_h:sc.end});
+  }
+  for(const u of MODEL.buildings.values())if(u.footprint&&u.footprint.length>=3)add('building',{type:'Polygon',coordinates:[closeR(u.footprint)]},{id:u.building_id,damage:u.damage_code,blocks_road:!!u.blocks_road_computed});
+  for(const ru of MODEL.rubble.values())for(const ring of ru.rings||[])if(ring&&ring.length>=3)add('rubble',{type:'Polygon',coordinates:[closeR(ring)]},{id:ru.rubble_id,blocks_road:!!ru.blocks_road_computed,volume_m3:ru.volume_m3});
+  for(const r of MODEL.roads)if(r.coords&&r.coords.length>1)add('road',{type:'LineString',coordinates:r.coords},{id:r.road_id,condition:r.condition_code,road_class:r.road_class_code});
+  for(const eo of MODEL.liveEOs||[])if(ok(eo.xy))add('eo',{type:'Point',coordinates:[eo.xy[0],eo.xy[1]]},{id:eo.eo_id||eo.id,status:eo.uxo_status_code});
+  const fc={type:'FeatureCollection',name:'clearance_plan',crs:{type:'name',properties:{name:'urn:ogc:def:crs:OGC:1.3:CRS84'}},features:F};
+  downloadBlob(new Blob([JSON.stringify(fc)],{type:'application/geo+json'}),'clearance_plan_'+new Date().toISOString().slice(0,10)+'.geojson');
+  status('Exported '+F.length+' features to GeoJSON.');
+}
+
+/* ---------- Attribute table ---------- */
+const AT_LAYERS=[
+  {key:'buildings',kind:'building',label:'Building levels',idf:'building_id'},
+  {key:'rubble',kind:'rubble',label:'Rubble fields',idf:'rubble_id'},
+  {key:'eod',kind:'eo',label:'EO items',idf:'eod_id'},
+  {key:'roads',kind:'road',label:'Road segments',idf:'road_id'}
+];
+const AT={layer:'buildings',q:'',cf:{},sort:{},page:0,size:100,sel:{},selOnly:false,hidden:{},data:null,model:null,view:[],cols:[],built:false};
+const AT_T=(en,ar)=>LANG==='ar'?ar:en;
+function atDef(){return AT_LAYERS.find(l=>l.key===AT.layer);}
+function atIndexOf(def){
+  const m=new Map();
+  if(def.kind==='building')for(const [k,v] of MODEL.buildings)m.set(String(k),v);
+  else if(def.kind==='rubble')for(const [k,v] of MODEL.rubble)m.set(String(k),v);
+  else if(def.kind==='eo')for(const e of MODEL.eos||[])m.set(String(e.eod_id),e);
+  else if(def.kind==='road')for(const r of MODEL.roads||[])m.set(String(r.road_id),r);
+  return m;
+}
+function atFmt(fl,v){
+  if(v==null||v==='')return '';
+  if(fl.domain&&Array.isArray(fl.domain.codedValues)){const cv=fl.domain.codedValues.find(c=>String(c.code)===String(v));if(cv)return String(cv.name);}
+  if(typeof v==='number'){
+    if((fl.type==='esriFieldTypeDate'||/date|time/i.test(fl.name))&&v>1e11){
+      const d=new Date(v);if(!isNaN(d)){const iso=d.toISOString();return /T00:00:00/.test(iso)?iso.slice(0,10):iso.slice(0,16).replace('T',' ')+' UTC';}
+    }
+    return Number.isInteger(v)?String(v):String(Math.round(v*10000)/10000);
+  }
+  if(typeof v==='object')return JSON.stringify(v);
+  return String(v);
+}
+function atBuildData(key){
+  const def=AT_LAYERS.find(l=>l.key===key);
+  const L=(MODEL.originalLayers||{})[key];const feats=(L&&L.features)||[];
+  const meta=LAYER_META&&LAYER_META[key];
+  let fields=[];
+  if(meta&&Array.isArray(meta.fields))fields=meta.fields.filter(f=>!/Geometry|Blob|Raster/.test(f.type||'')).map(f=>({name:f.name,alias:f.alias||f.name,type:f.type||'',domain:f.domain&&f.domain.codedValues?f.domain:null}));
+  const have=new Set(fields.map(f=>f.name)),seen={};
+  for(const f of feats.slice(0,1000))for(const k in (f.properties||{}))if(!have.has(k)&&!seen[k]){seen[k]=1;fields.push({name:k,alias:k,type:'',domain:null});}
+  const NUMT=/Integer|Double|Single|OID/;
+  const cols=fields.map(f=>{
+    let numeric=NUMT.test(f.type);
+    if(!f.type){let n=0,bad=0;for(const ft of feats.slice(0,300)){const v=(ft.properties||{})[f.name];if(v==null||v==='')continue;n++;if(typeof v!=='number')bad++;}numeric=n>0&&bad===0;}
+    if(f.domain)numeric=false;
+    return Object.assign({},f,{numeric,plan:false});
+  });
+  cols.push({name:'_task',alias:'Task ID (plan)',type:'',numeric:false,plan:true,domain:null});
+  cols.push({name:'_prio',alias:'Priority (plan)',type:'',numeric:true,plan:true,domain:null});
+  const idx=atIndexOf(def);
+  const rows=feats.map((f,i)=>{
+    const p=f.properties||{},disp=[],num=[];
+    for(let c=0;c<cols.length-2;c++){const v=p[cols[c].name];disp.push(atFmt(cols[c],v));num.push(typeof v==='number'&&isFinite(v)?v:null);}
+    const id=p[def.idf],obj=id!=null?idx.get(String(id)):null;
+    const t=obj&&typeof TASKS!=='undefined'?taskOf(def.kind,obj):null;
+    const task=t&&t.id&&t.type?t:null;
+    disp.push(task?task.id:'');num.push(null);
+    const pr=task&&isFinite(task.priority_effective)?Math.round(task.priority_effective*10)/10:null;
+    disp.push(pr==null?'':String(pr));num.push(pr);
+    return {i,p,disp,num,obj,task,hay:null};
+  });
+  return {def,cols,rows};
+}
+function atCur(){
+  if(!MODEL)return null;
+  if(AT.model!==MODEL){AT.model=MODEL;AT.data=null;AT.cf={};AT.sort={};AT.sel={};AT.hidden={};AT.page=0;AT.built=false;}
+  if(!AT.data)AT.data={};
+  if(!AT.data[AT.layer])AT.data[AT.layer]=atBuildData(AT.layer);
+  return AT.data[AT.layer];
+}
+function atMatch(row,cols,cf,q){
+  if(q){if(row.hay==null)row.hay=row.disp.join('\u0001').toLowerCase();if(row.hay.indexOf(q)<0)return false;}
+  for(const ci in cf){
+    const s=cf[ci];if(!s)continue;
+    const m=/^(>=|<=|!=|=|>|<)\s*(.*)$/.exec(s);
+    const d=(row.disp[ci]||'').toLowerCase();
+    if(m){
+      const op=m[1],val=m[2].trim().toLowerCase(),nv=parseFloat(val),n=row.num[ci];
+      if(cols[ci].numeric&&isFinite(nv)){
+        if(n==null)return false;
+        if(op==='>'&&!(n>nv))return false;if(op==='<'&&!(n<nv))return false;
+        if(op==='>='&&!(n>=nv))return false;if(op==='<='&&!(n<=nv))return false;
+        if(op==='='&&n!==nv)return false;if(op==='!='&&n===nv)return false;
+      }else{
+        if(op==='='&&d!==val)return false;if(op==='!='&&d===val)return false;
+        if(op!=='='&&op!=='!='&&d.indexOf((m[1]+' '+m[2]).toLowerCase())<0&&d.indexOf(s.toLowerCase())<0)return false;
+      }
+    }else if(d.indexOf(s.toLowerCase())<0)return false;
+  }
+  return true;
+}
+function atCompute(){
+  const D=atCur();if(!D)return [];
+  const q=AT.q.trim().toLowerCase(),sel=AT.sel[AT.layer]||new Set();
+  let v=D.rows.filter(r=>(!AT.selOnly||sel.has(r.i))&&atMatch(r,D.cols,AT.cf[AT.layer]||{},q));
+  const so=AT.sort[AT.layer];
+  if(so){
+    const c=so.col,dir=so.dir,col=D.cols[c];
+    v=v.slice().sort((a,b)=>{
+      const x=col.numeric?a.num[c]:a.disp[c],y=col.numeric?b.num[c]:b.disp[c];
+      const xe=x==null||x==='',ye=y==null||y==='';
+      if(xe&&ye)return 0;if(xe)return 1;if(ye)return -1;
+      return (col.numeric?(x-y):String(x).localeCompare(String(y),undefined,{numeric:true,sensitivity:'base'}))*dir;
+    });
+  }
+  AT.view=v;return v;
+}
+function atVisibleCols(D){const h=AT.hidden[AT.layer]||new Set();return D.cols.map((c,i)=>i).filter(i=>!h.has(i));}
+const ATI_Z='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>';
+function atShell(){
+  const host=$('tab-attributes');if(!host)return;
+  if(!MODEL){host.innerHTML='<h3>Attribute table</h3><div class="empty">No data yet. Use "Reload from ArcGIS" in the left panel.</div>';AT.built=false;return;}
+  const D=atCur();
+  const segs=AT_LAYERS.map(l=>{const n=((MODEL.originalLayers||{})[l.key]||{features:[]}).features.length;return '<button type="button" data-l="'+l.key+'" class="'+(l.key===AT.layer?'on':'')+'"><span>'+esc(l.label)+'</span> <small>'+n+'</small></button>';}).join('');
+  const colList=D.cols.map((c,i)=>'<label class="at-col"><input type="checkbox" data-c="'+i+'"'+((AT.hidden[AT.layer]||new Set()).has(i)?'':' checked')+'> <span>'+esc(c.alias)+'</span></label>').join('');
+  host.innerHTML='<h3>Attribute table</h3>'
+   +'<div class="at-bar"><div class="seg" id="at-seg">'+segs+'</div>'
+   +'<input id="at-q" type="search" placeholder="Search all fields" value="'+esc(AT.q)+'" autocomplete="off">'
+   +'<label class="at-size"><span>Rows per page</span> <select id="at-size">'+[50,100,250,500].map(n=>'<option'+(n===AT.size?' selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'
+   +'<div class="at-bar at-bar2"><span id="at-info" class="at-info"></span>'
+   +'<button type="button" class="alt sm" id="at-selonly">Show selected only</button>'
+   +'<button type="button" class="alt sm" id="at-clear">Clear selection</button>'
+   +'<button type="button" class="alt sm" id="at-zoomsel">Zoom to selected</button>'
+   +'<details class="at-colsmenu"><summary class="alt sm">Columns</summary><div class="at-colslist"><div class="at-colsbtns"><button type="button" id="at-colall" class="alt sm">Show all</button></div>'+colList+'</div></details>'
+   +'<button type="button" class="alt sm" id="at-csv">Export CSV</button>'
+   +'<button type="button" class="alt sm" id="at-xlsx">Export Excel</button></div>'
+   +'<div class="at-wrap"><table class="at-tbl" data-noexp="1"><thead></thead><tbody></tbody></table></div>'
+   +'<div class="at-pager" id="at-pager"></div>';
+  AT.built=true;atHead();atRefresh();
+}
+function atHead(){
+  const D=atCur(),th=$('tab-attributes').querySelector('thead');if(!th||!D)return;
+  const so=AT.sort[AT.layer],vc=atVisibleCols(D);
+  let h='<tr><th class="at-ck"><input type="checkbox" id="at-all" aria-label="Select all filtered rows"></th><th class="at-z"></th>';
+  for(const i of vc){
+    const c=D.cols[i],ar=so&&so.col===i?(so.dir>0?' \u25B2':' \u25BC'):'';
+    h+='<th class="'+(c.numeric?'num':'')+(c.plan?' plan':'')+'" data-c="'+i+'"><div class="at-th" title="'+esc(c.name)+'">'+esc(c.alias)+'<span class="at-sort">'+ar+'</span></div><input class="at-f" data-c="'+i+'" type="text" placeholder="'+(c.numeric?'e.g. >5':'contains')+'" value="'+esc((AT.cf[AT.layer]||{})[i]||'')+'" autocomplete="off"></th>';
+  }
+  th.innerHTML=h+'</tr>';
+}
+function atRefresh(){
+  const D=atCur();if(!D||!AT.built)return;
+  const host=$('tab-attributes'),v=atCompute(),sel=AT.sel[AT.layer]||(AT.sel[AT.layer]=new Set());
+  const pages=Math.max(1,Math.ceil(v.length/AT.size));if(AT.page>=pages)AT.page=pages-1;if(AT.page<0)AT.page=0;
+  const from=AT.page*AT.size,slice=v.slice(from,from+AT.size),vc=atVisibleCols(D);
+  let b='';
+  for(const r of slice){
+    b+='<tr data-i="'+r.i+'" class="'+(sel.has(r.i)?'sel':'')+'"><td class="at-ck"><input type="checkbox" class="at-rck"'+(sel.has(r.i)?' checked':'')+' aria-label="Select row"></td><td class="at-z"><button type="button" class="at-zoom" title="Zoom to feature" aria-label="Zoom to feature"'+(r.obj?'':' disabled')+'>'+ATI_Z+'</button></td>';
+    for(const i of vc){const c=D.cols[i];b+='<td class="'+(c.numeric?'num':'')+(c.plan?' plan':'')+'" title="'+esc(r.disp[i])+'">'+esc(r.disp[i])+'</td>';}
+    b+='</tr>';
+  }
+  if(!slice.length)b='<tr><td colspan="'+(vc.length+2)+'" class="at-empty">'+AT_T('No records match the current filters.','لا توجد سجلات تطابق عوامل التصفية الحالية.')+'</td></tr>';
+  host.querySelector('tbody').innerHTML=b;
+  const tot=D.rows.length;
+  $('at-info').textContent=AT_T(v.length+' of '+tot+' records shown. '+sel.size+' selected.',v.length+' من '+tot+' سجلاً معروضاً. المحدد: '+sel.size+'.');
+  const all=$('at-all');if(all){const n=v.filter(r=>sel.has(r.i)).length;all.checked=v.length>0&&n===v.length;all.indeterminate=n>0&&n<v.length;}
+  const so=$('at-selonly');if(so)so.classList.toggle('on',AT.selOnly);
+  $('at-pager').innerHTML='<button type="button" class="alt sm" data-p="first"'+(AT.page===0?' disabled':'')+'>\u00AB</button><button type="button" class="alt sm" data-p="prev"'+(AT.page===0?' disabled':'')+'>\u2039</button><span>'+AT_T('Page '+(AT.page+1)+' of '+pages,'صفحة '+(AT.page+1)+' من '+pages)+'</span><button type="button" class="alt sm" data-p="next"'+(AT.page>=pages-1?' disabled':'')+'>\u203A</button><button type="button" class="alt sm" data-p="last"'+(AT.page>=pages-1?' disabled':'')+'>\u00BB</button>';
+}
+function renderAttributes(){
+  if(AT.model===MODEL)AT.data=null;
+  atShell();
+}
+/* ---- selection, zoom, export ---- */
+function atGeomOf(def,obj){
+  if(def.kind==='building')return obj.footprint&&obj.footprint.length>2?{rings:[obj.footprint]}:null;
+  if(def.kind==='rubble')return obj.rings&&obj.rings.length?{rings:obj.rings.filter(r=>r&&r.length>2)}:null;
+  if(def.kind==='road')return obj.coords&&obj.coords.length>1?{paths:[obj.coords]}:null;
+  if(def.kind==='eo')return obj.xy?{pt:obj.xy}:null;
+  return null;
+}
+function atBoundsOf(g){
+  let a=1e9,b=1e9,c=-1e9,d=-1e9;
+  const walk=x=>{if(typeof x[0]==='number'){if(x[0]<a)a=x[0];if(x[0]>c)c=x[0];if(x[1]<b)b=x[1];if(x[1]>d)d=x[1];}else x.forEach(walk);};
+  walk(g.rings||g.paths||g.pt);return [a,b,c,d];
+}
+function atWithMap(fn){
+  goTab('map');let tries=0;
+  const t=setInterval(()=>{
+    tries++;
+    try{const w=ESRI_FR&&ESRI_FR.contentWindow;if(w&&w.EM&&w.EM.ready&&w.EM.zoomTo){clearInterval(t);fn(w.EM);return;}}catch(e){}
+    if(tries>40){clearInterval(t);status('The map is not ready yet. Open the Map tab and try again.',1);}
+  },150);
+}
+function atZoomRows(rows){
+  const def=atDef(),geoms=[],b=[1e9,1e9,-1e9,-1e9];
+  for(const r of rows){
+    if(!r.obj)continue;const g=atGeomOf(def,r.obj);if(!g)continue;
+    geoms.push(g);const k=atBoundsOf(g);
+    b[0]=Math.min(b[0],k[0]);b[1]=Math.min(b[1],k[1]);b[2]=Math.max(b[2],k[2]);b[3]=Math.max(b[3],k[3]);
+  }
+  if(!geoms.length){status('The selected records have no geometry to show.',1);return;}
+  atWithMap(EM=>{
+    EM.zoomTo(b,geoms);
+    if(rows.length===1&&rows[0].obj){try{openCard(def.kind,rows[0].obj,null,null);if(FC){FC.docked=true;renderCard(true);}}catch(e){console.warn(e);}}
+    status('Zoomed to '+geoms.length+' feature'+(geoms.length===1?'':'s')+'.');
+  });
+}
+function atExportRows(){
+  const D=atCur(),sel=AT.sel[AT.layer]||new Set();
+  const rows=sel.size?D.rows.filter(r=>sel.has(r.i)):AT.view;
+  return {D,rows,vc:atVisibleCols(D),scope:sel.size?'selected':'filtered'};
+}
+function atExportCSV(){
+  const {D,rows,vc}=atExportRows();if(!rows.length){status('No rows to export.',1);return;}
+  const cell=(v,numeric)=>{if(v==null||v==='')return '';if(numeric&&typeof v==='number')return String(v);v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  const lines=[vc.map(i=>cell(D.cols[i].alias)).join(',')];
+  for(const r of rows)lines.push(vc.map(i=>D.cols[i].numeric?cell(r.num[i],true):cell(r.disp[i])).join(','));
+  downloadBlob(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'attributes_'+AT.layer+'_'+new Date().toISOString().slice(0,10)+'.csv');
+  status('Exported '+rows.length+' rows to CSV.');
+}
+function atExportXLSX(){
+  const {D,rows,vc}=atExportRows();if(!rows.length){status('No rows to export.',1);return;}
+  const data=[vc.map(i=>D.cols[i].alias)];
+  for(const r of rows)data.push(vc.map(i=>D.cols[i].numeric?r.num[i]:r.disp[i]));
+  downloadBlob(xlsxBlob([atDef().label.slice(0,31)],[data]),'attributes_'+AT.layer+'_'+new Date().toISOString().slice(0,10)+'.xlsx');
+  status('Exported '+rows.length+' rows to Excel.');
+}
+(function atWire(){
+  const host=$('tab-attributes');if(!host)return;
+  let tq=0;
+  host.addEventListener('input',e=>{
+    const t=e.target;
+    if(t.id==='at-q'){clearTimeout(tq);tq=setTimeout(()=>{AT.q=t.value;AT.page=0;atRefresh();},200);}
+    else if(t.classList.contains('at-f')){clearTimeout(tq);tq=setTimeout(()=>{(AT.cf[AT.layer]||(AT.cf[AT.layer]={}))[t.dataset.c]=t.value;AT.page=0;atRefresh();},250);}
+  });
+  host.addEventListener('change',e=>{
+    const t=e.target;
+    if(t.id==='at-size'){AT.size=+t.value;AT.page=0;atRefresh();}
+    else if(t.id==='at-all'){const sel=AT.sel[AT.layer]||(AT.sel[AT.layer]=new Set());for(const r of AT.view){if(t.checked)sel.add(r.i);else sel.delete(r.i);}atRefresh();}
+    else if(t.classList.contains('at-rck')){const i=+t.closest('tr').dataset.i,sel=AT.sel[AT.layer]||(AT.sel[AT.layer]=new Set());if(t.checked)sel.add(i);else sel.delete(i);t.closest('tr').classList.toggle('sel',t.checked);atRefresh();}
+    else if(t.closest&&t.closest('.at-colslist')&&t.dataset.c!=null){const h=AT.hidden[AT.layer]||(AT.hidden[AT.layer]=new Set()),i=+t.dataset.c;if(t.checked)h.delete(i);else h.add(i);atHead();atRefresh();}
+  });
+  host.addEventListener('click',e=>{
+    const t=e.target,D=MODEL&&atCur();if(!D)return;
+    const seg=t.closest('#at-seg button');
+    if(seg){AT.layer=seg.dataset.l;AT.q=$('at-q').value;AT.page=0;AT.selOnly=false;atShell();return;}
+    const z=t.closest('.at-zoom');
+    if(z){const tr=z.closest('tr'),r=D.rows[+tr.dataset.i];if(r)atZoomRows([r]);return;}
+    const th=t.closest('th[data-c]');
+    if(th&&!t.classList.contains('at-f')){
+      const c=+th.dataset.c,so=AT.sort[AT.layer];
+      if(!so||so.col!==c)AT.sort[AT.layer]={col:c,dir:1};else if(so.dir===1)so.dir=-1;else delete AT.sort[AT.layer];
+      atHead();atRefresh();return;
+    }
+    const tr=t.closest('tbody tr[data-i]');
+    if(tr&&!t.closest('input,button')){
+      const sel=AT.sel[AT.layer]||(AT.sel[AT.layer]=new Set()),i=+tr.dataset.i;
+      if(e.ctrlKey||e.metaKey){if(sel.has(i))sel.delete(i);else sel.add(i);}else{sel.clear();sel.add(i);}
+      atRefresh();return;
+    }
+    const pg=t.closest('[data-p]');
+    if(pg){const pages=Math.max(1,Math.ceil(AT.view.length/AT.size));const k=pg.dataset.p;AT.page=k==='first'?0:k==='prev'?AT.page-1:k==='next'?AT.page+1:pages-1;atRefresh();return;}
+    if(t.closest('#at-selonly')){AT.selOnly=!AT.selOnly;AT.page=0;atRefresh();return;}
+    if(t.closest('#at-clear')){(AT.sel[AT.layer]||new Set()).clear();AT.selOnly=false;atRefresh();return;}
+    if(t.closest('#at-zoomsel')){const sel=AT.sel[AT.layer]||new Set();const rows=D.rows.filter(r=>sel.has(r.i));if(!rows.length){status('Select one or more rows first.',1);return;}atZoomRows(rows);return;}
+    if(t.closest('#at-colall')){AT.hidden[AT.layer]=new Set();atShell();return;}
+    if(t.closest('#at-csv')){atExportCSV();return;}
+    if(t.closest('#at-xlsx')){atExportXLSX();return;}
+  });
+  host.addEventListener('dblclick',e=>{
+    const tr=e.target.closest&&e.target.closest('tbody tr[data-i]');if(!tr||e.target.closest('input,button'))return;
+    const D=atCur(),r=D&&D.rows[+tr.dataset.i];if(r)atZoomRows([r]);
+  });
+})();
+
+function showExportMenu(anchor){
+  let m=$('exp-menu');if(m){m.remove();return;}
+  m=document.createElement('div');m.id='exp-menu';m.setAttribute('role','menu');
+  const r=anchor.getBoundingClientRect();
+  m.style.cssText='position:fixed;z-index:99998;background:#fff;color:#141413;border:1px solid #ccc;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:6px;min-width:240px;font:14px Arial,sans-serif;left:'+Math.max(8,r.left)+'px;bottom:'+Math.max(8,window.innerHeight-r.top+6)+'px';
+  const items=[['Tasks (CSV)',exportCSV],['Plan and schedule (Excel)',exportXLSX],['Map data (GeoJSON)',exportGeoJSON],['Contamination report (PDF)',()=>printReport('contamination')],['Analysis report (PDF)',()=>printReport('charts')]];
+  for(const [label,fn] of items){
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('role','menuitem');
+    b.style.cssText='display:block;width:100%;text-align:start;padding:10px 12px;border:0;background:transparent;border-radius:8px;cursor:pointer;font:inherit;color:inherit';
+    b.onmouseenter=()=>b.style.background='#f0eee6';b.onmouseleave=()=>b.style.background='transparent';
+    b.onclick=()=>{m.remove();try{fn();}catch(e){console.error(e);status('Export failed: '+e.message,1);}};
+    m.appendChild(b);
+  }
+  document.body.appendChild(m);
+  setTimeout(()=>document.addEventListener('click',function h(e){if(!m.contains(e.target)){m.remove();document.removeEventListener('click',h);}}),0);
+}
+
+/* ---------- Arabic / RTL ---------- */
+const AR_DICT={"Urban Clearance Planner": "مخطط إزالة الأنقاض الحضرية", "Clearance in Urban Areas Planner": "مخطط الإزالة في المناطق الحضرية", "Plan what to clear first": "خطّط لما يجب إزالته أولاً", "Your planning partner for clearance operations in urban areas": "شريكك في التخطيط لعمليات الإزالة في المناطق الحضرية", "Username": "اسم المستخدم", "Password": "كلمة المرور", "Sign in": "تسجيل الدخول", "Sign out": "تسجيل الخروج", "Signing in...": "جارٍ تسجيل الدخول...", "Sign in with your IMSMA portal account. The planner reads four ArcGIS layers and builds a dependency-aware clearance plan.": "سجّل الدخول بحساب بوابة IMSMA. يقرأ المخطط أربع طبقات من ArcGIS ويبني خطة إزالة تراعي الترابط بين المهام.", "Connection settings": "إعدادات الاتصال", "Building levels URL": "رابط طبقة طوابق المباني", "Rubble fields URL": "رابط طبقة حقول الأنقاض", "EO items URL": "رابط طبقة الذخائر المتفجرة", "Road segments URL": "رابط طبقة مقاطع الطرق", "Portal URL (auto-detected)": "رابط البوابة (يُكتشف تلقائياً)", "Welcome": "مرحباً", "Welcome,": "مرحباً،", "How would you like to work?": "كيف تودّ العمل؟", "Both options read the same four ArcGIS layers. Pick the workflow that fits the question.": "يقرأ الخياران الطبقات الأربع نفسها من ArcGIS. اختر طريقة العمل المناسبة لسؤالك.", "Standardised Planner": "المخطط الموحّد", "Priority-scored clearance tasks with dependencies, schedule, and effort estimates. Same inputs always produce the same output.": "مهام إزالة مرتّبة حسب الأولوية مع الاعتماديات والجدول الزمني وتقديرات الجهد. المدخلات نفسها تعطي دائماً النتائج نفسها.", "Deterministic": "حتمي", "AI Analyst": "المحلل الذكي", "Ask natural-language questions about the same layers. Claude reads the data and answers — great for exploration and ad-hoc analysis.": "اطرح أسئلة بلغة طبيعية عن الطبقات نفسها. يقرأ Claude البيانات ويجيب، وهو مناسب للاستكشاف والتحليل الفوري.", "Start chat →": "ابدأ المحادثة ←", "Open planner →": "افتح المخطط ←", "Open planner": "افتح المخطط", "Go to planner": "انتقل إلى المخطط", "Change workflow": "تغيير طريقة العمل", "← Back": "→ رجوع", "Load from ArcGIS": "تحميل من ArcGIS", "Reload from ArcGIS": "إعادة التحميل من ArcGIS", "Local files": "ملفات محلية", "Connection log": "سجل الاتصال", "Idle": "في الانتظار", "4 layers": "4 طبقات", "Four layers downloaded": "تم تنزيل أربع طبقات", "Ready.": "جاهز.", "Toggle sidebar": "إظهار/إخفاء الشريط الجانبي", "Settings": "الإعدادات", "Tasking parameters": "معاملات المهام", "Scoring and sequencing": "التقييم والتسلسل", "Task ID settings": "إعدادات معرّفات المهام", "Organisation code (ORG)": "رمز المنظمة (ORG)", "Task order (TO)": "أمر المهمة (TO)", "Threat risk weight": "وزن خطورة التهديد", "Impact weight": "وزن الأثر", "Access enabler weight": "وزن تمكين الوصول", "Urgency weight": "وزن الاستعجال", "Efficiency weight": "وزن الكفاءة", "Unlock boost (per doubling of unlocked tasks)": "معزّز الفتح (لكل مضاعفة في عدد المهام المفتوحة)", "Apply EO standoff": "تطبيق مسافة الأمان من الذخائر", "EO standoff distance (m, 0 to disable)": "مسافة الأمان من الذخائر (م، 0 للإيقاف)", "Rubble, building and road tasks within this distance of a live EO item wait until it is disposed of. Distance is measured from the task centroid, or from the nearest point on a road.": "تنتظر مهام الأنقاض والمباني والطرق الواقعة ضمن هذه المسافة من ذخيرة متفجرة نشطة حتى يتم التخلص منها. تُقاس المسافة من مركز المهمة، أو من أقرب نقطة على الطريق.", "Recalculate": "إعادة الحساب", "EOD elements": "عناصر إزالة الذخائر (EOD)", "Mechanical elements": "عناصر ميكانيكية", "Hazmat elements": "عناصر المواد الخطرة", "Structural elements": "عناصر إنشائية", "Clearance elements available": "عناصر الإزالة المتاحة", "Export tasks (CSV)": "تصدير المهام (CSV)", "Export":"تصدير",
+"Attribute table":"الجدول الوصفي",
+"Search all fields":"البحث في كل الحقول",
+"Rows per page":"عدد الصفوف في الصفحة",
+"Show selected only":"عرض المحدد فقط",
+"Clear selection":"مسح التحديد",
+"Zoom to selected":"التكبير إلى المحدد",
+"Columns":"الأعمدة",
+"Show all":"إظهار الكل",
+"Export CSV":"تصدير CSV",
+"Export Excel":"تصدير Excel",
+"Building levels":"طوابق المباني",
+"Rubble fields":"حقول الأنقاض",
+"EO items":"الذخائر المتفجرة",
+"Road segments":"مقاطع الطرق",
+"Task ID (plan)":"معرّف المهمة (الخطة)",
+"Priority (plan)":"الأولوية (الخطة)",
+"No data yet. Use \"Reload from ArcGIS\" in the left panel.":"لا توجد بيانات بعد. استخدم «إعادة التحميل من ArcGIS» في اللوحة الجانبية.",
+"Export (CSV, Excel, GeoJSON, PDF)": "تصدير (CSV وExcel وGeoJSON وPDF)", "Tasks": "المهام", "Map": "الخريطة", "Schedule": "الجدول الزمني", "Contamination": "التلوث", "Charts": "الرسوم البيانية", "Decisions": "القرارات", "Data quality": "جودة البيانات", "Methodology": "المنهجية", "Sections": "الأقسام", "Live EO items": "الذخائر المتفجرة النشطة", "Tasks that block roads": "المهام التي تعيق الطرق", "Top 3 priority tasks": "أهم 3 مهام ذات أولوية", "Top 5 priority tasks": "أهم 5 مهام ذات أولوية", "Top 10 recommendations": "أهم 10 توصيات", "High priority (60+)": "أولوية عالية (60 فأكثر)", "Highest threat risk": "أعلى خطورة تهديد", "Quick wins": "مكاسب سريعة", "What should I do first?": "ماذا يجب أن أفعل أولاً؟", "Clearance recommendations": "توصيات الإزالة", "Type a plain-language query or pick a suggestion. The planner interprets it and returns a matching shortlist with reasons.": "اكتب استعلاماً بلغة بسيطة أو اختر اقتراحاً. يفسّره المخطط ويعيد قائمة مختصرة مناسبة مع الأسباب.", "Show full table": "عرض الجدول كاملاً", "Find": "بحث", "Send": "إرسال", "New chat": "محادثة جديدة", "Model": "النموذج", "Demo mode": "وضع العرض التجريبي", "Connection to Claude": "الاتصال بـ Claude", "Anthropic API key": "مفتاح Anthropic API", "Message to the AI Analyst": "رسالة إلى المحلل الذكي", "Ask about the layers, tasks or schedule...": "اسأل عن الطبقات أو المهام أو الجدول...", "AI can make mistakes. Check record IDs against the planner, and confirm anything about explosive ordnance with qualified EOD staff.": "قد يخطئ الذكاء الاصطناعي. تحقّق من معرّفات السجلات في المخطط، وأكّد أي معلومة عن الذخائر المتفجرة مع مختصي EOD المؤهلين.", "Task model and dependency graph": "نموذج المهام ومخطط الاعتماديات", "No tasks yet. Use \"Reload from ArcGIS\" in the left panel.": "لا توجد مهام بعد. استخدم «إعادة التحميل من ArcGIS» في اللوحة الجانبية.", "Welcome to the Standardised Planner!": "مرحباً بك في المخطط الموحّد!", "Welcome to the AI Analyst!": "مرحباً بك في المحلل الذكي!", "Signed in to the IMSMA portal.": "تم تسجيل الدخول إلى بوابة IMSMA.", "Extend session": "تمديد الجلسة", "Please enter username and password.": "الرجاء إدخال اسم المستخدم وكلمة المرور.", "The username or password is not correct.": "اسم المستخدم أو كلمة المرور غير صحيحة.", "Tasks (CSV)": "المهام (CSV)", "Plan and schedule (Excel)": "الخطة والجدول (Excel)", "Map data (GeoJSON)": "بيانات الخريطة (GeoJSON)", "Contamination report (PDF)": "تقرير التلوث (PDF)", "Analysis report (PDF)": "تقرير التحليل (PDF)", "Session extended.": "تم تمديد الجلسة."};
+Object.assign(AR_DICT,{
+"Cannot reach the portal. Check your internet connection and the Portal URL in Connection settings. If you opened this file by double-clicking it, start it through serve.py instead.":"تعذّر الوصول إلى البوابة. تحقّق من اتصال الإنترنت ومن رابط البوابة في إعدادات الاتصال. إذا فتحت الملف بالنقر المزدوج، فشغّله عبر serve.py بدلاً من ذلك.",
+"The portal had a problem. Please try again in a minute.":"واجهت البوابة مشكلة. الرجاء المحاولة بعد دقيقة.",
+"The portal address looks wrong. Check the Portal URL in Connection settings.":"عنوان البوابة يبدو غير صحيح. تحقّق من رابط البوابة في إعدادات الاتصال.",
+"This portal uses a different sign-in method. Check the Portal URL in Connection settings.":"تستخدم هذه البوابة طريقة تسجيل دخول مختلفة. تحقّق من رابط البوابة في إعدادات الاتصال."
+});
+let LANG='en';
+const TR_NODES=new Set(),TR_ORIG=new WeakMap(),TR_SKIP=/^(SCRIPT|STYLE|TEXTAREA|CODE|PRE|SVG|IFRAME)$/;
+let TR_OBS=null;
+function trNode(n){
+  const v=n.nodeValue;if(!v||!v.trim())return;
+  const p=n.parentNode;if(!p||(p.nodeType===1&&(TR_SKIP.test(p.nodeName.toUpperCase())||p.closest('[translate="no"]'))))return;
+  const k=v.replace(/\s+/g,' ').trim(),ar=AR_DICT[k];
+  if(ar){TR_ORIG.set(n,v);TR_NODES.add(n);n.nodeValue=v.replace(/^(\s*)[\s\S]*?(\s*)$/,(m,a,b)=>a+ar+b);}
+}
+const TR_ATTRS=['placeholder','title','aria-label'],TR_ATTR=new Map();
+function trTree(root){
+  if(root.nodeType===3){trNode(root);return;}
+  if(root.nodeType!==1)return;
+  if(TR_SKIP.test(root.nodeName.toUpperCase()))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode()))trNode(n);
+  const els=[root].concat(Array.from(root.querySelectorAll('[placeholder],[title],[aria-label]')));
+  for(const el of els){
+    if(el.closest&&el.closest('[translate="no"]'))continue;
+    for(const a of TR_ATTRS){
+      const v=el.getAttribute&&el.getAttribute(a);if(!v)continue;
+      const ar=AR_DICT[v.replace(/\s+/g,' ').trim()];
+      if(ar){let o=TR_ATTR.get(el);if(!o){o={};TR_ATTR.set(el,o);}if(o[a]==null)o[a]=v;el.setAttribute(a,ar);}
+    }
+  }
+}
+function trRestore(){
+  for(const n of TR_NODES){const o=TR_ORIG.get(n);if(o!=null&&n.isConnected)n.nodeValue=o;}
+  TR_NODES.clear();
+  for(const [el,o] of TR_ATTR){for(const a in o)if(el.isConnected)el.setAttribute(a,o[a]);}
+  TR_ATTR.clear();
+}
+function setLang(l){
+  LANG=l;
+  document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  if(TR_OBS)TR_OBS.disconnect();
+  if(l==='ar')trTree(document.body);else trRestore();
+  if(l==='ar'){
+    TR_OBS=TR_OBS||new MutationObserver(muts=>{
+      TR_OBS.disconnect();
+      try{for(const m of muts){
+        if(m.type==='characterData')trNode(m.target);
+        else m.addedNodes.forEach(n=>trTree(n));
+      }}finally{TR_OBS.observe(document.body,{childList:true,subtree:true,characterData:true});}
+    });
+    TR_OBS.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  const b=$('lang-toggle');if(b){b.textContent=l==='ar'?'English':'العربية';b.setAttribute('lang',l==='ar'?'en':'ar');}
+  try{status(l==='ar'?'تم تغيير اللغة إلى العربية. بعض النصوص الديناميكية تبقى بالإنجليزية.':'Language set to English.');}catch(e){}
+}
+(function mkLangToggle(){
+  const b=document.createElement('button');b.id='lang-toggle';b.type='button';b.setAttribute('translate','no');
+  b.textContent='العربية';b.setAttribute('lang','ar');b.title='Language / اللغة';
+  b.style.cssText='position:fixed;top:8px;left:50%;right:auto;transform:translateX(-50%);z-index:99990;width:auto;height:auto;display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.25);background:#fff;color:#141413;font:600 13px Arial,Tahoma,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)';
+  b.onclick=()=>setLang(LANG==='ar'?'en':'ar');
+  document.body.appendChild(b);
+})();
+$('exp_csv').onclick=function(){showExportMenu(this);};
+$('exp_csv').title='Export (CSV, Excel, GeoJSON, PDF)';
 const WEIGHT_IDS=['w_boost','w_risk','w_impact','w_enabler','w_urgency','w_eff','t_eod','t_mech','t_hazmat','t_structural'];
 const SAVE_IDS=WEIGHT_IDS.concat(['eo_standoff','org_code','land_code','url_b','url_r','url_e','url_ro','url_portal']);
 function saveSettings(){/* nothing is saved: every session starts from the defaults */}
@@ -4222,7 +4966,7 @@ function exportTable(tbl,anchor){
   status('Exported '+rows+' row'+(rows===1?'':'s')+' to '+a.download+'.');
 }
 function ensureTableExports(){
-  document.querySelectorAll('main table').forEach(tbl=>{
+  document.querySelectorAll('main table:not([data-noexp])').forEach(tbl=>{
     const anchor=tbl.closest('.table-wrap')||tbl;
     let bar=anchor.previousElementSibling;
     if(!(bar&&bar.classList&&bar.classList.contains('tbl-tools'))){
