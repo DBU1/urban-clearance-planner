@@ -1086,10 +1086,18 @@ html[dir=rtl] input[type=url],html[dir=rtl] #url_b,html[dir=rtl] #url_r,html[dir
 #tab-attributes .at-pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 20px;font-size:13px}
 #tab-attributes .at-pager button{width:auto;margin:0}
 #tab-attributes .at-colsmenu{position:relative}
-#tab-attributes .at-colsmenu summary{cursor:pointer;list-style:none;display:inline-block;padding:6px 12px}
+#tab-attributes .at-colsmenu summary{cursor:pointer;list-style:none;display:inline-block;padding:6px 12px;background:#555;border-radius:9px;font-weight:600;font-size:13px;color:#f0f0f0}#tab-attributes .at-colsmenu summary::-webkit-details-marker{display:none}
 #tab-attributes .at-colslist{position:absolute;z-index:5;top:110%;inset-inline-start:0;min-width:230px;max-height:300px;overflow:auto;background:#3a3a3a;border:1px solid #666;border-radius:10px;padding:8px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #tab-attributes .at-col{display:flex;gap:8px;align-items:center;padding:3px 2px;font-size:13px}
 #tab-attributes .at-col input{width:auto;margin:0}
+#tab-attributes .at-vol{border:1px solid #606060;border-radius:10px;background:#3f3f3f;padding:12px 14px;margin:0 0 10px;font-size:13px;color:#f0f0f0}
+#tab-attributes .at-vol-scope{opacity:.75;margin-inline-start:8px}
+#tab-attributes .at-vol-t{border-collapse:collapse;margin:8px 0;min-width:340px}
+#tab-attributes .at-vol-t td{padding:4px 14px 4px 0;border-bottom:1px solid #555}
+#tab-attributes .at-vol-t td.num{text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
+#tab-attributes .at-vol-note{margin:6px 0 0;font-size:12px;opacity:.8}
+#tab-attributes .at-vol-f{display:inline-flex;gap:8px;align-items:center;margin-inline-start:14px}
+#tab-attributes .at-vol-f input{width:72px;padding:4px 6px}
 html[dir=rtl] #tab-attributes .at-wrap,html[dir=rtl] #tab-attributes .at-f{direction:rtl}
 </style>
 </head>
@@ -2875,8 +2883,8 @@ function esriFrameMain(){
   var EM=window.EM={ready:false};
   function fail(m){document.getElementById('v').innerHTML='<div style="color:#f0f0f0;font:14px/1.5 Arial,sans-serif;padding:24px">'+m+'</div>';}
   if(typeof window.require!=='function'){fail('The ArcGIS Maps SDK could not be loaded. Check your internet connection and reload.');return;}
-  window.require(['esri/Map','esri/views/MapView','esri/views/SceneView','esri/Basemap','esri/layers/TileLayer','esri/layers/GraphicsLayer','esri/Graphic','esri/geometry/Extent','esri/widgets/Home','esri/widgets/Compass','esri/widgets/ScaleBar','esri/widgets/Expand','esri/widgets/Fullscreen','esri/widgets/NavigationToggle','esri/widgets/BasemapGallery','esri/widgets/BasemapGallery/support/LocalBasemapsSource','esri/widgets/LayerList','esri/widgets/Search','esri/widgets/CoordinateConversion','esri/widgets/Slice','esri/widgets/DistanceMeasurement2D','esri/widgets/AreaMeasurement2D','esri/widgets/ElevationProfile','esri/widgets/LineOfSight','esri/widgets/DirectLineMeasurement3D','esri/widgets/AreaMeasurement3D','esri/widgets/Daylight','esri/widgets/Weather','esri/core/reactiveUtils','esri/layers/FeatureLayer'],
-  function(EsriMap,MapView,SceneView,Basemap,TileLayer,GraphicsLayer,Graphic,Extent,Home,Compass,ScaleBar,Expand,Fullscreen,NavigationToggle,BasemapGallery,LocalBasemapsSource,LayerList,Search,CoordinateConversion,Slice,DistanceMeasurement2D,AreaMeasurement2D,ElevationProfile,LineOfSight,DirectLineMeasurement3D,AreaMeasurement3D,Daylight,Weather,reactiveUtils,FeatureLayer){
+  window.require(['esri/Map','esri/views/MapView','esri/views/SceneView','esri/Basemap','esri/layers/TileLayer','esri/layers/GraphicsLayer','esri/Graphic','esri/geometry/Extent','esri/widgets/Home','esri/widgets/Compass','esri/widgets/ScaleBar','esri/widgets/Expand','esri/widgets/Fullscreen','esri/widgets/NavigationToggle','esri/widgets/BasemapGallery','esri/widgets/BasemapGallery/support/LocalBasemapsSource','esri/widgets/LayerList','esri/widgets/Search','esri/widgets/CoordinateConversion','esri/widgets/Slice','esri/widgets/DistanceMeasurement2D','esri/widgets/AreaMeasurement2D','esri/widgets/ElevationProfile','esri/widgets/LineOfSight','esri/widgets/DirectLineMeasurement3D','esri/widgets/AreaMeasurement3D','esri/widgets/Daylight','esri/widgets/Weather','esri/core/reactiveUtils','esri/layers/FeatureLayer','esri/widgets/Legend'],
+  function(EsriMap,MapView,SceneView,Basemap,TileLayer,GraphicsLayer,Graphic,Extent,Home,Compass,ScaleBar,Expand,Fullscreen,NavigationToggle,BasemapGallery,LocalBasemapsSource,LayerList,Search,CoordinateConversion,Slice,DistanceMeasurement2D,AreaMeasurement2D,ElevationProfile,LineOfSight,DirectLineMeasurement3D,AreaMeasurement3D,Daylight,Weather,reactiveUtils,FeatureLayer,Legend){
     var SVC='https://services.arcgisonline.com/ArcGIS/rest/services/';
     var TH='https://js.arcgis.com/4.34/esri/images/basemap/';
     var PLAIN='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="133"><rect width="200" height="133" fill="#3a3a3a"/></svg>');
@@ -2909,18 +2917,93 @@ function esriFrameMain(){
         plain:new Basemap({id:'plain',title:'Plain',thumbnailUrl:PLAIN,baseLayers:[]})
       };
     }
-    function mkMap(){
-      var L={};ORDER.forEach(function(p){L[p[0]]=new GraphicsLayer({id:'g-'+p[0],title:p[1],listMode:'show'});});
+
+    var FILT={where:{},range:{},bh:'after',sym:'operational'};
+    var LAYER_OPACITY=0.7;
+    function rgba(h){var n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255,1];}
+    function fieldName(l,n){var f=(l.fields||[]).filter(function(x){return x.name.toLowerCase()===n.toLowerCase();})[0];return f&&f.name;}
+    var DMG=[['D0','D0 No damage','#cfd8dc'],['D1','D1 Light','#ffe08a'],['D2','D2 Moderate','#ffb04d'],['D3','D3 Heavy','#f26b3a'],['D4','D4 Partial collapse','#c62828'],['D5','D5 Full collapse','#7f1d1d']];
+    var EDGE=[38,50,56,1];
+    function uvr(field,infos,def,title){return {type:'unique-value',field:field,defaultSymbol:def,defaultLabel:'Other',uniqueValueInfos:infos,legendOptions:{title:title}};}
+    function heightVV(f,dflt){return {type:'size',valueExpression:'IIf(IsEmpty($feature.'+f+')||$feature.'+f+'<=0,'+dflt+',$feature.'+f+')',valueUnit:'meters'};}
+    function priBands(kind,which){try{return pWin.priorityBands?pWin.priorityBands(kind,which):null;}catch(e){return null;}}
+    function priTitle(which){return which==='base'?'Base priority':'Operational priority';}
+    function priRenderer(l,idName,kind,which,mk,none){
+      var idf=fieldName(l,idName),d=priBands(kind,which),title=priTitle(which);
+      if(!idf||!d)return null;
+      var classes=d.bands.filter(function(b){return b.ids.length;}).map(function(b){
+        return {label:b.label,symbol:mk(b.color),values:b.ids.map(function(id){return {value:[id]};})};
+      });
+      if(!classes.length)return null;
+      return {type:'unique-value',field:idf,defaultSymbol:mk(none),defaultLabel:'No task',uniqueValueGroups:[{heading:title,classes:classes}],legendOptions:{title:title}};
+    }
+    function buildingRenderer(l,mk){
+      var r=null,f;
+      if(FILT.sym==='base'||FILT.sym==='operational')r=priRenderer(l,'building_id','buildings',FILT.sym,mk,'#e8eaed');
+      if(!r){
+        f=fieldName(l,'damage_code');
+        r=f?uvr(f,DMG.map(function(d){return {value:d[0],label:d[1],symbol:mk(d[2])};}),mk('#cfd8dc'),'Structural damage'):{type:'simple',symbol:mk('#cfd8dc')};
+      }
+      return r;
+    }
+    function restyleAll(){
+      [M2,M3].forEach(function(MM){
+        if(!MM)return;var is3=MM===M3;
+        ['buildings','rubble'].forEach(function(k){
+          var l=MM.map.findLayerById('live-'+k);
+          if(l&&l.loaded){try{styleLayer(l,k,is3);}catch(e){console.warn('Restyle failed',e);}}
+        });
+      });
+    }
+    function styleLayer(l,key,is3d){
+      var r=null,f;
+      if(key==='buildings'){
+        var want=FILT.bh==='orig'?'height_original_m':'height_m',alt=FILT.bh==='orig'?'height_m':'height_original_m';
+        var h=fieldName(l,want)||fieldName(l,alt);
+        var mk=function(c){
+          return is3d?{type:'polygon-3d',symbolLayers:[{type:'extrude',size:h?1:9,material:{color:rgba(c)},edges:{type:'solid',color:EDGE,size:0.5}}]}
+                     :{type:'simple-fill',color:rgba(c),outline:{color:EDGE,width:0.75}};
+        };
+        r=buildingRenderer(l,mk);
+        if(is3d&&h)r.visualVariables=[heightVV(h,3)];
+      }else if(key==='rubble'){
+        var th=fieldName(l,'top_height_m');
+        var mkR=function(c){
+          return is3d?{type:'polygon-3d',symbolLayers:[{type:'extrude',size:th?1:1.5,material:{color:rgba(c)},edges:{type:'solid',color:[93,64,55,1],size:0.5}}]}
+                     :{type:'simple-fill',color:rgba(c),outline:{color:[109,76,65,1],width:0.75}};
+        };
+        r=((FILT.sym==='base'||FILT.sym==='operational')&&priRenderer(l,'rubble_id','rubble',FILT.sym,mkR,'#bcaaa4'))||{type:'simple',symbol:mkR('#bcaaa4')};
+        if(is3d&&th)r.visualVariables=[heightVV(th,1)];
+      }else if(key==='roads'){
+        f=fieldName(l,'condition_code');
+        var ln=function(c,w){return {type:'simple-line',color:rgba(c),width:w,cap:'round',join:'round'};};
+        r=f?uvr(f,[{value:'BLK',label:'Blocked',symbol:ln('#1f4e8c',4)},{value:'PAR',label:'Partly blocked',symbol:ln('#6aa0d8',3.5)},{value:'CLR',label:'Clear',symbol:ln('#b0bec5',2.5)}],ln('#b0bec5',2.5),'Route condition')
+           :{type:'simple',symbol:ln('#b0bec5',2.5)};
+      }else if(key==='eod'){
+        var pt=function(c){
+          return is3d?{type:'point-3d',symbolLayers:[{type:'icon',resource:{primitive:'circle'},size:12,material:{color:rgba(c)},outline:{color:[255,255,255,1],size:1.5}}],verticalOffset:{screenLength:28,maxWorldLength:60,minWorldLength:3},callout:{type:'line',size:1,color:rgba(c)}}
+                     :{type:'simple-marker',style:'circle',size:10,color:rgba(c),outline:{color:[255,255,255,1],width:1.5}};
+        };
+        f=fieldName(l,'uxo_status_code');
+        r=f?uvr(f,[{value:'CON',label:'Confirmed',symbol:pt('#d4453a')},{value:'SUS',label:'Suspected',symbol:pt('#f59e0b')},{value:'DES',label:'Destroyed',symbol:pt('#9e9e9e')}],pt('#d4453a'),'EO status')
+           :{type:'simple',symbol:pt('#d4453a')};
+      }
+      if(r)l.renderer=r;
+    }
+    function mkMap(is3d){
+      var L={};ORDER.forEach(function(p){L[p[0]]=new GraphicsLayer({id:'g-'+p[0],title:p[1],listMode:'show',opacity:LAYER_OPACITY});});
       var bases=mkBases();
       var live=[];
       try{
         var LU=(window.parent&&window.parent.LIVE_URLS)||{};
-        [['buildings','Building levels'],['rubble','Rubble fields'],['eod','EO items'],['roads','Road segments']].forEach(function(p){
+        [['roads','Road segments'],['buildings','Building levels'],['rubble','Rubble fields'],['eod','EO items']].forEach(function(p){
           if(!LU[p[0]])return;
-          live.push(new FeatureLayer({url:LU[p[0]],id:'live-'+p[0],title:'Live: '+p[1],visible:false,outFields:['*'],popupEnabled:true,listMode:'show'}));
+          var fl=new FeatureLayer({url:LU[p[0]],id:'live-'+p[0],title:p[1],visible:true,opacity:LAYER_OPACITY,outFields:['*'],popupEnabled:true,listMode:'show'});
+          fl.when(function(){try{styleLayer(fl,p[0],!!is3d);}catch(e){console.warn('Symbology failed',e);}if(!fl.popupTemplate&&fl.createPopupTemplate)fl.popupTemplate=fl.createPopupTemplate();}).catch(function(e){console.warn('Layer failed: '+p[1],e);});
+          live.push(fl);
         });
       }catch(e){console.warn('Live layers unavailable',e);}
-      var all=ORDER.map(function(p){return L[p[0]];}).concat(live);
+      var all=live.length?live:ORDER.map(function(p){return L[p[0]];});
       return {bases:bases,L:L,live:live,map:new EsriMap({basemap:bases[state.base]||bases.sat,ground:'world-elevation',layers:all})};
     }
     function closeRing(r){var a=r[0],b=r[r.length-1];if(a[0]!==b[0]||a[1]!==b[1]){r=r.slice();r.push([a[0],a[1]]);}return r;}
@@ -2947,22 +3030,12 @@ function esriFrameMain(){
       }
       return {type:'simple-marker',style:'circle',size:6,color:[255,255,255,1],outline:{color:[34,34,34,1],width:1.4}};
     }
-    function popup(it){
-      var a={},fi=[],pf=[],content=[];
-      it.attrs.forEach(function(r,i){a['a'+i]=r[1];fi.push({fieldName:'a'+i,label:r[0]});});
-      it.plan.forEach(function(r,i){a['p'+i]=r[1];pf.push({fieldName:'p'+i,label:r[0]});});
-      if(it.narr)content.push({type:'text',text:it.narr});
-      if(fi.length){content.push({type:'text',text:'<b>Attributes</b>'});content.push({type:'fields',fieldInfos:fi});}
-      content.push({type:'text',text:pf.length?'<b>Planner task</b>':'<b>Planner task</b><br>No task. This feature is already cleared or needs no action.'});
-      if(pf.length)content.push({type:'fields',fieldInfos:pf});
-      return {attributes:a,template:{title:it.title,content:content}};
-    }
     function draw(m,is3d){
       var D=state.data;if(!D)return;
       ORDER.forEach(function(p){m.L[p[0]].removeAll();});
       m.L.roads.addMany(D.roads.map(function(it){return new Graphic({geometry:geometry(it.geom),symbol:{type:'simple-line',color:[255,255,255,0.85],width:it.style.w+3,cap:'round'}});}));
       function add(layer,list){
-        layer.addMany(list.map(function(it){var p=popup(it);return new Graphic({geometry:geometry(it.geom),symbol:symFor(it,is3d),attributes:p.attributes,popupTemplate:p.template});}));
+        layer.addMany(list.map(function(it){return new Graphic({geometry:geometry(it.geom),symbol:symFor(it,is3d),popupEnabled:false});}));
       }
       add(m.L.roads,D.roads);add(m.L.buildings,D.buildings);add(m.L.rubble,D.rubble);add(m.L.tasks,D.tasks);add(m.L.eo,D.eo);
     }
@@ -2992,20 +3065,6 @@ function esriFrameMain(){
       var ext=footprintExtent();if(!ext)return;
       try{await v.goTo(v.type==='3d'?{target:ext,tilt:55}:{target:ext},{duration:anim?800:0});}catch(e){}
     }
-    function legendEl(){
-      var d=document.createElement('div');d.className='esri-widget';
-      d.style.cssText='padding:10px 14px;font:13px/1.5 Arial,Helvetica,sans-serif;min-width:240px;max-height:60vh;overflow:auto';
-      function box(bg,bd,round){return '<i style="display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:'+bg+';border:2px solid '+(bd||'#888')+(round?';border-radius:50%':'')+'"></i>';}
-      function line(c){return '<i style="display:inline-block;width:16px;height:4px;margin-right:8px;vertical-align:3px;background:'+c+'"></i>';}
-      var ramp=['#fecaca','#fca5a5','#f87171','#dc2626','#7f1d1d','#e8eaed'].map(function(c){return '<i style="display:inline-block;width:9px;height:14px;background:'+c+';vertical-align:-2px"></i>';}).join('');
-      d.innerHTML='<div><b>Building fill: operational priority</b></div><div style="margin:2px 0 8px">'+ramp+' &nbsp;0 to 80+, grey = no task</div>'
-        +'<div><b>Building outline: damage</b></div><div style="margin:2px 0 8px">'+box('#fff','#888')+'D0 &nbsp;'+box('#fff','#777')+'D1 &nbsp;'+box('#fff','#555')+'D2 &nbsp;'+box('#fff','#333')+'D3 &nbsp;'+box('#fff','#111')+'D4/D5</div>'
-        +'<div>'+box('#d4453a','#fff',true)+'EO confirmed</div><div>'+box('#d4853a','#fff',true)+'EO suspected</div>'
-        +'<div>'+box('#d7ccc8','#5d4037')+'Rubble</div><div>'+box('#a1887f','#5d4037')+'Rubble on a road</div>'
-        +'<div>'+line('#4a90d9')+'Route blocked</div><div>'+line('#7fb2e5')+'Route partly blocked</div><div>'+line('#9a9a9a')+'Route clear</div>'
-        +'<div>'+box('#fff','#222',true)+'Task marker</div>';
-      return d;
-    }
     function toggle(text,title,cb){
       var d=document.createElement('div');
       d.className='esri-widget esri-widget--button esri-interactive';
@@ -3015,33 +3074,111 @@ function esriFrameMain(){
       d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();cb();}});
       return d;
     }
+    var PANELS=[];
+    function allMaps(){return [M2,M3].filter(Boolean);}
+    function composeExpr(key,lyr){
+      var parts=[],w=(FILT.where[key]||'').trim();
+      if(w)parts.push('('+w+')');
+      var rg=FILT.range[key]||{};
+      Object.keys(rg).forEach(function(fn){
+        var f=fieldName(lyr,fn);if(!f)return;var lo=rg[fn][0],hi=rg[fn][1];
+        if(isFinite(lo))parts.push(f+' >= '+lo);
+        if(isFinite(hi))parts.push(f+' <= '+hi);
+      });
+      return parts.join(' AND ');
+    }
+    function applyFilters(){
+      allMaps().forEach(function(MM){
+        ['roads','buildings','rubble','eod'].forEach(function(k){
+          var lyr=MM.map.findLayerById('live-'+k);if(!lyr)return;
+          lyr.when(function(){var e=composeExpr(k,lyr);lyr.definitionExpression=e||null;}).catch(function(){});
+        });
+      });
+    }
+    function buildFilterPanel(){
+      var el=document.createElement('div');el.className='esri-widget';
+      el.style.cssText='padding:12px;width:310px;max-height:70vh;overflow:auto;font:13px/1.4 Arial,sans-serif;color:#f0f0f0;background:#3a3a3a';
+      function mk(tag,txt,css){var n=document.createElement(tag);if(txt)n.textContent=txt;if(css)n.style.cssText=css;return n;}
+      var title=mk('div','Filter layers (runs on the server)','font-weight:700;margin-bottom:8px');
+      var sel=mk('select',null,'width:100%;margin-bottom:6px');
+      [['buildings','Building levels'],['rubble','Rubble fields'],['eod','EO items'],['roads','Road segments']].forEach(function(p){var o=document.createElement('option');o.value=p[0];o.textContent=p[1];sel.appendChild(o);});
+      var wh=mk('input',null,'width:100%;box-sizing:border-box;margin-bottom:10px');wh.type='text';wh.placeholder="SQL where, e.g. damage_code = 'D3'";
+      var hh=mk('div','Heights (m)','font-weight:700;margin:4px 0 6px');
+      var rows=[['rubble','top_height_m','Rubble: top height'],['buildings','height_original_m','Buildings: original height'],['buildings','height_m','Buildings: height after damage']];
+      var rin=rows.map(function(r){
+        var wrap=mk('div',null,'display:flex;gap:6px;align-items:center;margin-bottom:6px');
+        var lab=mk('span',r[2],'flex:1 1 auto');
+        var lo=mk('input',null,'width:64px');lo.type='number';lo.placeholder='min';lo.step='any';
+        var hi=mk('input',null,'width:64px');hi.type='number';hi.placeholder='max';hi.step='any';
+        wrap.appendChild(lab);wrap.appendChild(lo);wrap.appendChild(hi);return {row:r,wrap:wrap,lo:lo,hi:hi};
+      });
+      var bt=mk('div','Building height in 3D','font-weight:700;margin:10px 0 6px');
+      var bs=mk('select',null,'width:100%;margin-bottom:10px');
+      [['after','After damage (height_m)'],['orig','Before damage (height_original_m)']].forEach(function(p){var o=document.createElement('option');o.value=p[0];o.textContent=p[1];bs.appendChild(o);});
+      var msg=mk('div',null,'font-size:12px;min-height:16px;margin-bottom:8px');
+      var ap=mk('button','Apply','margin-right:6px'),cl=mk('button','Clear all');
+      function sync(){
+        wh.value=FILT.where[sel.value]||'';
+        rin.forEach(function(x){var rg=(FILT.range[x.row[0]]||{})[x.row[1]]||[NaN,NaN];x.lo.value=isFinite(rg[0])?rg[0]:'';x.hi.value=isFinite(rg[1])?rg[1]:'';});
+        bs.value=FILT.bh;
+      }
+      sel.onchange=function(){wh.value=FILT.where[sel.value]||'';};
+      function status(t,bad){msg.style.color=bad?'#ff9a8a':'#ddd';msg.textContent=t;}
+      function readInto(){
+        FILT.where[sel.value]=wh.value.trim();
+        rin.forEach(function(x){
+          var k=x.row[0],f=x.row[1];FILT.range[k]=FILT.range[k]||{};
+          var lo=parseFloat(x.lo.value),hi=parseFloat(x.hi.value);
+          if(isFinite(lo)||isFinite(hi))FILT.range[k][f]=[lo,hi];else delete FILT.range[k][f];
+        });
+      }
+      ap.onclick=function(){
+        var prevBh=FILT.bh;readInto();FILT.bh=bs.value;
+        var M=allMaps()[0],lyr=M&&M.map.findLayerById('live-'+sel.value);
+        if(!lyr){status('That layer is not loaded.',true);return;}
+        var e=composeExpr(sel.value,lyr)||'1=1';status('Checking...');
+        lyr.queryFeatureCount({where:e}).then(function(n){
+          applyFilters();
+          if(prevBh!==FILT.bh){allMaps().forEach(function(MM,i){if(MM===M3){var bl=MM.map.findLayerById('live-buildings');if(bl)styleLayer(bl,'buildings',true);}});}
+          PANELS.forEach(function(pn){pn.sync();});
+          status(n+' feature'+(n===1?'':'s')+' match in '+sel.options[sel.selectedIndex].text+'.');
+        }).catch(function(err){status('Invalid filter: '+((err&&err.message)||'error'),true);});
+      };
+      cl.onclick=function(){
+        FILT.where={};FILT.range={};var changed=FILT.bh!=='after';FILT.bh='after';
+        applyFilters();
+        if(changed&&M3){var bl=M3.map.findLayerById('live-buildings');if(bl)styleLayer(bl,'buildings',true);}
+        PANELS.forEach(function(pn){pn.sync();});status('Filters cleared.');
+      };
+      [title,sel,wh,hh].forEach(function(n){el.appendChild(n);});
+      rin.forEach(function(x){el.appendChild(x.wrap);});
+      [bt,bs,msg,ap,cl].forEach(function(n){el.appendChild(n);});
+      var api={el:el,sync:sync};PANELS.push(api);sync();return api;
+    }
+    var SYMP=[];
+    function buildSymPanel(){
+      var el=document.createElement('div');el.className='esri-widget';
+      el.style.cssText='padding:12px;width:250px;font:13px/1.5 Arial,sans-serif;color:#f0f0f0;background:#3a3a3a';
+      var h=document.createElement('div');h.textContent='Colour buildings by';h.style.cssText='font-weight:700;margin-bottom:8px';el.appendChild(h);
+      var radios=[];
+      [['operational','Operational priority'],['base','Base priority'],['damage','Damage level']].forEach(function(o){
+        var lab=document.createElement('label');lab.style.cssText='display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer';
+        var rb=document.createElement('input');rb.type='radio';rb.name='sym-'+SYMP.length;rb.value=o[0];rb.style.cssText='margin:0;width:auto';
+        rb.onchange=function(){FILT.sym=o[0];restyleAll();SYMP.forEach(function(p){p.sync();});};
+        lab.appendChild(rb);lab.appendChild(document.createTextNode(o[1]));el.appendChild(lab);radios.push(rb);
+      });
+      var n=document.createElement('div');n.textContent='Rubble follows the chosen priority. Roads and EO items keep their status colours.';n.style.cssText='font-size:12px;opacity:.8;margin-top:8px';el.appendChild(n);
+      var api={el:el,sync:function(){radios.forEach(function(r){r.checked=r.value===FILT.sym;});}};
+      SYMP.push(api);api.sync();return api;
+    }
     function initUI(v,is3d,M){
       var ui=v.ui;
       var srch=new Search({view:v});
       ui.add(new Expand({view:v,content:srch,expandIcon:'search',expandTooltip:'Search',group:'tr'}),'top-right');
       try{
-        var liveLyrs=(M&&M.map&&M.map.layers?M.map.layers.toArray():[]).filter(function(l){return /^live-/.test(l.id||'');});
-        if(liveLyrs.length){
-          var fb=document.createElement('div');fb.className='esri-widget';
-          fb.style.cssText='padding:12px;width:290px;font:13px/1.4 Arial,sans-serif;color:#f0f0f0;background:#3a3a3a';
-          var fh=document.createElement('div');fh.textContent='Filter live layers (runs on the server)';fh.style.cssText='font-weight:700;margin-bottom:8px';
-          var fs=document.createElement('select');fs.style.cssText='width:100%;margin-bottom:6px';
-          liveLyrs.forEach(function(l){var o=document.createElement('option');o.value=l.id;o.textContent=l.title;fs.appendChild(o);});
-          var fi=document.createElement('input');fi.type='text';fi.placeholder="SQL where, e.g. damage = 'Destroyed'";fi.style.cssText='width:100%;box-sizing:border-box;margin-bottom:6px';
-          var fm=document.createElement('div');fm.style.cssText='font-size:12px;min-height:16px;margin-bottom:6px';
-          var fa=document.createElement('button');fa.textContent='Apply';fa.style.cssText='margin-right:6px';
-          var fc=document.createElement('button');fc.textContent='Clear';
-          function cur(){return M.map.findLayerById(fs.value);}
-          fa.onclick=function(){
-            var l=cur(),w=fi.value.trim()||'1=1';fm.style.color='#ddd';fm.textContent='Checking...';
-            l.queryFeatureCount({where:w}).then(function(n){
-              l.definitionExpression=w==='1=1'?null:w;l.visible=true;
-              fm.textContent=n+' feature'+(n===1?'':'s')+' match.';
-            }).catch(function(e){fm.style.color='#ff9a8a';fm.textContent='Invalid filter: '+((e&&e.message)||'error');});
-          };
-          fc.onclick=function(){var l=cur();fi.value='';l.definitionExpression=null;fm.style.color='#ddd';fm.textContent='Filter cleared.';};
-          [fh,fs,fi,fm,fa,fc].forEach(function(n){fb.appendChild(n);});
-          ui.add(new Expand({view:v,content:fb,expandIcon:'filter',expandTooltip:'Filter live layers',group:'tr'}),'top-right');
+        if(M&&M.live&&M.live.length){
+          ui.add(new Expand({view:v,content:buildSymPanel().el,expandIcon:'sliders-horizontal',expandTooltip:'Symbology',group:'tr'}),'top-right');
+          ui.add(new Expand({view:v,content:buildFilterPanel().el,expandIcon:'filter',expandTooltip:'Filter layers',group:'tr'}),'top-right');
         }
       }catch(e){console.warn('Filter widget failed',e);}
       var gal=new BasemapGallery({view:v});
@@ -3100,7 +3237,7 @@ function esriFrameMain(){
         }
       });
       ui.add(new Expand({view:v,content:ll,expandIcon:'layers',expandTooltip:'Layers',group:'tr'}),'top-right');
-      ui.add(new Expand({view:v,content:legendEl(),expandIcon:'legend',expandTooltip:'Legend',group:'tr'}),'top-right');
+      if(M&&M.live&&M.live.length)ui.add(new Expand({view:v,content:new Legend({view:v}),expandIcon:'legend',expandTooltip:'Legend',group:'tr'}),'top-right');
       var cc=new CoordinateConversion({view:v});
       ui.add(new Expand({view:v,content:cc,expandIcon:'coordinate-system',expandTooltip:'Coordinates',group:'tr'}),'top-right');
       ui.add(toggle(is3d?'2D':'3D',is3d?'Switch to the 2D map':'Switch to the 3D scene',function(){setMode(!is3d);}),'top-right');
@@ -3134,7 +3271,7 @@ function esriFrameMain(){
       if(!is3d)ui.add(new ScaleBar({view:v,unit:'metric',style:'line'}),'bottom-left');
       reactiveUtils.watch(function(){return M.map.basemap;},function(b){if(b&&b.id)state.base=b.id;});
     }
-    var M2=mkMap();
+    var M2=mkMap(false);
     var v2=new MapView({container:host,map:M2.map,center:[20,32],zoom:5,constraints:{rotationEnabled:false,snapToZoom:false},ui:{components:['zoom','attribution']},background:{color:'#2f2f2f'}});
     initUI(v2,false,M2);
     async function setMode(to3d){
@@ -3142,9 +3279,9 @@ function esriFrameMain(){
       var from=to3d?v2:v3,to;
       try{
         if(to3d&&!v3){
-          M3=mkMap();
+          M3=mkMap(true);
           v3=new SceneView({container:null,map:M3.map,viewingMode:'global',qualityProfile:'medium',ui:{components:['zoom','attribution']}});
-          initUI(v3,true,M3);draw(M3,true);
+          initUI(v3,true,M3);draw(M3,true);applyFilters();
         }
         to=to3d?v3:v2;
         var other=to3d?M3:M2;if(other.bases[state.base]&&other.map.basemap!==other.bases[state.base])other.map.basemap=other.bases[state.base];
@@ -3169,15 +3306,16 @@ function esriFrameMain(){
           await to.goTo({tilt:0,heading:0},{duration:550,easing:'in-out-cubic'}).catch(function(){});
         }
         state.mode=to3d?'3d':'2d';
+        try{applyHL();}catch(e){}
       }catch(err){
         console.error('view switch failed',err);
         try{if(to)to.container=null;from.container=host;}catch(e){}
-        try{from.openPopup({title:'Map',content:to3d?'The 3D scene could not start. It needs hardware graphics (a GPU).':'Could not switch back to the 2D map.',location:from.center});}catch(e){}
+        try{if(pWin&&pWin.status)pWin.status(to3d?'The 3D scene could not start. It needs hardware graphics (a GPU).':'Could not switch back to the 2D map.',1);}catch(e){}
       }
       sw=false;
     }
     EM.setData=function(d,st){
-      state.data=d;draw(M2,false);if(M3)draw(M3,true);
+      state.data=d;try{restyleAll();}catch(e){}draw(M2,false);if(M3)draw(M3,true);
       if(st&&st.base&&M2.bases[st.base]){state.base=st.base;M2.map.basemap=M2.bases[st.base];}
       if(st&&st.center){v2.when().then(function(){return v2.goTo({center:st.center,scale:st.scale},{duration:0});}).catch(function(){});}
       else fit(v2,false);
@@ -3187,24 +3325,32 @@ function esriFrameMain(){
       var v=state.mode==='3d'&&v3?v3:v2;
       try{return {mode:state.mode,base:state.base,center:[v.center.longitude,v.center.latitude],scale:v.scale};}catch(e){return null;}
     };
-    EM.zoomTo=function(b,geoms){
+    var HL=[],HLSEL=null;
+    function applyHL(){
+      HL.forEach(function(h){try{h.remove();}catch(e){}});HL=[];
+      if(!HLSEL)return;
       var v=state.mode==='3d'&&v3?v3:v2,M=state.mode==='3d'&&M3?M3:M2;
+      Object.keys(HLSEL).forEach(function(k){
+        var lyr=M.map.findLayerById('live-'+k);if(!lyr||!HLSEL[k].length)return;
+        v.whenLayerView(lyr).then(function(lv){HL.push(lv.highlight(HLSEL[k]));}).catch(function(){});
+      });
+    }
+    EM.zoomTo=function(b,sel){
+      var v=state.mode==='3d'&&v3?v3:v2;
       var dx=Math.max((b[2]-b[0])*0.6,0.0004),dy=Math.max((b[3]-b[1])*0.6,0.0004);
       v.goTo({target:new Extent({xmin:b[0]-dx,ymin:b[1]-dy,xmax:b[2]+dx,ymax:b[3]+dy,spatialReference:{wkid:4326}})},{duration:600}).catch(function(){});
+      HLSEL=sel||null;applyHL();
       try{
-        [M2,M3].forEach(function(MM){
-          if(!MM)return;
-          if(!MM.sel){MM.sel=new GraphicsLayer({id:'g-sel',listMode:'hide'});MM.map.add(MM.sel);}
-          MM.sel.removeAll();
-          (geoms||[]).forEach(function(g){
-            var sym=g.rings?{type:'simple-fill',color:[0,229,255,0.15],outline:{color:[0,229,255,1],width:3}}
-              :g.paths?{type:'simple-line',color:[0,229,255,1],width:5}
-              :{type:'simple-marker',color:[0,229,255,0.4],size:18,outline:{color:[0,229,255,1],width:3}};
-            MM.sel.add(new Graphic({geometry:geometry(g),symbol:sym}));
-          });
-        });
-      }catch(e){console.warn('highlight failed',e);}
+        var keys=Object.keys(sel||{});
+        if(keys.length===1&&sel[keys[0]].length===1){
+          var lyr=(state.mode==='3d'&&M3?M3:M2).map.findLayerById('live-'+keys[0]);
+          if(lyr)lyr.queryFeatures({objectIds:sel[keys[0]],outFields:['*'],returnGeometry:true}).then(function(r){
+            if(r.features.length)v.openPopup({features:r.features,shouldFocus:false});
+          }).catch(function(){});
+        }else v.closePopup();
+      }catch(e){}
     };
+    EM.clearHighlight=function(){HLSEL=null;applyHL();};
     EM.ready=true;
   });
 }
@@ -3378,7 +3524,6 @@ function render3D(holder){
       if(!el){closeCard();return;}
       const k=el.getAttribute('data-k'),id=el.getAttribute('data-id');
       const o=k==='building'?MODEL.buildings.get(id):k==='rubble'?MODEL.rubble.get(id):k==='eo'?MODEL.liveEOs.find(x=>String(x.eod_id)===id):MODEL.roads.find(x=>String(x.road_id)===id);
-      if(o)openCard(k,o,e);
     });
     holder.addEventListener('dblclick',e=>{if(MAP_MODE==='3d'){e.preventDefault();reset3D();}});
     holder.addEventListener('contextmenu',e=>{if(MAP_MODE==='3d')e.preventDefault();});
@@ -3473,34 +3618,7 @@ function renderKPIs(){
     <div class="map-wrap">
       <div id="map-svg"></div>
     </div>
-    <div class="legend-row" id="map3d-note"${MAP_MODE==='3d'?'':' hidden'}><b>3D view</b> Building height is the surveyed top height, or 3 m per level. Rubble height is its volume divided by its area. EO items are pins. Drag to rotate and tilt, shift-drag or right-drag to pan, scroll or pinch to zoom, double-click to reset.</div>
-    <div class="legend-row" hidden><b>Building fill: operational priority (red choropleth)</b>
-      <div class="legend">
-        ${PRIORITY_RAMP.map(r=>`<span><i style="background:${r.color}"></i>${r.label}</span>`).join('')}
-        <span><i style="background:${NO_TASK_COLOR};border-color:#aaa"></i>no task</span>
-      </div>
-    </div>
-    <div class="legend-row"><b>Building outline: structural damage (thicker and darker for worse damage)</b>
-      <div class="legend">
-        <span><i style="background:#fff;border-color:${DMG_STROKE_COLOR[0]}"></i>D0 no damage</span>
-        <span><i style="background:#fff;border-color:${DMG_STROKE_COLOR[1]}"></i>D1 light</span>
-        <span><i style="background:#fff;border-color:${DMG_STROKE_COLOR[2]}"></i>D2 moderate</span>
-        <span><i style="background:#fff;border-color:${DMG_STROKE_COLOR[3]}"></i>D3 heavy</span>
-        <span><i style="background:#fff;border-color:${DMG_STROKE_COLOR[4]}"></i>D4 and D5 partial or full collapse</span>
-      </div>
-    </div>
-    <div class="legend-row" hidden><b>Overlays</b>
-      <div class="legend">
-        <span><i style="background:#7a2412"></i>rubble intersects a road</span>
-        <span><i style="background:#5a6068"></i>rubble does not intersect a road</span>
-        <span><i style="background:#1f4a78"></i>route blocked</span>
-        <span><i style="background:#6aa0d8"></i>route partially blocked</span>
-        <span><i style="background:#c9d3da"></i>route clear</span>
-        <span><i style="background:#facc15;border-color:#0e1116"></i>EO item confirmed</span>
-        <span><i style="background:#fb923c;border-color:#0e1116"></i>EO item suspected</span>
-        <span><i style="background:#fff;border-color:#0e1116"></i>task marker</span>
-      </div>
-    </div>
+    <div class="legend-row" id="map3d-note"${MAP_MODE==='3d'?'':' hidden'}><b>3D view</b> Buildings are extruded to their height after damage (height_m), or to their original height (height_original_m) if you choose that in the filter panel. Rubble is extruded to top_height_m. Colours follow each layer\'s legend. Drag to rotate and tilt, shift-drag or right-drag to pan, scroll or pinch to zoom, double-click to reset.</div>
     <div class="legend-row" style="margin-top:14px;font-size:var(--fs-sm);font-style:italic;color:var(--mute)">Click any feature for details. Use the buttons on the map to switch between 2D and 3D, change the basemap, turn layers on or off and read the legend.</div>`;
   renderMap();
   wireMapInteractions();
@@ -4502,6 +4620,22 @@ function atFmt(fl,v){
   if(typeof v==='object')return JSON.stringify(v);
   return String(v);
 }
+const VOL={open:false,factor:1};
+function atVolVals(key,obj,bm,topH){
+  const r1=v=>Math.round(v*10)/10;
+  if(key==='buildings'){
+    if(!obj||!obj.footprint)return [null,null,null];
+    const a=ringsArea([obj.footprint]);if(!a)return [null,null,null];
+    const b=bm||{a:0,o:0};
+    return [r1(a),b.a>0?r1(a*b.a):null,b.o>0?r1(a*b.o):null];
+  }
+  if(key==='rubble'){
+    if(!obj||!obj.rings||!obj.rings.length)return [null,null];
+    const a=ringsArea(obj.rings);if(!a)return [null,null];
+    return [r1(a),topH>0?r1(a*topH*VOL.factor):null];
+  }
+  return [];
+}
 function atBuildData(key){
   const def=AT_LAYERS.find(l=>l.key===key);
   const L=(MODEL.originalLayers||{})[key];const feats=(L&&L.features)||[];
@@ -4517,13 +4651,27 @@ function atBuildData(key){
     if(f.domain)numeric=false;
     return Object.assign({},f,{numeric,plan:false});
   });
+  const nf=cols.length;
+  const volDefs=key==='buildings'?[['_area','Footprint area (m²)'],['_vol','Building volume after damage (m³)'],['_vol0','Building volume original (m³)']]
+    :key==='rubble'?[['_area','Rubble area (m²)'],['_vol','Estimated rubble volume (m³)']]:[];
+  for(const v of volDefs)cols.push({name:v[0],alias:v[1],type:'',numeric:true,plan:false,calc:true,domain:null});
   cols.push({name:'_task',alias:'Task ID (plan)',type:'',numeric:false,plan:true,domain:null});
   cols.push({name:'_prio',alias:'Priority (plan)',type:'',numeric:true,plan:true,domain:null});
   const idx=atIndexOf(def);
+  const nameOf=n=>{const f=fields.find(x=>x.name.toLowerCase()===n);return f&&f.name;};
+  const hF=nameOf('height_m'),h0F=nameOf('height_original_m'),tF=nameOf('top_height_m');
+  const bmax={};
+  if(key==='buildings')for(const f of feats){
+    const p=f.properties||{},id=p[def.idf];if(id==null)continue;
+    const b=bmax[id]||(bmax[id]={a:0,o:0});
+    if(hF){const v=+p[hF];if(v>b.a)b.a=v;}
+    if(h0F){const v=+p[h0F];if(v>b.o)b.o=v;}
+  }
   const rows=feats.map((f,i)=>{
     const p=f.properties||{},disp=[],num=[];
-    for(let c=0;c<cols.length-2;c++){const v=p[cols[c].name];disp.push(atFmt(cols[c],v));num.push(typeof v==='number'&&isFinite(v)?v:null);}
+    for(let c=0;c<nf;c++){const v=p[cols[c].name];disp.push(atFmt(cols[c],v));num.push(typeof v==='number'&&isFinite(v)?v:null);}
     const id=p[def.idf],obj=id!=null?idx.get(String(id)):null;
+    for(const v of atVolVals(key,obj,bmax[id],tF?+p[tF]:NaN)){disp.push(v==null?'':String(v));num.push(v);}
     const t=obj&&typeof TASKS!=='undefined'?taskOf(def.kind,obj):null;
     const task=t&&t.id&&t.type?t:null;
     disp.push(task?task.id:'');num.push(null);
@@ -4594,8 +4742,10 @@ function atShell(){
    +'<button type="button" class="alt sm" id="at-clear">Clear selection</button>'
    +'<button type="button" class="alt sm" id="at-zoomsel">Zoom to selected</button>'
    +'<details class="at-colsmenu"><summary class="alt sm">Columns</summary><div class="at-colslist"><div class="at-colsbtns"><button type="button" id="at-colall" class="alt sm">Show all</button></div>'+colList+'</div></details>'
+   +'<button type="button" class="alt sm" id="at-volbtn">Volume</button>'
    +'<button type="button" class="alt sm" id="at-csv">Export CSV</button>'
    +'<button type="button" class="alt sm" id="at-xlsx">Export Excel</button></div>'
+   +'<div class="at-vol" id="at-vol" hidden></div>'
    +'<div class="at-wrap"><table class="at-tbl" data-noexp="1"><thead></thead><tbody></tbody></table></div>'
    +'<div class="at-pager" id="at-pager"></div>';
   AT.built=true;atHead();atRefresh();
@@ -4627,7 +4777,55 @@ function atRefresh(){
   $('at-info').textContent=AT_T(v.length+' of '+tot+' records shown. '+sel.size+' selected.',v.length+' من '+tot+' سجلاً معروضاً. المحدد: '+sel.size+'.');
   const all=$('at-all');if(all){const n=v.filter(r=>sel.has(r.i)).length;all.checked=v.length>0&&n===v.length;all.indeterminate=n>0&&n<v.length;}
   const so=$('at-selonly');if(so)so.classList.toggle('on',AT.selOnly);
+  atVolRender();
   $('at-pager').innerHTML='<button type="button" class="alt sm" data-p="first"'+(AT.page===0?' disabled':'')+'>\u00AB</button><button type="button" class="alt sm" data-p="prev"'+(AT.page===0?' disabled':'')+'>\u2039</button><span>'+AT_T('Page '+(AT.page+1)+' of '+pages,'صفحة '+(AT.page+1)+' من '+pages)+'</span><button type="button" class="alt sm" data-p="next"'+(AT.page>=pages-1?' disabled':'')+'>\u203A</button><button type="button" class="alt sm" data-p="last"'+(AT.page>=pages-1?' disabled':'')+'>\u00BB</button>';
+}
+function atVolRender(){
+  const box=$('at-vol');if(!box)return;
+  const btn=$('at-volbtn');if(btn)btn.classList.toggle('on',VOL.open);
+  box.hidden=!VOL.open;if(!VOL.open)return;
+  const key=AT.layer,D=atCur(),nf=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:1});
+  if(key!=='buildings'&&key!=='rubble'){box.innerHTML='<b>Volume</b><p>Volume can be calculated for Building levels and Rubble fields. Choose one of those layers.</p>';return;}
+  const sel=AT.sel[key]||new Set(),rows=sel.size?D.rows.filter(r=>sel.has(r.i)):AT.view;
+  const scope=sel.size?(sel.size+' selected row'+(sel.size===1?'':'s')):('all '+rows.length+' filtered row'+(rows.length===1?'':'s'));
+  const ci=n=>D.cols.findIndex(c=>c.name===n),iA=ci('_area'),iV=ci('_vol'),iV0=ci('_vol0');
+  let h='<b>Volume</b> <span class="at-vol-scope">Scope: '+scope+'</span>';
+  if(key==='buildings'){
+    const seen=new Set();let n=0,area=0,v1=0,v0=0,noGeom=0,noH=0,noH0=0;
+    for(const r of rows){
+      const id=r.p[D.def.idf];if(id==null||seen.has(id))continue;seen.add(id);n++;
+      if(r.num[iA]==null){noGeom++;continue;}
+      area+=r.num[iA];
+      if(r.num[iV]!=null)v1+=r.num[iV];else noH++;
+      if(r.num[iV0]!=null)v0+=r.num[iV0];else noH0++;
+    }
+    const lost=v0-v1;
+    h+='<table class="at-vol-t" data-noexp="1"><tr><td>Buildings</td><td class="num">'+nf(n)+'</td></tr>'
+     +'<tr><td>Total footprint area</td><td class="num">'+nf(area)+' m²</td></tr>'
+     +'<tr><td>Volume after damage (height_m)</td><td class="num">'+nf(v1)+' m³</td></tr>'
+     +'<tr><td>Volume before damage (height_original_m)</td><td class="num">'+nf(v0)+' m³</td></tr>'
+     +'<tr><td>Volume lost</td><td class="num">'+nf(lost)+' m³'+(v0>0?' ('+nf(lost/v0*100)+'%)':'')+'</td></tr></table>'
+     +'<p class="at-vol-note">Volume is footprint area times the building\'s tallest level height. Each building is counted once, even if several of its levels are in scope.'
+     +(noGeom?' '+noGeom+' without a footprint were skipped.':'')+(noH?' '+noH+' have no height_m.':'')+(noH0?' '+noH0+' have no height_original_m.':'')+'</p>';
+  }else{
+    const rv=D.cols.findIndex(c=>c.name.toLowerCase()==='volume_m3');
+    let n=0,area=0,est=0,rep=0,noGeom=0,noH=0,nrep=0;
+    for(const r of rows){
+      n++;
+      if(r.num[iA]==null){noGeom++;continue;}
+      area+=r.num[iA];
+      if(r.num[iV]!=null)est+=r.num[iV];else noH++;
+      if(rv>=0&&r.num[rv]!=null){rep+=r.num[rv];nrep++;}
+    }
+    h+='<label class="at-vol-f">Shape factor <input type="number" id="at-vol-f" min="0.05" max="1" step="0.05" value="'+VOL.factor+'"></label>'
+     +'<table class="at-vol-t" data-noexp="1"><tr><td>Rubble fields</td><td class="num">'+nf(n)+'</td></tr>'
+     +'<tr><td>Total area</td><td class="num">'+nf(area)+' m²</td></tr>'
+     +'<tr><td>Estimated volume (area × top_height_m × factor)</td><td class="num">'+nf(est)+' m³</td></tr>'
+     +(rv>=0?'<tr><td>Reported volume (volume_m3)</td><td class="num">'+nf(rep)+' m³</td></tr><tr><td>Estimate minus reported</td><td class="num">'+nf(est-rep)+' m³</td></tr>':'')
+     +'</table><p class="at-vol-note">A shape factor of 1 treats each rubble field as a flat-topped block. Use a lower value (about 0.5) for heaps that taper to a peak.'
+     +(noGeom?' '+noGeom+' without geometry were skipped.':'')+(noH?' '+noH+' have no top_height_m.':'')+'</p>';
+  }
+  box.innerHTML=h;
 }
 function renderAttributes(){
   if(AT.model===MODEL)AT.data=null;
@@ -4655,16 +4853,19 @@ function atWithMap(fn){
   },150);
 }
 function atZoomRows(rows){
-  const def=atDef(),geoms=[],b=[1e9,1e9,-1e9,-1e9];
+  const def=atDef(),geoms=[],b=[1e9,1e9,-1e9,-1e9],oids=[];
+  const meta=LAYER_META&&LAYER_META[def.key];
+  const oidName=meta&&(meta.oidField||meta.objectIdField||((meta.fields||[]).find(f=>f.type==='esriFieldTypeOID')||{}).name);
   for(const r of rows){
     if(!r.obj)continue;const g=atGeomOf(def,r.obj);if(!g)continue;
     geoms.push(g);const k=atBoundsOf(g);
     b[0]=Math.min(b[0],k[0]);b[1]=Math.min(b[1],k[1]);b[2]=Math.max(b[2],k[2]);b[3]=Math.max(b[3],k[3]);
+    const o=oidName?r.p[oidName]:null;if(o!=null)oids.push(o);
   }
   if(!geoms.length){status('The selected records have no geometry to show.',1);return;}
   atWithMap(EM=>{
-    EM.zoomTo(b,geoms);
-    if(rows.length===1&&rows[0].obj){try{openCard(def.kind,rows[0].obj,null,null);if(FC){FC.docked=true;renderCard(true);}}catch(e){console.warn(e);}}
+    const sel={};sel[def.key]=oids;
+    EM.zoomTo(b,sel);
     status('Zoomed to '+geoms.length+' feature'+(geoms.length===1?'':'s')+'.');
   });
 }
@@ -4693,12 +4894,13 @@ function atExportXLSX(){
   let tq=0;
   host.addEventListener('input',e=>{
     const t=e.target;
-    if(t.id==='at-q'){clearTimeout(tq);tq=setTimeout(()=>{AT.q=t.value;AT.page=0;atRefresh();},200);}
-    else if(t.classList.contains('at-f')){clearTimeout(tq);tq=setTimeout(()=>{(AT.cf[AT.layer]||(AT.cf[AT.layer]={}))[t.dataset.c]=t.value;AT.page=0;atRefresh();},250);}
+    if(t.id==='at-q'){AT.q=t.value;clearTimeout(tq);tq=setTimeout(()=>{AT.page=0;atRefresh();},200);}
+    else if(t.classList.contains('at-f')){(AT.cf[AT.layer]||(AT.cf[AT.layer]={}))[t.dataset.c]=t.value;clearTimeout(tq);tq=setTimeout(()=>{AT.page=0;atRefresh();},250);}
   });
   host.addEventListener('change',e=>{
     const t=e.target;
-    if(t.id==='at-size'){AT.size=+t.value;AT.page=0;atRefresh();}
+    if(t.id==='at-vol-f'){const f=parseFloat(t.value);VOL.factor=isFinite(f)?Math.min(1,Math.max(0.05,f)):1;if(AT.data)delete AT.data[AT.layer];atShell();}
+    else if(t.id==='at-size'){AT.size=+t.value;AT.page=0;atRefresh();}
     else if(t.id==='at-all'){const sel=AT.sel[AT.layer]||(AT.sel[AT.layer]=new Set());for(const r of AT.view){if(t.checked)sel.add(r.i);else sel.delete(r.i);}atRefresh();}
     else if(t.classList.contains('at-rck')){const i=+t.closest('tr').dataset.i,sel=AT.sel[AT.layer]||(AT.sel[AT.layer]=new Set());if(t.checked)sel.add(i);else sel.delete(i);t.closest('tr').classList.toggle('sel',t.checked);atRefresh();}
     else if(t.closest&&t.closest('.at-colslist')&&t.dataset.c!=null){const h=AT.hidden[AT.layer]||(AT.hidden[AT.layer]=new Set()),i=+t.dataset.c;if(t.checked)h.delete(i);else h.add(i);atHead();atRefresh();}
@@ -4727,6 +4929,7 @@ function atExportXLSX(){
     if(t.closest('#at-clear')){(AT.sel[AT.layer]||new Set()).clear();AT.selOnly=false;atRefresh();return;}
     if(t.closest('#at-zoomsel')){const sel=AT.sel[AT.layer]||new Set();const rows=D.rows.filter(r=>sel.has(r.i));if(!rows.length){status('Select one or more rows first.',1);return;}atZoomRows(rows);return;}
     if(t.closest('#at-colall')){AT.hidden[AT.layer]=new Set();atShell();return;}
+    if(t.closest('#at-volbtn')){VOL.open=!VOL.open;atVolRender();return;}
     if(t.closest('#at-csv')){atExportCSV();return;}
     if(t.closest('#at-xlsx')){atExportXLSX();return;}
   });
@@ -4736,6 +4939,22 @@ function atExportXLSX(){
   });
 })();
 
+
+function priorityBands(kind,which){
+  const out=PRIORITY_RAMP.map(r=>({label:r.label,color:r.color,ids:[]}));
+  if(!MODEL||!TASKS||!TASKS.length)return {bands:out};
+  const best={},types=kind==='rubble'?['rubble']:['building','composite'];
+  for(const t of TASKS){
+    if(types.indexOf(t.type)<0||t.source_id==null)continue;
+    const pr=which==='base'?t.priority:t.priority_effective;if(typeof pr!=='number'||isNaN(pr))continue;
+    if(!(t.source_id in best)||pr>best[t.source_id])best[t.source_id]=pr;
+  }
+  for(const id in best){
+    const pr=best[id];let i=PRIORITY_RAMP.findIndex(r=>pr>=r.min&&pr<r.max);if(i<0)i=out.length-1;
+    out[i].ids.push(String(id));
+  }
+  return {bands:out};
+}
 function showExportMenu(anchor){
   let m=$('exp-menu');if(m){m.remove();return;}
   m=document.createElement('div');m.id='exp-menu';m.setAttribute('role','menu');
@@ -4763,6 +4982,10 @@ const AR_DICT={"Urban Clearance Planner": "مخطط إزالة الأنقاض ا
 "Zoom to selected":"التكبير إلى المحدد",
 "Columns":"الأعمدة",
 "Show all":"إظهار الكل",
+"Volume":"الحجم",
+"Operational priority":"الأولوية التشغيلية",
+"Base priority":"الأولوية الأساسية",
+"Damage level":"مستوى الضرر",
 "Export CSV":"تصدير CSV",
 "Export Excel":"تصدير Excel",
 "Building levels":"طوابق المباني",
