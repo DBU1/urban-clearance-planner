@@ -855,6 +855,19 @@ main .table-wrap{margin:var(--space-2) 0 var(--space-4)}
 .tabs button .kbd-n{margin-left:auto;font-size:var(--fs-xs);opacity:.45;font-variant-numeric:tabular-nums}
 body.side-collapsed .tabs button .kbd-n{display:none}
 @media(prefers-reduced-motion:reduce){.pie-svg path,.pie-svg circle.pie-ring,.chart-card svg:not(.pie-svg){animation:none}}
+
+/* === BIM Conversion & Roof Analysis Panel === */
+.bim-box{margin-top:12px;padding:10px;border:1px solid var(--line);background:light-dark(#f6f7f8,#1c1f24)}
+.bim-box h5{margin:0 0 8px;font:700 12px/1.2 Arial;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.bim-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bim-grid label{margin:0;font-size:11px;font-weight:700;color:var(--mute)}
+.bim-grid input,.bim-grid select{margin-top:2px;padding:5px 6px;font-size:12px}
+.bim-actions{display:flex;gap:6px;margin-top:10px}
+.bim-actions button{margin:0;padding:6px 10px;font-size:12px}
+.bim-res{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;line-height:1.5}
+.bim-res table{width:100%;margin-top:6px;font-size:11px}
+.bim-badge{display:inline-block;padding:2px 6px;font-size:10px;font-weight:700;background:var(--ok);color:#fff;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+
 </style>
 <style id="rtl-css">
 html[dir=rtl] body{font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif}
@@ -2912,6 +2925,173 @@ function followCard(){
   const r=wrap.getBoundingClientRect(),p={x:r.width/2,y:r.height/2};
   FC.ev={clientX:r.left+p.x,clientY:r.top+p.y};positionCard(c);
 }
+
+/* === BIM Conversion, Storey Hierarchy & Roof Analysis === */
+const BIM_STORE = new Map();
+
+function buildBimFromBuilding(u, options = {}) {
+  const storeys = Math.max(1, Math.round(Number(options.storeys ?? u.floors_total ?? 1)));
+  const defaultFloorH = (u.building_type_code === 'COM' || u.building_type_code === 'IND' || u.building_type_code === 'INS') ? 3.8 : 3.2;
+  const floorHeight = Math.max(2.0, Number(options.floorHeight ?? defaultFloorH));
+  const roofType = options.roofType || 'flat';
+  const parapetHeight = roofType === 'flat' ? Math.max(0, Number(options.parapetHeight ?? 0.6)) : 0;
+  const setbackMeters = Math.max(0, Number(options.setbackMeters ?? 1.0));
+  const obstructionPct = Math.min(0.85, Math.max(0, Number(options.obstructionPct ?? 0.10)));
+
+  const totalHeight = Number((storeys * floorHeight).toFixed(2));
+  const ifcStoreys = Array.from({ length: storeys }, (_, idx) => ({
+    name: `Storey_${idx + 1}`,
+    ifcClass: 'IfcBuildingStorey',
+    levelIndex: idx,
+    elevationMeters: Number((idx * floorHeight).toFixed(2)),
+    heightMeters: floorHeight
+  }));
+
+  return {
+    buildingId: u.building_id,
+    buildingType: u.building_type || u.building_type_code || 'Unknown',
+    storeys,
+    floorHeight,
+    totalHeight,
+    footprint: u.footprint || [],
+    centroid: u.centroid || null,
+    ifcHierarchy: {
+      IfcBuilding: {
+        name: `Building_${u.building_id}`,
+        heightMeters: totalHeight,
+        storeys: ifcStoreys,
+        roof: {
+          ifcClass: 'IfcRoof',
+          roofType,
+          baseElevationMeters: totalHeight,
+          parapetHeightMeters: parapetHeight
+        }
+      }
+    },
+    analysisParams: { roofType, parapetHeight, setbackMeters, obstructionPct }
+  };
+}
+
+function analyzeConvertedBuilding(bimModel, u) {
+  const footprintAreaSqM = Number((u.area_m2 || (u.footprint && u.footprint.length >= 3 ? ringsArea([u.footprint]) : 0) || 0).toFixed(2));
+  const { roofType, parapetHeight, setbackMeters, obstructionPct } = bimModel.analysisParams;
+
+  const perimeterEst = Math.sqrt(Math.max(footprintAreaSqM, 1)) * 4;
+  const setbackLoss = Math.min(footprintAreaSqM * 0.5, perimeterEst * setbackMeters);
+  const grossUsable = Math.max(0, footprintAreaSqM - setbackLoss);
+  const slopeFactor = roofType === 'flat' ? 1.0 : 0.85;
+  const usableRoofAreaSqM = Number((grossUsable * slopeFactor * (1 - obstructionPct)).toFixed(2));
+
+  const neighbors = [];
+  if (typeof MODEL !== 'undefined' && MODEL && MODEL.buildings && u.centroid) {
+    for (const other of MODEL.buildings.values()) {
+      if (other.building_id === u.building_id || !other.centroid) continue;
+      const dx = (other.centroid[0] - u.centroid[0]) * Math.cos(u.centroid[1] * Math.PI / 180) * 111320;
+      const dy = (other.centroid[1] - u.centroid[1]) * 110574;
+      const dist = Math.hypot(dx, dy);
+      if (dist <= 60) {
+        const otherBim = BIM_STORE.get(other.building_id);
+        const otherH = otherBim ? otherBim.totalHeight : ((+other.height_m > 0) ? +other.height_m : Math.max(1, other.floors_total || 1) * 3.2);
+        neighbors.push({ id: other.building_id, distM: Math.round(dist), heightM: Number(otherH.toFixed(2)) });
+      }
+    }
+  }
+
+  const tallerNeighbors = neighbors.filter(n => n.heightM > bimModel.totalHeight);
+  const maxNeighborH = neighbors.reduce((m, n) => Math.max(m, n.heightM), 0);
+
+  return {
+    totalHeightMeters: bimModel.totalHeight,
+    storeyCount: bimModel.storeys,
+    floorHeightMeters: bimModel.floorHeight,
+    footprintAreaSqM,
+    usableRoofAreaSqM,
+    roofType,
+    parapetHeightMeters: parapetHeight,
+    nearbyCount: neighbors.length,
+    tallerNeighborCount: tallerNeighbors.length,
+    maxNeighborHeightMeters: maxNeighborH
+  };
+}
+
+function generateMinimalIfcStep(bimModel) {
+  const b = bimModel.ifcHierarchy.IfcBuilding;
+  const lines = [
+    'ISO-10303-21;',
+    'HEADER;',
+    "FILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');",
+    `FILE_NAME('${bimModel.buildingId}.ifc','${new Date().toISOString()}',('Urban Clearance Planner'),('LibMAC'),'','','');`,
+    "FILE_SCHEMA(('IFC4'));",
+    'ENDSEC;',
+    'DATA;',
+    `#1=IFCPROJECT('0001',$,'Urban_Clearance_BIM',$,$,$,$,$,$);`,
+    `#2=IFCSITE('0002',$,'Site_${bimModel.buildingId}',$,$,$,$,$,.ELEMENT.,$,$,$,$,$);`,
+    `#3=IFCBUILDING('0003',$,'${b.name}',$,$,$,$,$,.ELEMENT.,$,$,$);`
+  ];
+  let id = 10;
+  for (const st of b.storeys) {
+    lines.push(`#${id}=IFCBUILDINGSTOREY('ST_${st.levelIndex + 1}',$,'${st.name}',$,$,$,$,$,.ELEMENT.,${st.elevationMeters.toFixed(2)});`);
+    id++;
+  }
+  lines.push(`#${id}=IFCROOF('RF_1',$,'Roof_${b.roof.roofType}_Elev_${b.roof.baseElevationMeters}m',$,$,$,$,$,.${b.roof.roofType.toUpperCase()}ROOF.);`);
+  lines.push('ENDSEC;');
+  lines.push('END-ISO-10303-21;');
+  return lines.join('\n');
+}
+
+function renderBimCardSection(u) {
+  if (!u || !u.building_id) return '';
+  const existing = BIM_STORE.get(u.building_id);
+  const defStoreys = existing ? existing.storeys : Math.max(1, u.floors_total || 1);
+  const defFloorH = existing ? existing.floorHeight : ((u.building_type_code === 'COM' || u.building_type_code === 'IND') ? 3.8 : 3.2);
+  const defRoof = existing ? existing.analysisParams.roofType : 'flat';
+  const defParapet = existing ? existing.analysisParams.parapetHeight : 0.6;
+  const defObs = existing ? Math.round(existing.analysisParams.obstructionPct * 100) : 10;
+
+  let resHtml = '';
+  if (existing && existing._lastAnalysis) {
+    const a = existing._lastAnalysis;
+    const storeysList = existing.ifcHierarchy.IfcBuilding.storeys
+      .map(s => `${s.name}: +${s.elevationMeters}m`)
+      .join(' · ');
+    resHtml = `
+      <div class="bim-res">
+        <span class="bim-badge">BIM Active (${a.storeyCount} IfcBuildingStoreys + IfcRoof)</span>
+        <table class="fc-table">
+          <tr><td class="k">Extruded Height</td><td><b>${a.totalHeightMeters} m</b> (${a.storeyCount} × ${a.floorHeightMeters} m)</td></tr>
+          <tr><td class="k">Footprint Area</td><td>${a.footprintAreaSqM.toLocaleString()} m²</td></tr>
+          <tr><td class="k">Usable Roof Area</td><td><b>${a.usableRoofAreaSqM.toLocaleString()} m²</b> (${a.roofType}, parapet ${a.parapetHeightMeters} m)</td></tr>
+          <tr><td class="k">Neighbor Shading (60 m)</td><td>${a.tallerNeighborCount} taller of ${a.nearbyCount} nearby (max ${a.maxNeighborHeightMeters} m)</td></tr>
+          <tr><td class="k">IFC Storey Elevations</td><td>${esc(storeysList)}</td></tr>
+        </table>
+      </div>`;
+  }
+
+  return `
+    <div class="bim-box" id="bim-card-box">
+      <h5>3D BIM &amp; Roof Analysis</h5>
+      <div class="bim-grid">
+        <div><label>Storeys<input type="number" id="bim-in-storeys" min="1" max="120" value="${defStoreys}"></label></div>
+        <div><label>Floor Height (m)<input type="number" id="bim-in-floorh" step="0.1" min="2.0" max="10" value="${defFloorH}"></label></div>
+        <div><label>Roof Type
+          <select id="bim-in-roof">
+            <option value="flat"${defRoof === 'flat' ? ' selected' : ''}>Flat</option>
+            <option value="gable"${defRoof === 'gable' ? ' selected' : ''}>Gable</option>
+            <option value="hip"${defRoof === 'hip' ? ' selected' : ''}>Hip</option>
+          </select>
+        </label></div>
+        <div><label>Parapet Height (m)<input type="number" id="bim-in-parapet" step="0.1" min="0" max="5" value="${defParapet}"></label></div>
+        <div><label>Roof Obstructions (%)<input type="number" id="bim-in-obs" min="0" max="85" value="${defObs}"></label></div>
+        <div><label>Edge Setback (m)<input type="number" id="bim-in-setback" step="0.5" min="0" max="10" value="${existing ? existing.analysisParams.setbackMeters : 1.0}"></label></div>
+      </div>
+      <div class="bim-actions">
+        <button type="button" data-a="convert-bim">Convert to BIM &amp; Analyze</button>
+        ${existing ? '<button type="button" class="alt" data-a="export-ifc">Export IFC</button>' : ''}
+      </div>
+      ${resHtml}
+    </div>`;
+}
+
 function renderCard(place){
   if(!FC)return;
   const wrap=document.querySelector('.map-wrap');if(!wrap)return;
@@ -2949,6 +3129,34 @@ document.addEventListener('click',e=>{
   else if(a==='collapse'){FC.collapsed=!FC.collapsed;$('fcard').classList.toggle('collapsed',FC.collapsed);}
   else if(a==='dock'){FC.docked=!FC.docked;renderCard(true);}
   else if(a==='zoom')zoomToFC();
+  else if(a==='convert-bim'&&FC.kind==='building'){
+    const u=FC.obj;
+    const bim=buildBimFromBuilding(u,{
+      storeys:+$('bim-in-storeys').value||1,
+      floorHeight:+$('bim-in-floorh').value||3.2,
+      roofType:$('bim-in-roof').value||'flat',
+      parapetHeight:+$('bim-in-parapet').value||0,
+      obstructionPct:(+$('bim-in-obs').value||0)/100,
+      setbackMeters:+$('bim-in-setback').value||1.0
+    });
+    bim._lastAnalysis=analyzeConvertedBuilding(bim,u);
+    BIM_STORE.set(u.building_id,bim);
+    u.height_m=bim.totalHeight;
+    u.floors_total=bim.storeys;
+    renderCard(false);
+    if(typeof renderMap==='function')renderMap();
+  }
+  else if(a==='export-ifc'&&FC.kind==='building'){
+    const bim=BIM_STORE.get(FC.obj.building_id);
+    if(bim){
+      const blob=new Blob([generateMinimalIfcStep(bim)],{type:'application/x-step'});
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(blob);
+      link.download=`${bim.buildingId}_BIM.ifc`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+  }
   else if(a==='prev'||a==='next'){FC.i=(FC.i+(a==='next'?1:-1)+FC.records.length)%FC.records.length;renderCard(true);}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&FC)closeCard();});
@@ -3114,6 +3322,7 @@ function esriFrameMain(){
             var n=document.createElement('div');
             n.style.cssText='padding:0 0 8px;line-height:1.5';
             try{n.innerHTML=window.parent.popupNarr(key,ev.graphic.attributes);}catch(e){}
+            if(key==='buildings'){var bt=document.createElement('button');bt.type='button';bt.textContent='Open BIM model';bt.style.cssText='display:block;margin:8px 0;padding:8px 12px;cursor:pointer';bt.onclick=function(){window.parent.openBim(ev.graphic.attributes.building_id);};n.appendChild(bt);}
             return n;
           }});
           var rest=Array.isArray(c)?c:typeof c==='string'?[{type:'text',text:c}]:c?[c]:[{type:'fields'}];
@@ -5825,5 +6034,126 @@ document.querySelectorAll('input').forEach(i=>i.setAttribute('autocomplete',i.ty
 </script>
 <script>
 window.addEventListener("load",function(){var d=document.getElementById("esri-sdk-theme-dock"),b=document.getElementById("lang-toggle");if(d&&b)d.appendChild(b);});
+</script>
+<style id="bs-css">
+#bs-open{width:auto!important;left:auto;margin:0;display:none;position:fixed;right:16px;bottom:72px;z-index:9000;padding:12px 18px}
+body[data-screen="app"] #bs-open{display:block}
+#bs{width:min(960px,96vw);max-height:92vh;padding:16px;border:1px solid #888;background:Canvas;color:CanvasText;font:14px Arial,sans-serif;overflow:auto}
+#bs-x{width:auto!important;margin:0}
+#bs::backdrop{background:rgba(0,0,0,.55)}
+#bs .row{display:flex;gap:16px;flex-wrap:wrap}
+#bs .side{flex:1 1 250px;display:grid;gap:8px;align-content:start}
+#bs canvas{flex:3 1 420px;min-width:0;width:100%;height:440px;background:#2b2b2a;cursor:grab;touch-action:none}
+#bs select,#bs input{width:100%;box-sizing:border-box;padding:6px}
+</style>
+<button type="button" id="bs-open" class="dark">BIM model</button>
+<dialog id="bs" aria-label="BIM model">
+<div class="row" style="justify-content:space-between;margin-bottom:12px"><b>BIM model</b><button type="button" id="bs-x">Close</button></div>
+<div class="row"><div class="side">
+<label>Building<select id="bs-b"></select></label>
+<label>Storeys<input id="bs-n" type="number" min="1" max="60"></label>
+<label>Floor height (m)<input id="bs-h" type="number" min="2" max="10" step="0.1"></label>
+<div id="bs-info" aria-live="polite"></div>
+<button type="button" id="bs-ifc" class="dark">Export IFC</button>
+</div><canvas id="bs-c" aria-label="3D view of the building. Drag to rotate."></canvas></div>
+</dialog>
+<script>
+(function(){
+const el=i=>document.getElementById(i),dlg=el('bs'),cv=el('bs-c');
+let yaw=0.7,drag=null,cur=null;
+const list=()=>MODEL?[...MODEL.buildings.values()].filter(u=>u.footprint&&u.footprint.length>=3):[];
+function ring(u){
+  const f=u.footprint,la=f.reduce((a,p)=>a+p[1],0)/f.length,k=111320*Math.cos(la*Math.PI/180);
+  let r=f.map(p=>[(p[0]-f[0][0])*k,(p[1]-f[0][1])*110574]);
+  const a=r[0],z=r[r.length-1];if(Math.hypot(a[0]-z[0],a[1]-z[1])<0.01)r.pop();
+  let A=0;r.forEach((p,i)=>{const q=r[(i+1)%r.length];A+=p[0]*q[1]-q[0]*p[1];});
+  if(A<0)r.reverse();
+  const cx=r.reduce((s,p)=>s+p[0],0)/r.length,cy=r.reduce((s,p)=>s+p[1],0)/r.length;
+  return {r:r.map(p=>[p[0]-cx,p[1]-cy]),area:Math.abs(A)/2};
+}
+const num=(id,lo,hi)=>Math.min(hi,Math.max(lo,+el(id).value||lo));
+function pick(){
+  const u=list().find(x=>String(x.building_id)===el('bs-b').value);if(!u)return;
+  cur=Object.assign({u},ring(u));
+  el('bs-n').value=Math.max(1,Math.round(u.floors_total||1));el('bs-h').value=3.2;draw();
+}
+function draw(){
+  const w=cv.clientWidth,h=cv.clientHeight,g=cv.getContext('2d');cv.width=w;cv.height=h;
+  if(!cur)return;
+  const n=Math.round(num('bs-n',1,60)),fh=num('bs-h',2,10),H=n*fh;
+  const R=Math.max(...cur.r.map(p=>Math.hypot(p[0],p[1])),1);
+  const s=Math.min(w/(2.3*R),h/(1.2*R+H*0.85+4));
+  const c=Math.cos(yaw),sn=Math.sin(yaw);
+  const rot=p=>[p[0]*c-p[1]*sn,p[0]*sn+p[1]*c];
+  const P=(p,z)=>{const q=rot(p);return [w/2+q[0]*s,h/2-q[1]*s*0.5-(z-H/2)*s*0.85];};
+  const poly=(pts,fill)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=fill;g.fill();g.strokeStyle='#222';g.stroke();};
+  const walls=cur.r.map((a,i)=>[a,cur.r[(i+1)%cur.r.length]]).sort((x,y)=>(rot(y[0])[1]+rot(y[1])[1])-(rot(x[0])[1]+rot(x[1])[1]));
+  poly(cur.r.map(p=>P(p,0)),'#777');
+  for(let i=0;i<n;i++){
+    walls.forEach(([a,b])=>{const d=rot([b[0]-a[0],b[1]-a[1]]),l=Math.round(52+22*Math.abs(d[0])/(Math.hypot(d[0],d[1])||1));
+      poly([P(a,i*fh),P(b,i*fh),P(b,(i+1)*fh),P(a,(i+1)*fh)],'hsl(35,18%,'+l+'%)');});
+  }
+  poly(cur.r.map(p=>P(p,H)),'#b9b4aa');
+  el('bs-info').innerHTML='Height: <b>'+H.toFixed(1)+' m</b><br>Footprint: <b>'+Math.round(cur.area)+' m²</b><br>Gross floor area: <b>'+Math.round(cur.area*n)+' m²</b><br>Damage code: <b>'+esc(String(cur.u.damage_code||'-'))+'</b>';
+}
+function ifc(){
+  const n=Math.round(num('bs-n',1,60)),fh=num('bs-h',2,10),out=[];
+  const add=t=>{out.push('#'+(out.length+1)+'='+t+';');return '#'+out.length;};
+  const C='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
+  const gid=()=>"'"+C[Math.random()*4|0]+Array.from({length:21},()=>C[Math.random()*64|0]).join('')+"'";
+  const R=v=>v.toFixed(4),name=String(cur.u.building_id).replace(/[^\w .-]/g,'_');
+  const pt=a=>add('IFCCARTESIANPOINT(('+a.map(R).join(',')+'))');
+  const axis=z=>add('IFCAXIS2PLACEMENT3D('+pt([0,0,z])+',$,$)');
+  const place=z=>add('IFCLOCALPLACEMENT($,'+axis(z)+')');
+  const mm=add('IFCSIUNIT(*,.LENGTHUNIT.,$,.METRE.)'),units=add('IFCUNITASSIGNMENT(('+mm+'))');
+  const ctx=add("IFCGEOMETRICREPRESENTATIONCONTEXT($,'Model',3,1.E-5,"+axis(0)+',$)');
+  const up=add('IFCDIRECTION((0.,0.,1.))');
+  const prj=add('IFCPROJECT('+gid()+",$,'Urban clearance',$,$,$,$,("+ctx+'),'+units+')');
+  const site=add('IFCSITE('+gid()+",$,'Site',$,$,"+place(0)+',$,$,.ELEMENT.,$,$,$,$,$)');
+  const bld=add('IFCBUILDING('+gid()+",$,'"+name+"',$,$,"+place(0)+',$,$,.ELEMENT.,$,$,$)');
+  const agg=(a,b)=>add('IFCRELAGGREGATES('+gid()+',$,$,$,'+a+',('+b.join(',')+'))');
+  const solid=(pts,depth)=>{
+    const p=pts.map(q=>pt(q));p.push(p[0]);
+    const prof=add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,'+add('IFCPOLYLINE(('+p.join(',')+'))')+')');
+    const body=add('IFCEXTRUDEDAREASOLID('+prof+','+axis(0)+','+up+','+R(depth)+')');
+    const rep=add('IFCSHAPEREPRESENTATION('+ctx+",'Body','SweptSolid',("+body+'))');
+    return add('IFCPRODUCTDEFINITIONSHAPE($,$,('+rep+'))');
+  };
+  const elem=(type,label,z,shape,kind)=>add(type+'('+gid()+",$,'"+label+"',$,$,"+place(z)+','+shape+',$,'+kind+')');
+  const storeys=[];
+  for(let i=0;i<n;i++){
+    const z=i*fh,st=add('IFCBUILDINGSTOREY('+gid()+",$,'Storey "+(i+1)+"',$,$,"+place(z)+',$,$,.ELEMENT.,'+R(z)+')');
+    const items=[elem('IFCSLAB','Floor '+(i+1),z,solid(cur.r,0.2),'.FLOOR.')];
+    cur.r.forEach((a,j)=>{
+      const b=cur.r[(j+1)%cur.r.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<0.05)return;
+      const x=-(b[1]-a[1])/L*0.2,y=(b[0]-a[0])/L*0.2;
+      items.push(elem('IFCWALL','Wall '+(i+1)+'.'+(j+1),z+0.2,solid([a,b,[b[0]+x,b[1]+y],[a[0]+x,a[1]+y]],fh-0.2),'.NOTDEFINED.'));
+    });
+    if(i===n-1)items.push(elem('IFCSLAB','Roof',n*fh,solid(cur.r,0.2),'.ROOF.'));
+    add('IFCRELCONTAINEDINSPATIALSTRUCTURE('+gid()+',$,$,$,('+items.join(',')+'),'+st+')');
+    storeys.push(st);
+  }
+  agg(prj,[site]);agg(site,[bld]);agg(bld,storeys);
+  return ["ISO-10303-21;","HEADER;","FILE_DESCRIPTION((''),'2;1');","FILE_NAME('"+name+".ifc','"+new Date().toISOString().slice(0,19)+"',(''),(''),'','','');","FILE_SCHEMA(('IFC4'));","ENDSEC;","DATA;",...out,"ENDSEC;","END-ISO-10303-21;"].join('\n');
+}
+window.openBim=function(id){
+  const all=list();
+  el('bs-b').innerHTML=all.map(u=>'<option>'+esc(String(u.building_id))+'</option>').join('');
+  if(id!=null)el('bs-b').value=String(id);
+  if(!dlg.open)dlg.showModal();
+  cur=null;
+  if(all.length)pick();else{draw();el('bs-info').textContent='No building footprints loaded. Load the data first.';}
+  el('bs-ifc').disabled=!cur;
+};
+el('bs-open').onclick=()=>openBim();el('bs-x').onclick=()=>dlg.close();
+el('bs-b').onchange=pick;el('bs-n').oninput=el('bs-h').oninput=draw;
+cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId);};
+cv.onpointermove=e=>{if(drag===null)return;yaw+=(e.clientX-drag)*0.01;drag=e.clientX;draw();};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null;};
+el('bs-ifc').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ifc()],{type:'application/x-step'}));
+  a.download=String(cur.u.building_id).replace(/[^\w.-]/g,'_')+'.ifc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+})();
 </script>
 </body></html>
