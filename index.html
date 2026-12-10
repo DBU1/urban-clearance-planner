@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clearance Operations in Urban Areas Planner</title>
+<title>Urban Clearance Planner</title>
 <style>
 :root{color-scheme:light;--bg:light-dark(#fff,#242424);--ink:light-dark(#0e1116,#d9dee7);--mute:light-dark(#5a6068,#abb0b6);--line:light-dark(#d6d9de,#3d434c);--acc:#0e1116;--warn:#a8321f;--ok:#2f7a52;--mid:#c28a1e}
 [hidden]{display:none!important}
@@ -1209,7 +1209,7 @@ html body, html body *:not([class*="esri-icon"]){font-family:Arial,sans-serif!im
           <button id="si" class="dark">Sign in</button>
           <div id="loginMsg" class="lerr" role="alert" hidden=""></div>
         </div>
-        <p class="lg-note">Sign in with your IMSMA portal account. The planner reads four ArcGIS layers and builds a dependency-aware clearance plan.</p>
+        <p class="lg-note">Sign in with your IMSMA portal account. The planner reads five ArcGIS layers and builds a dependency-aware clearance plan.</p>
         <details class="config">
     <summary>Connection settings</summary>
     <label for="url_b">Building levels URL</label>
@@ -1220,6 +1220,8 @@ html body, html body *:not([class*="esri-icon"]){font-family:Arial,sans-serif!im
     <input id="url_e" value="https://ly.imsma-core.org/server/rest/services/Hosted/eod_points_tracker/FeatureServer" autocomplete="off">
     <label for="url_ro">Road segments URL</label>
     <input id="url_ro" value="https://ly.imsma-core.org/server/rest/services/Hosted/roads_tracker/FeatureServer" autocomplete="off">
+    <label for="url_w">Weekly progress URL</label>
+    <input id="url_w" value="https://ly.imsma-core.org/server/rest/services/Hosted/report_floors_weekly_tracker/FeatureServer" autocomplete="off">
     <label for="url_portal" style="margin-top:12px">Portal URL (auto-detected)</label>
     <input id="url_portal" placeholder="https://ly.imsma-core.org/portal" autocomplete="off">
   </details>
@@ -1242,11 +1244,11 @@ html body, html body *:not([class*="esri-icon"]){font-family:Arial,sans-serif!im
       <div class="comp-text"><div id="w-portal"></div><div id="w-detail"></div></div>
       <div class="comp-bar">
         <div class="seg"><span class="on">ArcGIS</span><button type="button" id="w-local" hidden="">Local files</button></div>
-        <div class="comp-right"><span class="comp-meta" id="w-meta">4 layers</span><button id="w-load" class="dark" disabled="">Load from ArcGIS</button></div>
+        <div class="comp-right"><span class="comp-meta" id="w-meta">5 layers</span><button id="w-load" class="dark" disabled="">Load from ArcGIS</button></div>
       </div>
     </div>
     <div class="steps" id="w-steps" hidden="">
-      <div class="step done" data-i="1"><span class="ic"></span><span>Four layers downloaded</span><small>265 features</small></div>
+      <div class="step done" data-i="1"><span class="ic"></span><span>Five layers downloaded</span><small>265 features</small></div>
       <div class="step done" data-i="2"><span class="ic"></span><span>Task model and dependency graph</span><small>67 tasks, 123 dependencies</small></div>
       <div class="step done" data-i="3"><span class="ic"></span><span>Scoring and sequencing</span><small>estimated completion 3,378 h with the current elements</small></div>
     </div>
@@ -1259,21 +1261,21 @@ html body, html body *:not([class*="esri-icon"]){font-family:Arial,sans-serif!im
   <div class="choose-wrap">
     <h1 class="greet"><span>Welcome, <span id="c-name"></span></span></h1>
     <p class="choose-q">How would you like to work?</p>
-    <p class="choose-sub">Both options read the same four ArcGIS layers. Pick the workflow that fits the question.</p>
+    <p class="choose-sub">Both options read the same five ArcGIS layers. Pick the workflow that fits the question.</p>
     <div class="choose-grid">
       <button type="button" class="wf-card" id="wf-planner">
         <span class="wf-badge">Deterministic</span>
         <span class="wf-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4Z"></path><path d="M9 4v13M15 7v13"></path></svg></span>
         <span class="wf-title">Standardised Planner</span>
         <span class="wf-desc">Priority-scored clearance tasks with dependencies, schedule, and effort estimates. Same inputs always produce the same output.</span>
-        <span class="wf-go">Open planner →</span>
+        <span class="wf-go">Open planner</span>
       </button>
       <button type="button" class="wf-card" id="wf-ai">
         <span class="wf-badge">AI</span>
         <span class="wf-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z"></path></svg></span>
         <span class="wf-title">AI Analyst</span>
         <span class="wf-desc">Ask natural-language questions about the same layers. Claude reads the data and answers — great for exploration and ad-hoc analysis.</span>
-        <span class="wf-go">Start chat →</span>
+        <span class="wf-go">Start chat</span>
       </button>
     </div>
   </div>
@@ -1836,7 +1838,7 @@ async function fetchLayerRest(url,onP){
   return {url,meta,features};
 }
 function showScreen(n){document.body.dataset.screen=n;window.scrollTo(0,0);if(n==='app'){const av=$('avatar'),wh=$('who');if(av&&wh)av.textContent=(wh.textContent||'?').trim().charAt(0).toUpperCase()||'?';}if(n==='app')setTimeout(()=>{try{fixLeaflet();updateOverlay();}catch(e){}},60);}
-const SRC=[{key:'buildings',label:'Building levels',inputId:'url_b'},{key:'rubble',label:'Rubble fields',inputId:'url_r'},{key:'eod',label:'EO items',inputId:'url_e'},{key:'roads',label:'Road segments',inputId:'url_ro'}];
+const SRC=[{key:'buildings',label:'Building levels',inputId:'url_b'},{key:'rubble',label:'Rubble fields',inputId:'url_r'},{key:'eod',label:'EO items',inputId:'url_e'},{key:'roads',label:'Road segments',inputId:'url_ro'},{key:'progress',label:'Weekly progress',inputId:'url_w'}];
 let LOADING=false,OPEN_T=0,LOCAL_READY=false;
 function urlShort(v){try{const u=new URL(v);return u.host+u.pathname.replace('/server/rest/services','');}catch(e){return v||'';}}
 let CMD_N=0,LOG_WAIT='Waiting for ArcGIS...';
@@ -1976,7 +1978,7 @@ async function loadFromArcGIS(){
   await logDrain();
   LOADING=false;
   cmdState('done','Loaded '+total+' features',CMD_N+(CMD_N===1?' request':' requests'));
-  $('w-done-text').textContent='Loaded '+total+' features from four layers. '+(WORKFLOW==='ai'?'The AI Analyst can now answer questions about them.':TASKS.length+' clearance tasks are ready.');
+  $('w-done-text').textContent='Loaded '+total+' features from five layers. '+(WORKFLOW==='ai'?'The AI Analyst can now answer questions about them.':TASKS.length+' clearance tasks are ready.');
   $('w-done').hidden=false;
   clearInterval(OPEN_T);$('w-open').textContent=WORKFLOW==='ai'?'Open AI Analyst':'Go to planner';
 }
@@ -4446,7 +4448,7 @@ function renderQuality(){
   const blockingRubble=[...m.rubble.values()].filter(r=>r.blocks_roads&&r.blocks_roads.length>0);
   const blockingBuildings=[...m.buildings.values()].filter(b=>b.blocks_roads&&b.blocks_roads.length>0);
   let h=`<h3>Data quality</h3>`;
-  h+=`<h4>Source</h4><p>${m.source?.kind==='arcgis'?'ArcGIS Online (four feature layers)':'Local GeoJSON files'}</p>`;
+  h+=`<h4>Source</h4><p>${m.source?.kind==='arcgis'?'ArcGIS Online (five feature layers)':'Local GeoJSON files'}</p>`;
   h+=`<h4>Counts</h4><div class="table-wrap"><table><thead><tr><th>Layer</th><th>Count</th><th>Notes</th></tr></thead><tbody>
     <tr><td>Building levels</td><td class="num">${[...m.buildings.values()].reduce((a,u)=>a+u.floors.length,0)}</td><td>${m.buildings.size} buildings after rollup</td></tr>
     <tr><td>Rubble fields</td><td class="num">${m.rubble.size}</td><td>${blockingRubble.length} geometrically intersect a road</td></tr>
@@ -4956,7 +4958,8 @@ const AT_LAYERS=[
   {key:'buildings',kind:'building',label:'Building levels',idf:'building_id'},
   {key:'rubble',kind:'rubble',label:'Rubble fields',idf:'rubble_id'},
   {key:'eod',kind:'eo',label:'EO items',idf:'eod_id'},
-  {key:'roads',kind:'road',label:'Road segments',idf:'road_id'}
+  {key:'roads',kind:'road',label:'Road segments',idf:'road_id'},
+  {key:'progress',kind:'progress',label:'Weekly progress',idf:'objectid'}
 ];
 const AT={layer:'buildings',q:'',cf:{},sort:{},page:0,size:1e9,sel:{},selOnly:false,hidden:{},data:null,model:null,view:[],cols:[],built:false};
 const AT_T=(en,ar)=>LANG==='ar'?ar:en;
@@ -5391,7 +5394,7 @@ function showExportMenu(anchor){
 }
 
 /* ---------- Arabic / RTL ---------- */
-const AR_DICT={"Urban Clearance Planner": "مخطط إزالة الأنقاض الحضرية", "Clearance in Urban Areas Planner": "مخطط الإزالة في المناطق الحضرية", "Plan what to clear first": "خطّط لما يجب إزالته أولاً", "Your planning partner for clearance operations in urban areas": "شريكك في التخطيط لعمليات الإزالة في المناطق الحضرية", "Username": "اسم المستخدم", "Password": "كلمة المرور", "Sign in": "تسجيل الدخول", "Sign out": "تسجيل الخروج", "Signing in...": "جارٍ تسجيل الدخول...", "Sign in with your IMSMA portal account. The planner reads four ArcGIS layers and builds a dependency-aware clearance plan.": "سجّل الدخول بحساب بوابة IMSMA. يقرأ المخطط أربع طبقات من ArcGIS ويبني خطة إزالة تراعي الترابط بين المهام.", "Connection settings": "إعدادات الاتصال", "Building levels URL": "رابط طبقة طوابق المباني", "Rubble fields URL": "رابط طبقة حقول الأنقاض", "EO items URL": "رابط طبقة الذخائر المتفجرة", "Road segments URL": "رابط طبقة مقاطع الطرق", "Portal URL (auto-detected)": "رابط البوابة (يُكتشف تلقائياً)", "Welcome": "مرحباً", "Welcome,": "مرحباً،", "How would you like to work?": "كيف تودّ العمل؟", "Both options read the same four ArcGIS layers. Pick the workflow that fits the question.": "يقرأ الخياران الطبقات الأربع نفسها من ArcGIS. اختر طريقة العمل المناسبة لسؤالك.", "Standardised Planner": "المخطط الموحّد", "Priority-scored clearance tasks with dependencies, schedule, and effort estimates. Same inputs always produce the same output.": "مهام إزالة مرتّبة حسب الأولوية مع الاعتماديات والجدول الزمني وتقديرات الجهد. المدخلات نفسها تعطي دائماً النتائج نفسها.", "Deterministic": "حتمي", "AI Analyst": "المحلل الذكي", "Ask natural-language questions about the same layers. Claude reads the data and answers — great for exploration and ad-hoc analysis.": "اطرح أسئلة بلغة طبيعية عن الطبقات نفسها. يقرأ Claude البيانات ويجيب، وهو مناسب للاستكشاف والتحليل الفوري.", "Start chat →": "ابدأ المحادثة ←", "Open planner →": "افتح المخطط ←", "Open planner": "افتح المخطط", "Go to planner": "انتقل إلى المخطط", "Change workflow": "تغيير طريقة العمل", "Back": "رجوع", "Load from ArcGIS": "تحميل من ArcGIS", "Reload from ArcGIS": "إعادة التحميل من ArcGIS", "Local files": "ملفات محلية", "Connection log": "سجل الاتصال", "Idle": "في الانتظار", "4 layers": "4 طبقات", "Four layers downloaded": "تم تنزيل أربع طبقات", "Ready.": "جاهز.", "Toggle sidebar": "إظهار/إخفاء الشريط الجانبي", "Settings": "الإعدادات", "Tasking parameters": "معاملات المهام", "Scoring and sequencing": "التقييم والتسلسل", "Task ID settings": "إعدادات معرّفات المهام", "Organisation code (ORG)": "رمز المنظمة (ORG)", "Task order (TO)": "أمر المهمة (TO)", "Threat risk weight": "وزن خطورة التهديد", "Impact weight": "وزن الأثر", "Access enabler weight": "وزن تمكين الوصول", "Urgency weight": "وزن الاستعجال", "Efficiency weight": "وزن الكفاءة", "Unlock boost (per doubling of unlocked tasks)": "معزّز الفتح (لكل مضاعفة في عدد المهام المفتوحة)", "Apply EO standoff": "تطبيق مسافة الأمان من الذخائر", "EO standoff distance (m, 0 to disable)": "مسافة الأمان من الذخائر (م، 0 للإيقاف)", "Rubble, building and road tasks within this distance of a live EO item wait until it is disposed of. Distance is measured from the task centroid, or from the nearest point on a road.": "تنتظر مهام الأنقاض والمباني والطرق الواقعة ضمن هذه المسافة من ذخيرة متفجرة نشطة حتى يتم التخلص منها. تُقاس المسافة من مركز المهمة، أو من أقرب نقطة على الطريق.", "Recalculate": "إعادة الحساب", "EOD elements": "عناصر إزالة الذخائر (EOD)", "Mechanical elements": "عناصر ميكانيكية", "Hazmat elements": "عناصر المواد الخطرة", "Structural elements": "عناصر إنشائية", "Clearance elements available": "عناصر الإزالة المتاحة", "Export tasks (CSV)": "تصدير المهام (CSV)", "Export":"تصدير",
+const AR_DICT={"Urban Clearance Planner": "مخطط إزالة الأنقاض الحضرية", "Clearance in Urban Areas Planner": "مخطط الإزالة في المناطق الحضرية", "Plan what to clear first": "خطّط لما يجب إزالته أولاً", "Your planning partner for clearance operations in urban areas": "شريكك في التخطيط لعمليات الإزالة في المناطق الحضرية", "Username": "اسم المستخدم", "Password": "كلمة المرور", "Sign in": "تسجيل الدخول", "Sign out": "تسجيل الخروج", "Signing in...": "جارٍ تسجيل الدخول...", "Sign in with your IMSMA portal account. The planner reads five ArcGIS layers and builds a dependency-aware clearance plan.": "سجّل الدخول بحساب بوابة IMSMA. يقرأ المخطط أربع طبقات من ArcGIS ويبني خطة إزالة تراعي الترابط بين المهام.", "Connection settings": "إعدادات الاتصال", "Building levels URL": "رابط طبقة طوابق المباني", "Rubble fields URL": "رابط طبقة حقول الأنقاض", "EO items URL": "رابط طبقة الذخائر المتفجرة", "Road segments URL": "رابط طبقة مقاطع الطرق", "Portal URL (auto-detected)": "رابط البوابة (يُكتشف تلقائياً)", "Welcome": "مرحباً", "Welcome,": "مرحباً،", "How would you like to work?": "كيف تودّ العمل؟", "Both options read the same five ArcGIS layers. Pick the workflow that fits the question.": "يقرأ الخياران الطبقات الأربع نفسها من ArcGIS. اختر طريقة العمل المناسبة لسؤالك.", "Standardised Planner": "المخطط الموحّد", "Priority-scored clearance tasks with dependencies, schedule, and effort estimates. Same inputs always produce the same output.": "مهام إزالة مرتّبة حسب الأولوية مع الاعتماديات والجدول الزمني وتقديرات الجهد. المدخلات نفسها تعطي دائماً النتائج نفسها.", "Deterministic": "حتمي", "AI Analyst": "المحلل الذكي", "Ask natural-language questions about the same layers. Claude reads the data and answers — great for exploration and ad-hoc analysis.": "اطرح أسئلة بلغة طبيعية عن الطبقات نفسها. يقرأ Claude البيانات ويجيب، وهو مناسب للاستكشاف والتحليل الفوري.", "Start chat →": "ابدأ المحادثة ←", "Open planner →": "افتح المخطط ←", "Open planner": "افتح المخطط", "Go to planner": "انتقل إلى المخطط", "Change workflow": "تغيير طريقة العمل", "Back": "رجوع", "Load from ArcGIS": "تحميل من ArcGIS", "Reload from ArcGIS": "إعادة التحميل من ArcGIS", "Local files": "ملفات محلية", "Connection log": "سجل الاتصال", "Idle": "في الانتظار", "4 layers": "4 طبقات", "Five layers downloaded": "تم تنزيل أربع طبقات", "Ready.": "جاهز.", "Toggle sidebar": "إظهار/إخفاء الشريط الجانبي", "Settings": "الإعدادات", "Tasking parameters": "معاملات المهام", "Scoring and sequencing": "التقييم والتسلسل", "Task ID settings": "إعدادات معرّفات المهام", "Organisation code (ORG)": "رمز المنظمة (ORG)", "Task order (TO)": "أمر المهمة (TO)", "Threat risk weight": "وزن خطورة التهديد", "Impact weight": "وزن الأثر", "Access enabler weight": "وزن تمكين الوصول", "Urgency weight": "وزن الاستعجال", "Efficiency weight": "وزن الكفاءة", "Unlock boost (per doubling of unlocked tasks)": "معزّز الفتح (لكل مضاعفة في عدد المهام المفتوحة)", "Apply EO standoff": "تطبيق مسافة الأمان من الذخائر", "EO standoff distance (m, 0 to disable)": "مسافة الأمان من الذخائر (م، 0 للإيقاف)", "Rubble, building and road tasks within this distance of a live EO item wait until it is disposed of. Distance is measured from the task centroid, or from the nearest point on a road.": "تنتظر مهام الأنقاض والمباني والطرق الواقعة ضمن هذه المسافة من ذخيرة متفجرة نشطة حتى يتم التخلص منها. تُقاس المسافة من مركز المهمة، أو من أقرب نقطة على الطريق.", "Recalculate": "إعادة الحساب", "EOD elements": "عناصر إزالة الذخائر (EOD)", "Mechanical elements": "عناصر ميكانيكية", "Hazmat elements": "عناصر المواد الخطرة", "Structural elements": "عناصر إنشائية", "Clearance elements available": "عناصر الإزالة المتاحة", "Export tasks (CSV)": "تصدير المهام (CSV)", "Export":"تصدير",
 "Attribute table":"الجدول الوصفي",
 "Search all fields":"البحث في كل الحقول",
 "Rows per page":"عدد الصفوف في الصفحة",
@@ -5470,13 +5473,6 @@ function setLang(l){
   const b=$('lang-toggle');if(b){b.textContent=l==='ar'?'English':'العربية';b.setAttribute('lang',l==='ar'?'en':'ar');}
   try{status(l==='ar'?'تم تغيير اللغة إلى العربية. بعض النصوص الديناميكية تبقى بالإنجليزية.':'Language set to English.');}catch(e){}
 }
-(function mkLangToggle(){
-  const b=document.createElement('button');b.id='lang-toggle';b.type='button';b.setAttribute('translate','no');
-  b.textContent='العربية';b.setAttribute('lang','ar');b.title='Language / اللغة';
-  b.style.cssText='position:fixed;top:8px;left:50%;right:auto;transform:translateX(-50%);z-index:99990;width:auto;height:auto;display:inline-block;padding:4px 12px;border-radius:0px;border:1px solid rgba(0,0,0,.25);background:#fff;color:#141413;font:600 13px Arial,Tahoma,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)';
-  b.onclick=()=>setLang(LANG==='ar'?'en':'ar');
-  document.body.appendChild(b);
-})();
 $('exp_csv').onclick=function(){showExportMenu(this);};
 $('exp_csv').title='Export (CSV, Excel, GeoJSON, PDF)';
 const WEIGHT_IDS=['w_boost','w_risk','w_impact','w_enabler','w_urgency','w_eff','t_eod','t_mech','t_hazmat','t_structural'];
@@ -5637,14 +5633,14 @@ function welcomeWords(text){const el=$('w-lead');if(el)el.textContent=text;}
 function welcomeIntro(){
   const ai=WORKFLOW==='ai';
   welcomeWords(ai?'Welcome to the AI Analyst!':'Welcome to the Standardised Planner!');
-  $('w-sub').textContent=ai?'Four ArcGIS layers, one conversation. Load them, then ask Claude anything about your data.':'Turn four ArcGIS layers into a ranked, sequenced and scheduled clearance plan in minutes.';
+  $('w-sub').textContent=ai?'Five ArcGIS layers, one conversation. Load them, then ask Claude anything about your data.':'Turn five ArcGIS layers into a ranked, sequenced and scheduled clearance plan in minutes.';
 }
 /* ===== TWO WORKFLOWS: PLANNER OR AI ANALYST ===== */
 let WORKFLOW='planner';
 const CHAT={msgs:[],busy:false,abort:null,ctx:''};
 const AI_MODELS=[['claude-sonnet-5-5','Claude Sonnet 5.5 (balanced)'],['claude-opus-5-5','Claude Opus 5.5 (deepest reasoning)'],['claude-haiku-5-5','Claude Haiku 5.5 (fastest)']];
 const AI_STARTERS=['Which tasks should we start with, and why?','Where are live EO items close to roads or blocked routes?','Which buildings are most contaminated, and what is their status?','What limits the schedule, and what would shorten it?','Which data quality problems should we fix first?'];
-const AI_SYSTEM='You are the AI Analyst inside the Clearance in Urban Areas planner, used by clearance and mine action planners. You answer questions about four ArcGIS layers (building levels, rubble fields, EO items, road segments) and the planner\u2019s derived task model. All of that data is provided below.\n\nRules:\n- Use only the supplied data. Cite record IDs (building_id, rubble_id, eod_id, road_id and task IDs) so planners can find them in the planner.\n- Do calculations exactly and show the numbers you used.\n- If the data cannot answer the question, say what is missing. Never invent coordinates, dates or statuses.\n- Flag low-confidence, old or incomplete records when they matter to the answer.\n- Keep answers concise. Use short tables for comparisons.\n- Reply in the language the user writes in.\n- Task scores come from adjustable weights and fixed rates. They support planning and do not replace a decision. For anything involving explosive ordnance, recommend confirmation by qualified EOD personnel and the official survey.';
+const AI_SYSTEM='You are the AI Analyst inside the Clearance in Urban Areas planner, used by clearance and mine action planners. You answer questions about five ArcGIS layers (building levels, rubble fields, EO items, road segments, weekly progress) and the planner\u2019s derived task model. All of that data is provided below.\n\nRules:\n- Use only the supplied data. Cite record IDs (building_id, rubble_id, eod_id, road_id and task IDs) so planners can find them in the planner.\n- Do calculations exactly and show the numbers you used.\n- If the data cannot answer the question, say what is missing. Never invent coordinates, dates or statuses.\n- Flag low-confidence, old or incomplete records when they matter to the answer.\n- Keep answers concise. Use short tables for comparisons.\n- Reply in the language the user writes in.\n- Task scores come from adjustable weights and fixed rates. They support planning and do not replace a decision. For anything involving explosive ordnance, recommend confirmation by qualified EOD personnel and the official survey.';
 function openChoose(){
   const name=(CURRENT_USER&&(CURRENT_USER.fullName||CURRENT_USER.username))||'';
   $('c-name').textContent=name;
@@ -5748,7 +5744,7 @@ function buildAnalystContext(){
   const trows=TASKS.map(t=>[t.id,t.type,String(t.label||'').replace(/[|\r\n]+/g,' '),t.unit_label||'',t.team,aiNum(Math.round(t.priority_effective||0)),aiNum(Math.round(t.risk||0)),aiNum(Math.round(t.impact||0)),aiNum(Math.round(t.enabler||0)),aiNum(Math.round(t.urgency||0)),aiNum(Math.round(t.efficiency||0)),aiNum(t.effort_hours),aiNum(t.confidence),(t.blocked_by||[]).join(';'),(t.enables||[]).join(';'),t.scheduled?t.scheduled.team:'',t.scheduled?aiNum(Math.round(t.scheduled.start)):'',t.scheduled?aiNum(Math.round(t.scheduled.end)):''].join('|'));
   const tasks='## Task model (planner output, '+TASKS.length+' tasks)\nColumns: '+tcols+'\n'+trows.join('\n')+'\n';
   for(const cap of [100000,400,150,60]){
-    const ctx=head+'\n'+aiLayerBlock('Building levels',L.buildings,cap)+'\n'+aiLayerBlock('Rubble fields',L.rubble,cap)+'\n'+aiLayerBlock('EO items',L.eod,cap)+'\n'+aiLayerBlock('Road segments',L.roads,cap)+'\n'+tasks;
+    const ctx=head+'\n'+aiLayerBlock('Building levels',L.buildings,cap)+'\n'+aiLayerBlock('Rubble fields',L.rubble,cap)+'\n'+aiLayerBlock('EO items',L.eod,cap)+'\n'+aiLayerBlock('Road segments',L.roads,cap)+'\n'+aiLayerBlock('Weekly progress',L.progress,cap)+'\n'+tasks;
     if(ctx.length<420000||cap===60)return ctx;
   }
 }
@@ -6009,11 +6005,6 @@ document.querySelectorAll('input').forEach(i=>i.setAttribute('autocomplete',i.ty
 
 
 
-<div id="esri-sdk-theme-dock">
-  <span>Esri SDK</span>
-  <button type="button" data-mode="light" onclick="window.setSafeEsriTheme('light')">Light</button>
-  <button type="button" data-mode="dark" onclick="window.setSafeEsriTheme('dark')">Dark</button>
-</div>
 <script id="esri-sdk-theme-script">
 (function () {
   window.setSafeEsriTheme = function (mode) {
@@ -6024,68 +6015,198 @@ document.querySelectorAll('input').forEach(i=>i.setAttribute('autocomplete',i.ty
       b.setAttribute("aria-pressed", String(b.textContent.trim() === (isDark ? "Dark" : "Light") || b.dataset.mode === mode));
     });
     if (document.getElementById("esri-main-css")) ftCss();
-    try { localStorage.setItem("safe_esri_sdk_mode", isDark ? "dark" : "light"); } catch (e) {}
   };
-  var saved = null;
-  try { saved = localStorage.getItem("safe_esri_sdk_mode"); } catch (e) {}
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
   window.addEventListener("load", function () { if (document.getElementById("esri-main-css")) ftCss(); });
-  window.setSafeEsriTheme(saved === "dark" ? "dark" : "light");
+  window.setSafeEsriTheme(mq.matches ? "dark" : "light");
+  var onChange = function (e) { window.setSafeEsriTheme(e.matches ? "dark" : "light"); };
+  if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
 })();
 </script>
 <script>
 window.addEventListener("load",function(){var d=document.getElementById("esri-sdk-theme-dock"),b=document.getElementById("lang-toggle");if(d&&b)d.appendChild(b);});
 </script>
 <style id="bs-css">
-#bs-open{width:auto!important;left:auto;margin:0;display:none;position:fixed;right:16px;bottom:72px;z-index:9000;padding:12px 18px}
-body[data-screen="app"] #bs-open{display:block}
-#bs{width:min(1280px,98vw);height:min(92vh,880px);max-width:98vw;max-height:92vh;padding:0;border:1px solid #888;background:Canvas;color:CanvasText;font:14px Arial,sans-serif;overflow:hidden}
-#bs[open]{display:flex;flex-direction:column}
+#screen-welcome{overflow:hidden}
+#screen-welcome .welcome-wrap{padding:clamp(40px,9vh,110px) 0 24px}
+#screen-welcome .greet{margin-bottom:20px}
+#screen-welcome #w-log{max-height:min(220px,18vh)!important;overflow:auto}
+.w-done,#screen-welcome .w-done{border:0!important;background:transparent!important;box-shadow:none!important}
+#bs{width:min(1400px,98vw);height:min(94vh,920px);max-width:98vw;max-height:92vh;padding:0;border:1px solid #8886;overflow:hidden;background:Canvas}
+#bs[open]{display:block}
 #bs::backdrop{background:rgba(0,0,0,.55)}
-#bs button{width:auto!important;margin:0}
-#bs .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #8886}
-#bs .hd b{font-size:16px;margin-right:auto}
-#bs .hd label{display:flex;align-items:center;gap:6px;margin:0}
-#bs .hd select{width:auto;min-width:130px}
-#bs .bd{flex:1;min-height:0;display:grid;grid-template-columns:340px 1fr}
-#bs .side{overflow:auto;padding:8px 12px;border-right:1px solid #8886}
-#bs details{border-bottom:1px solid #8884;padding:6px 0}
-#bs summary{cursor:pointer;font-weight:700;padding:4px 0}
-#bs details>*:not(summary){margin-top:8px}
-#bs label{display:block}
-#bs .chk{display:flex;flex-wrap:wrap;gap:4px 14px}#bs .chk label{display:flex;align-items:center;gap:6px;margin:0}
-#bs iframe{width:100%;height:100%;min-width:0;border:0;background:#2b2b2a}
-#bs select,#bs input:not([type=checkbox]){width:100%;box-sizing:border-box;padding:6px}
-#bs input[type=checkbox]{width:auto;margin:0}
-#bs table{border-collapse:collapse;width:100%}#bs td{padding:4px 6px;border-bottom:1px solid #8884}#bs td+td{text-align:right}
-@media(max-width:820px){#bs .bd{grid-template-columns:1fr;grid-template-rows:auto 55vh;overflow:auto}#bs .side{border-right:0;overflow:visible}}
+#bs iframe{display:block;width:100%;height:100%;border:0}
 </style>
-<button type="button" id="bs-open" class="dark">BIM model</button>
-<dialog id="bs" aria-label="BIM model">
-<div class="hd"><b>BIM model</b>
-<label>Building <select id="bs-b"></select></label>
-<button type="button" id="bs-ifc" class="dark">Export IFC</button>
-<button type="button" id="bs-pdf" class="dark">Export PDF report</button>
-<button type="button" id="bs-x">Close</button></div>
-<div class="bd"><div class="side">
-<details open><summary>Building summary</summary><table id="bs-info" aria-live="polite"></table></details>
-<details open><summary>Model</summary>
-<label>3D view<select id="bs-m"><option value="cmp">Compare: current with original ghost</option><option value="now">Current height (height_m)</option><option value="orig">Original height (height_original_m)</option></select></label>
-<label>Storeys<input id="bs-n" type="number" min="1" max="60"></label></details>
-<details open><summary>Show on model</summary><div class="chk"><label><input type="checkbox" id="bs-r" checked> Related rubble</label><label><input type="checkbox" id="bs-e" checked> Related EO items</label><label><input type="checkbox" id="bs-hz"> EO hazard radius</label></div></details>
-<details open><summary>Weekly clearance progress</summary><input id="bs-pu" hidden><div id="bs-pr"><small>Loading...</small></div></details>
-<details open><summary>Export settings</summary>
-<label>IFC export height<select id="bs-s"><option value="now">Current (height_m)</option><option value="orig">Original (height_original_m)</option></select></label></details>
-</div><iframe id="bs-f" title="3D building view"></iframe></div>
-</dialog>
+<dialog id="bs" aria-label="BIM model"><iframe id="bs-f" title="BIM model"></iframe></dialog>
 
 <script>
 (function(){
-const el=i=>document.getElementById(i),dlg=el('bs');
-let cur=null,frame=null;
+const C={'bs-b':{value:''},'bs-m':{value:'cmp'},'bs-n':{value:1},'bs-s':{value:'now'},'bs-r':{checked:true},'bs-e':{checked:true},'bs-hz':{checked:false},'bs-pu':{get value(){const w=document.getElementById('url_w'),v=w&&w.value.trim();return v||'https://ly.imsma-core.org/server/rest/services/Hosted/report_floors_weekly_tracker/FeatureServer/0';},set value(v){}},
+ 'bs-pdf':{set disabled(v){ui('busy',v);},set textContent(v){}},'bs-ifc':{set disabled(v){ui('ifcEnabled',!v);}},'bs-pr':{set textContent(v){ui('progressMsg',v);}}};
+const el=i=>C[i]||document.getElementById(i),dlg=document.getElementById('bs');
+let cur=null,frame=null,frameDark=null;
+const ui=(k,...a)=>{try{const u=frame&&frame.contentWindow.EB.ui;if(u&&u[k])u[k](...a);}catch(e){}};
 function bimFrame(){
-  var EB=window.EB={ready:false};
+  var EB=window.EB={ready:false,uiReady:false};
   var host=document.getElementById('v');
   function fail(m){host.innerHTML='<div style="color:#eee;font:14px Arial;padding:24px">'+m+'</div>';}
+
+  var $=function(i){return document.getElementById(i);};
+  var HOST=function(){return window.parent&&window.parent.bimHost;};
+  var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var CP=Promise.race([customElements.whenDefined('calcite-select'),new Promise(function(r){setTimeout(r,6000);})]);
+  function setSeg(id,v){Array.prototype.forEach.call($(id).querySelectorAll('calcite-segmented-control-item'),function(i){var on=i.getAttribute('value')===v;i.checked=on;if(on)i.setAttribute('checked','');else i.removeAttribute('checked');});}
+  function rows(a){return '<calcite-list scale="s">'+a.join('')+'</calcite-list>';}
+  function note(t,kind){return '<calcite-notice open scale="s" kind="'+(kind||'info')+'" icon><div slot="message">'+esc(t)+'</div></calcite-notice>';}
+  EB.ui={
+    init:function(ids,sel){$('u-b').innerHTML=ids.map(function(i){return '<calcite-option value="'+esc(i)+'"'+(String(i)===String(sel)?' selected':'')+'>'+esc(i)+'</calcite-option>';}).join('');},
+    form:function(f){$('u-n').value=String(f.n);setSeg('u-s',f.s);setSeg('u-m',f.m);},
+    title:function(t){$('u-title').description=t;},
+    info:function(d){
+      var o=d.orig>0?d.orig:0,n=d.now>0?d.now:0,mx=Math.max(o,n)||1,lost=o>0&&n>0?o-n:null;
+      function bar(l,v,c){return '<div class="hb"><div class="hr"><span>'+l+'</span><strong>'+(v>0?v.toFixed(1)+' m':'not in data')+'</strong></div><div class="bar"><div class="fill '+c+'" style="width:'+(v>0?Math.round(v/mx*100):0)+'%"></div></div></div>';}
+      $('u-info').innerHTML='<div class="sec">Height</div>'+bar('Original',o,'f1')+bar('Current',n,'f2')
+        +(lost!==null?'<div><calcite-chip scale="s" kind="'+(lost>0?'danger':'neutral')+'" appearance="outline-fill" label="Height lost">'+(lost>0?'Lost '+lost.toFixed(1)+' m ('+Math.round(lost/o*100)+'%)':'No height lost')+'</calcite-chip></div>':'')
+        +'<div class="sec">Details</div>'
+        +rows(d.rows.map(function(r){return '<calcite-list-item label="'+esc(r[0])+'"><span slot="content-end">'+(r[2]==='chip'?'<calcite-chip scale="s" label="'+esc(r[0])+'">'+esc(r[1])+'</calcite-chip>':esc(r[1]))+'</span></calcite-list-item>';}));
+    },
+    busy:function(b){var x=$('u-pdf');x.loading=!!b;x.disabled=!!b;},
+    ifcEnabled:function(on){$('u-ifc').disabled=!on;$('u-pdf').disabled=!on;},
+    progressMsg:function(t){$('u-pr').innerHTML=t?note(t):'';},
+    progress:function(i){
+      var b=$('u-pr');
+      if(i.error){b.innerHTML=note('Progress layer failed: '+i.error,'danger');return;}
+      function sel(id,label,arr,cur,all){return '<calcite-label scale="s">'+label+'<calcite-select id="'+id+'" scale="s"><calcite-option value="">'+all+'</calcite-option>'+arr.map(function(x){return '<calcite-option value="'+esc(x)+'"'+(x===cur?' selected':'')+'>'+esc(x)+'</calcite-option>';}).join('')+'</calcite-select></calcite-label>';}
+      b.innerHTML='<div class="sec">Filters</div>'
+        +(i.weekField?sel('u-pw','Week',i.weeks,i.selW,'All weeks'):'')
+        +(i.statusField?sel('u-ps','Clearance status',i.statuses,i.selS,'All statuses'):note('No clearance status field found in the layer.'))
+        +'<div class="sec">Clearance status ('+i.total+' records)</div>'
+        +rows(i.legend.map(function(l){return '<calcite-list-item label="'+esc(l[0])+'"><span slot="content-start" class="sw" style="background:'+l[1]+'"></span><span slot="content-end">'+l[2]+'</span></calcite-list-item>';}))
+        +'<div class="sec">By week'+(i.filtered?'':' (all buildings)')+'</div>'
+        +rows(i.weekRows.map(function(r){return '<calcite-list-item label="'+esc(r[0])+'"><span slot="content-end">'+r[1]+(r[2]!==null?' &middot; avg '+r[2].toFixed(0):'')+'</span></calcite-list-item>';}))
+        +note(i.floorField?'Drawn at floor level using '+esc(i.floorField)+'.':'No floor field found, so records are drawn as a cap on the roof.');
+      var go=function(){EB.filterProgress($('u-pw')?$('u-pw').value:'',$('u-ps')?$('u-ps').value:'');};
+      ['u-pw','u-ps'].forEach(function(id){if($(id))$(id).addEventListener('calciteSelectChange',go);});
+    }
+  };
+  CP.then(function(){
+    function on(id,ev,fn){$(id).addEventListener(ev,fn);}
+    on('u-b','calciteSelectChange',function(e){HOST().building(e.target.value);});
+    on('u-m','calciteSegmentedControlChange',function(e){HOST().set('mode',e.target.value);});
+    on('u-s','calciteSegmentedControlChange',function(e){HOST().set('ifcSrc',e.target.value);});
+    ['calciteInputNumberInput','calciteInputNumberChange'].forEach(function(n){on('u-n',n,function(e){HOST().set('n',e.target.value);});});
+    ['r','e','hz'].forEach(function(k){on('u-'+k,'calciteSwitchChange',function(e){HOST().set(k,e.target.checked);});});
+    on('u-ifc','click',function(){HOST().act('ifc');});on('u-pdf','click',function(){HOST().act('pdf');});on('u-x','click',function(){HOST().act('close');});
+    EB.uiReady=true;
+  });
+  var D=null,IS={src:'sim',met:'area',prog:0,vis:false,z:1,px:0,py:0,drag:null};
+  var CL=0.8660254,SN=0.5;
+  function pts(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');}
+  function fstate(){
+    var n=D.n,act=EB.getFloors?EB.getFloors(n):null,out=[],i;
+    if(IS.src==='act'&&act)return act.map(function(a,k){return {id:'F'+(k+1),status:a.status,pct:a.pct,label:a.label};});
+    var target=n*IS.prog/100;
+    for(i=0;i<n;i++){var pct=(i+1)<=target+1e-9?100:i>=target-1e-9?0:Math.max(0,Math.min(100,(target-i)*100));out.push({id:'F'+(i+1),status:pct>=99.999?'cleared':pct>0.001?'ongoing':'pending',pct:pct});}
+    return out;
+  }
+  function drawI(){
+    var g=$('isvg');
+    if(!D){g.innerHTML='';return;}
+    var n=D.n,H=D.H,fh=H/n,fs=fstate(),all=[],i;
+    D.fp.forEach(function(p){all.push(p);});D.rubble.forEach(function(r){r.ring.forEach(function(p){all.push(p);});});D.eos.forEach(function(e){all.push([e.x,e.y]);});
+    var bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;all.forEach(function(p){bx0=Math.min(bx0,p[0]);bx1=Math.max(bx1,p[0]);by0=Math.min(by0,p[1]);by1=Math.max(by1,p[1]);});
+    var bcx=(bx0+bx1)/2,bcy=(by0+by1)/2,R=Math.max(8,Math.max(bx1-bx0,by1-by0)/2*1.35);
+    var maxZ=H;D.eos.forEach(function(e){maxZ=Math.max(maxZ,e.z);});D.rubble.forEach(function(r){maxZ=Math.max(maxZ,r.h);});
+    var s=Math.min(700/(4*R*CL),600/(2*R+maxZ)),ox=385,oy=110+300+maxZ*s/2;
+    function P(x,y,z){x-=bcx;y-=bcy;return [ox+(x-y)*CL*s,oy+((x+y)*SN-(z||0))*s];}
+    var h='<defs><marker id="iar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>'
+      +'<pattern id="igrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" class="gl"/></pattern><clipPath id="icl"><rect x="0" y="0" width="770" height="800"/></clipPath></defs>';
+    h+='<rect x="790" y="30" width="830" height="740" class="fr"/><g clip-path="url(#icl)"><g id="iscene">';
+    h+='<polygon class="gs" points="'+pts([P(-R,-R,0),P(R,-R,0),P(R,R,0),P(-R,R,0)])+'"/>';
+    D.rubble.forEach(function(r){
+      var cx=0,cy=0;r.ring.forEach(function(p){cx+=p[0];cy+=p[1];});cx/=r.ring.length;cy/=r.ring.length;
+      var top=r.ring.map(function(p){return [cx+(p[0]-cx)*0.55,cy+(p[1]-cy)*0.55];});
+      var tip='Rubble '+r.id+': '+Math.round(r.vol)+' m3'+(r.cont?', '+r.cont:'');
+      h+='<g class="tp" data-tip="'+esc(tip)+'"><polygon class="rb" points="'+pts(r.ring.map(function(p){return P(p[0],p[1],0);}))+'"/>'
+        +r.ring.map(function(p,k){var a=P(p[0],p[1],0),b=P(top[k][0],top[k][1],r.h);return '<line class="rl" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'"/>';}).join('')
+        +'<polygon class="rb2" points="'+pts(top.map(function(p){return P(p[0],p[1],r.h);}))+'"/></g>';
+    });
+    var walls=D.fp.map(function(a,k){return [a,D.fp[(k+1)%D.fp.length]];}).sort(function(u,v){return (u[0][0]+u[0][1]+u[1][0]+u[1][1])-(v[0][0]+v[0][1]+v[1][0]+v[1][1]);});
+    for(i=0;i<n;i++){
+      var f=fs[i],z0=i*fh,z1=(i+1)*fh,tip2=f.id+' - '+(f.status==='cleared'?'Cleared':f.status==='ongoing'?Math.round(f.pct)+'% cleared':'Pending')+(f.label?' ('+f.label+')':'');
+      h+='<g class="tp" data-tip="'+esc(tip2)+'">'+walls.map(function(w){return '<polygon class="fl '+f.status+'" points="'+pts([P(w[0][0],w[0][1],z0),P(w[1][0],w[1][1],z0),P(w[1][0],w[1][1],z1),P(w[0][0],w[0][1],z1)])+'"/>';}).join('')+'</g>';
+    }
+    h+='<polygon class="rf" points="'+pts(D.fp.map(function(p){return P(p[0],p[1],H);}))+'"/>';
+    for(i=0;i<n;i++){var lp=P(0,0,(i+0.5)*fh);h+='<text class="fn" x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+5).toFixed(1)+'">'+fs[i].id+'</text>';}
+    D.eos.forEach(function(e){
+      var a=P(e.x,e.y,0),b=P(e.x,e.y,e.z);
+      var tip3='EO '+e.id+(e.cls?' ('+e.cls+')':'')+', status '+(e.st||'-')+', Z about +'+e.z.toFixed(1)+' m';
+      h+='<g class="tp" data-tip="'+esc(tip3)+'">'+(e.z>0?'<line class="dr" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'"/>':'')+'<circle class="eo" cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="7"/><text class="el" x="'+(b[0]+12).toFixed(1)+'" y="'+(b[1]+5).toFixed(1)+'">EO '+esc(e.id)+'</text></g>';
+    });
+    var L=R*0.55,O=P(-R,-R,0),X=P(-R+L,-R,0),Y=P(-R,-R+L,0),Zp=P(-R,-R,L);
+    h+='<line class="ax" style="stroke:#d32f2f" x1="'+O[0].toFixed(1)+'" y1="'+O[1].toFixed(1)+'" x2="'+X[0].toFixed(1)+'" y2="'+X[1].toFixed(1)+'" marker-end="url(#iar)"/><text class="al" style="fill:#d32f2f" x="'+(X[0]+8).toFixed(1)+'" y="'+(X[1]+16).toFixed(1)+'">X</text>'
+      +'<line class="ax" style="stroke:#388e3c" x1="'+O[0].toFixed(1)+'" y1="'+O[1].toFixed(1)+'" x2="'+Y[0].toFixed(1)+'" y2="'+Y[1].toFixed(1)+'" marker-end="url(#iar)"/><text class="al" style="fill:#388e3c" x="'+(Y[0]-20).toFixed(1)+'" y="'+(Y[1]+16).toFixed(1)+'">Y</text>'
+      +'<line class="ax" style="stroke:#1976d2" x1="'+O[0].toFixed(1)+'" y1="'+O[1].toFixed(1)+'" x2="'+Zp[0].toFixed(1)+'" y2="'+Zp[1].toFixed(1)+'" marker-end="url(#iar)"/><text class="al" style="fill:#1976d2" x="'+(Zp[0]-5).toFixed(1)+'" y="'+(Zp[1]-10).toFixed(1)+'">Z</text>';
+    var proj='';
+    h+='</g></g>';
+    // 2D map
+    var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;all.forEach(function(p){mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mny=Math.min(mny,p[1]);mxy=Math.max(mxy,p[1]);});
+    var cxm=(mnx+mxx)/2,cym=(mny+mxy)/2,s2=Math.min(740/Math.max(mxx-mnx,4),500/Math.max(mxy-mny,4));
+    function Q(x,y){return [1205+(x-cxm)*s2,415-(y-cym)*s2];}
+    h+='<text class="mt" x="1205" y="95" text-anchor="middle">FLATTENED FOOTPRINT</text>';
+    h+='<polygon class="bg" points="'+pts(D.fp.map(function(p){return Q(p[0],p[1]);}))+'"/><polygon fill="url(#igrid)" points="'+pts(D.fp.map(function(p){return Q(p[0],p[1]);}))+'"/>';
+    D.rubble.forEach(function(r){h+='<polygon class="rb" data-tip="'+esc('Rubble '+r.id)+'" points="'+pts(r.ring.map(function(p){return Q(p[0],p[1]);}))+'"/>';
+      var cx=0,cy=0;r.ring.forEach(function(p){cx+=p[0];cy+=p[1];});cx/=r.ring.length;cy/=r.ring.length;var a=P(cx,cy,0),b=Q(cx,cy);proj+='<line class="pj" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'"/>';});
+    D.eos.forEach(function(e){var a=P(e.x,e.y,e.z),b=Q(e.x,e.y);proj+='<line class="pj" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'"/>';
+      h+='<g class="tp" data-tip="'+esc('EO '+e.id+': flat X,Y position')+'"><circle class="eo" cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="8"/><text class="el" x="'+(b[0]+13).toFixed(1)+'" y="'+(b[1]+5).toFixed(1)+'">EO '+esc(e.id)+'</text></g>';});
+    h=h.replace('<g clip-path="url(#icl)">',proj.replace(/class="pj"/g,'class="pj"')+'<g clip-path="url(#icl)">');
+    h+='<g transform="translate(1575,130)"><circle r="22" class="na"/><polygon points="0,-18 6,6 0,0 -6,6" class="nf"/><text class="mt" y="-30" text-anchor="middle">N</text></g>';
+    var tm=130/s2,steps=[1,2,5,10,20,25,50,100,200],nice=steps[0];steps.forEach(function(v){if(Math.abs(v-tm)<Math.abs(nice-tm))nice=v;});var sp=nice*s2,sg=sp/4;
+    h+='<g transform="translate(1380,725)">'+[0,1,2,3].map(function(k){return '<rect x="'+(k*sg).toFixed(1)+'" y="0" width="'+sg.toFixed(1)+'" height="9" class="'+(k%2?'sw1':'sw0')+'"/>';}).join('')
+      +'<text class="mt" x="0" y="28" text-anchor="middle">0</text><text class="mt" x="'+(sp/2).toFixed(1)+'" y="28" text-anchor="middle">'+nice/2+'</text><text class="mt" x="'+sp.toFixed(1)+'" y="28" text-anchor="middle">'+nice+' m</text></g>';
+    g.innerHTML=h;applyZ();
+  }
+  function applyZ(){var s=IS.z,e=$('iscene');if(e)e.setAttribute('transform','translate('+(385*(1-s)+IS.px)+','+(430*(1-s)+IS.py)+') scale('+s+')');}
+  function panelI(){
+    if(!D)return;
+    var fs=fstate(),n=D.n,per=IS.met==='area'?D.area:D.area*(D.H/n),unit=IS.met==='area'?'m²':'m³',tot=per*n,cl=0,i;
+    fs.forEach(function(f){cl+=per*f.pct/100;});
+    var pct=tot?cl/tot*100:0;
+    $('i-big').textContent=Math.round(pct)+'% cleared';
+    $('i-ro').innerHTML=rows([['Cleared',Math.round(cl).toLocaleString()+' '+unit],['Remaining',Math.round(tot-cl).toLocaleString()+' '+unit],['Total',Math.round(tot).toLocaleString()+' '+unit]].map(function(r){return '<calcite-list-item label="'+r[0]+'"><span slot="content-end">'+r[1]+'</span></calcite-list-item>';}));
+    $('i-fl').innerHTML=fs.slice().reverse().map(function(f){var col=f.status==='cleared'?'#388e3c':f.status==='ongoing'?'#f57c00':'#9e9e9e';
+      return '<div class="fr2"><span class="fn2">'+f.id+'</span><div class="fb"><div style="width:'+f.pct+'%;background:'+col+'"></div></div><span class="fs2">'+(f.status==='cleared'?'Cleared':f.status==='ongoing'?Math.round(f.pct)+'%':'Pending')+'</span></div>';}).join('');
+    $('u-isl').disabled=(IS.src==='act'&&!!EB.getFloors&&!!EB.getFloors(n));
+    if(IS.src!=='act')$('u-isl').value=IS.prog;
+  }
+  function refreshI(){if(!D)return;var act=EB.getFloors?EB.getFloors(D.n):null;Array.prototype.forEach.call($('u-isrc').querySelectorAll('calcite-segmented-control-item'),function(i){if(i.getAttribute('value')==='act'){if(act)i.removeAttribute('disabled');else i.setAttribute('disabled','');}});
+    if(!act&&IS.src==='act'){IS.src='sim';setSeg('u-isrc','sim');}
+    if(IS.vis){drawI();panelI();}}
+  EB.inspect=function(d){var first=!D||D.id!==d.id;D=d;if(first){IS.z=1;IS.px=0;IS.py=0;IS.prog=0;var act=EB.getFloors?EB.getFloors(d.n):null;IS.src=act?'act':'sim';setSeg('u-isrc',IS.src);}refreshI();};
+  EB.inspectRefresh=function(){if(D&&EB.getFloors&&EB.getFloors(D.n)&&IS.src==='sim'&&IS.prog===0){IS.src='act';setSeg('u-isrc','act');}refreshI();};
+  function setView(v){
+    IS.vis=v==='insp';$('insp').hidden=!IS.vis;$('ep').style.display=IS.vis?'none':'';
+    if(IS.vis){var tt=document.querySelectorAll('calcite-tab-title')[3];if(tt)tt.click();}
+    if(IS.vis){refreshI();}else if(EB.setTilt)EB.setTilt(v==='top'?0:62);
+  }
+  CP.then(function(){
+    var tip=$('itip'),sv=$('isvg');
+    function on(id,ev,fn){$(id).addEventListener(ev,fn);}
+    on('u-v','calciteSegmentedControlChange',function(e){setView(e.target.value);});
+    on('u-isrc','calciteSegmentedControlChange',function(e){IS.src=e.target.value;refreshI();});
+    on('u-imet','calciteSegmentedControlChange',function(e){IS.met=e.target.value;panelI();});
+    on('u-isl','calciteSliderInput',function(e){IS.prog=+e.target.value;IS.src='sim';setSeg('u-isrc','sim');refreshI();});
+    on('iz-in','click',function(){IS.z=Math.min(IS.z*1.5,3);applyZ();});on('iz-out','click',function(){IS.z=Math.max(IS.z/1.5,1);if(IS.z===1){IS.px=0;IS.py=0;}applyZ();});on('iz-rs','click',function(){IS.z=1;IS.px=0;IS.py=0;applyZ();});
+    sv.addEventListener('wheel',function(e){var r=sv.getBoundingClientRect();if((e.clientX-r.left)/r.width>0.47)return;e.preventDefault();IS.z=e.deltaY<0?Math.min(IS.z*1.15,3):Math.max(IS.z/1.15,1);if(IS.z===1){IS.px=0;IS.py=0;}applyZ();},{passive:false});
+    sv.addEventListener('mousedown',function(e){var r=sv.getBoundingClientRect();if(IS.z<=1||(e.clientX-r.left)/r.width>0.47)return;IS.drag=[e.clientX,e.clientY];});
+    window.addEventListener('mouseup',function(){IS.drag=null;});
+    sv.addEventListener('mousemove',function(e){
+      if(IS.drag){var r=sv.getBoundingClientRect();IS.px+=(e.clientX-IS.drag[0])*(1650/r.width);IS.py+=(e.clientY-IS.drag[1])*(800/r.height);IS.drag=[e.clientX,e.clientY];applyZ();}
+      var t=e.target.closest&&e.target.closest('[data-tip]');
+      if(t){var r2=$('insp').getBoundingClientRect();tip.textContent=t.getAttribute('data-tip');tip.style.left=(e.clientX-r2.left)+'px';tip.style.top=(e.clientY-r2.top)+'px';tip.style.opacity='1';}else tip.style.opacity='0';
+    });
+    sv.addEventListener('mouseleave',function(){tip.style.opacity='0';});
+  });
   if(typeof window.require!=='function'){fail('The ArcGIS Maps SDK could not be loaded. Check your internet connection.');return;}
   window.require(['esri/Map','esri/views/SceneView','esri/Basemap','esri/layers/TileLayer','esri/layers/GraphicsLayer','esri/Graphic','esri/layers/FeatureLayer'],function(EsriMap,SceneView,Basemap,TileLayer,GraphicsLayer,Graphic,FeatureLayer){
     var SR={wkid:4326};
@@ -6111,43 +6232,36 @@ function bimFrame(){
       view.goTo({target:solid.graphics.toArray().concat(rub.graphics.toArray(),eol.graphics.toArray()),tilt:62,heading:25}).catch(function(){});
     };
     var sk=new GraphicsLayer({title:'Sketch'});view.map.add(sk);
-    var wrap=document.createElement('div');wrap.style.cssText='position:absolute;top:8px;left:8px;right:70px;z-index:5;pointer-events:none;display:flex;flex-direction:column;gap:6px';
-    var bar=document.createElement('div');bar.style.cssText='display:flex;flex-wrap:wrap;gap:4px;pointer-events:auto';
-    var panel=document.createElement('div');panel.className='esri-widget';panel.style.cssText='display:none;width:340px;max-width:100%;max-height:calc(100vh - 110px);overflow:auto;pointer-events:auto;padding:8px;box-sizing:border-box';
-    wrap.appendChild(bar);wrap.appendChild(panel);document.body.appendChild(wrap);
     function S(W,b,o,x){o.w=new W(Object.assign({view:view,container:b},x||{}));o.ok=1;return o.w;}
     function VM(o){o.start=function(){o.w.viewModel.start();};o.clear=function(){o.w.viewModel.clear();};o.start();}
     var TOOLS=[
-      ['Slice','esri/widgets/Slice',function(W,b,o){S(W,b,o);o.clear=function(){o.w.viewModel.clear();};}],
-      ['Measure line','esri/widgets/DirectLineMeasurement3D',function(W,b,o){S(W,b,o);VM(o);}],
-      ['Measure area','esri/widgets/AreaMeasurement3D',function(W,b,o){S(W,b,o);VM(o);}],
-      ['Daylight','esri/widgets/Daylight',function(W,b,o){S(W,b,o);}],
-      ['Shadow cast','esri/widgets/ShadowCast',function(W,b,o){S(W,b,o);}],
-      ['Line of sight','esri/widgets/LineOfSight',function(W,b,o){S(W,b,o);VM(o);}],
-      ['Layers','esri/widgets/LayerList',function(W,b,o){S(W,b,o);}],
-      ['Legend','esri/widgets/Legend',function(W,b,o){S(W,b,o);}],
-      ['Basemaps','esri/widgets/BasemapGallery',function(W,b,o){S(W,b,o);}],
-      ['Search','esri/widgets/Search',function(W,b,o){S(W,b,o);}],
-      ['Coordinates','esri/widgets/CoordinateConversion',function(W,b,o){S(W,b,o);}],
-      ['Elevation profile','esri/widgets/ElevationProfile',function(W,b,o){S(W,b,o);}],
-      ['Sketch','esri/widgets/Sketch',function(W,b,o){S(W,b,o,{layer:sk,creationMode:'update'});}],
-      ['Bookmarks','esri/widgets/Bookmarks',function(W,b,o){S(W,b,o,{editingEnabled:true});}],
-      ['Print','esri/widgets/Print',function(W,b,o){S(W,b,o,{printServiceUrl:'https://utility.arcgisonline.com/arcgis/rest/services/Utilities/PrintingTools/GPServer/Export%20Web%20Map%20Task'});}]
+      ['Slice','slice','esri/widgets/Slice',function(W,b,o){S(W,b,o);o.clear=function(){o.w.viewModel.clear();};}],
+      ['Measure line','measure-line','esri/widgets/DirectLineMeasurement3D',function(W,b,o){S(W,b,o);VM(o);}],
+      ['Measure area','measure-area','esri/widgets/AreaMeasurement3D',function(W,b,o){S(W,b,o);VM(o);}],
+      ['Layers','layers','esri/widgets/LayerList',function(W,b,o){S(W,b,o);}],
+      ['Legend','legend','esri/widgets/Legend',function(W,b,o){S(W,b,o);}],
+      ['Basemaps','basemap','esri/widgets/BasemapGallery',function(W,b,o){S(W,b,o);}],
+      ['Sketch','pencil','esri/widgets/Sketch',function(W,b,o){S(W,b,o,{layer:sk,creationMode:'update'});}]
     ];
-    var cache={},act=null,btns={};
-    function paint(){Object.keys(btns).forEach(function(k){btns[k].style.background=k===act?'#005e95':'#0079c1';});}
+    var tp=$('tp'),ab=$('ab'),ep=$('ep'),cache={},act=null;
+    var GR=[['Slice','Measure line','Measure area'],['Layers','Legend','Basemaps'],['Sketch']],TI={};
+    TOOLS.forEach(function(t,i){TI[t[0]]=i;});
+    ab.innerHTML=GR.map(function(g){return '<calcite-action-group>'+g.map(function(n){var t=TOOLS[TI[n]];return '<calcite-action id="ta'+TI[n]+'" text="'+t[0]+'" icon="'+t[1]+'" data-t="'+t[0]+'"></calcite-action>';}).join('')+'</calcite-action-group>';}).join('');
+    TOOLS.forEach(function(t,i){var tt=document.createElement('calcite-tooltip');tt.setAttribute('reference-element','ta'+i);tt.setAttribute('placement','left');tt.textContent=t[0];document.body.appendChild(tt);});
+    function mark(){Array.prototype.forEach.call(ab.querySelectorAll('calcite-action'),function(a){a.active=a.getAttribute('data-t')===act;});}
+    function closeTool(){if(act&&cache[act]){cache[act].box.hidden=true;try{cache[act].clear&&cache[act].clear();}catch(e){}}act=null;tp.heading='';ep.collapsed=true;mark();}
     function openTool(t){
-      if(act&&cache[act]){cache[act].box.style.display='none';try{cache[act].clear&&cache[act].clear();}catch(e){}}
-      if(act===t[0]){act=null;panel.style.display='none';paint();return;}
-      act=t[0];panel.style.display='block';paint();
+      var again=act===t[0];closeTool();if(again)return;
+      act=t[0];tp.heading=t[0];ep.collapsed=false;mark();
       var o=cache[act];
-      if(o){o.box.style.display='block';try{o.start&&o.start();}catch(e){}return;}
-      var box=document.createElement('div');panel.appendChild(box);o=cache[act]={box:box};
+      if(o){o.box.hidden=false;try{o.start&&o.start();}catch(e){}return;}
+      var box=document.createElement('div');box.style.padding='8px';tp.appendChild(box);o=cache[act]={box:box};
       box.textContent='Loading...';
-      window.require([t[1]],function(W){box.textContent='';try{t[2](W,box,o);}catch(e){box.textContent=t[0]+' could not start: '+e.message;}});
+      window.require([t[2]],function(W){box.textContent='';try{t[3](W,box,o);}catch(e){box.textContent=t[0]+' could not start: '+e.message;}});
       setTimeout(function(){if(!o.ok&&box.textContent==='Loading...')box.textContent=t[0]+' is not available in this SDK version.';},8000);
     }
-    TOOLS.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t[0];b.style.cssText='background:#0079c1;color:#fff;border:0;padding:5px 8px;font:12px Arial;cursor:pointer;margin:0';b.onclick=function(){openTool(t);};btns[t[0]]=b;bar.appendChild(b);});
+    ab.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('calcite-action');if(!a)return;TOOLS.forEach(function(t){if(t[0]===a.getAttribute('data-t'))openTool(t);});});
+    tp.addEventListener('calcitePanelClose',closeTool);
     [['esri/widgets/Zoom'],['esri/widgets/Compass'],['esri/widgets/NavigationToggle'],['esri/widgets/Home'],['esri/widgets/Fullscreen'],['esri/widgets/ScaleBar',{unit:'metric'}]].forEach(function(m){
       window.require([m[0]],function(W){try{view.ui.add(new W(Object.assign({view:view},m[1]||{})),m[0].indexOf('ScaleBar')>0?'bottom-left':'top-right');}catch(e){}});
     });
@@ -6188,9 +6302,9 @@ function bimFrame(){
         if(!W||l===W){lg[sv]=(lg[sv]||0)+1;if(!S||sv===S)tot++;}
       });
       var weeks=Object.keys(wk).sort().reverse();
-      try{window.parent.bimProgress({total:tot,filtered:!!f.bld,idField:f.bld&&f.bld.name,weekField:f.week&&f.week.name,statusField:f.status&&f.status.name,progField:f.prog&&f.prog.name,floorField:f.floor&&f.floor.name,weeks:weeks,statuses:Object.keys(lg).sort(),selW:W,selS:S,
+      var info=({total:tot,filtered:!!f.bld,idField:f.bld&&f.bld.name,weekField:f.week&&f.week.name,statusField:f.status&&f.status.name,progField:f.prog&&f.prog.name,floorField:f.floor&&f.floor.name,weeks:weeks,statuses:Object.keys(lg).sort(),selW:W,selS:S,
         legend:Object.keys(lg).sort().map(function(k){return [k,hex(colorOf(k)),lg[k]];}),
-        weekRows:weeks.slice(0,12).map(function(k){var e=wk[k];return [k,e.n,e.c?e.s/e.c:null];})});}catch(x){}
+        weekRows:weeks.slice(0,12).map(function(k){var e=wk[k];return [k,e.n,e.c?e.s/e.c:null];})});EB.ui.progress(info);try{window.parent.bimProgress(info);}catch(x){}
     }
     EB.progressGeom=function(fh,H){P.fh=fh;P.H=H;style();};
     EB.filterProgress=function(w,s){P.selW=w;P.selS=s;if(P.L)P.L.definitionExpression=where(w,s);send();};
@@ -6200,7 +6314,7 @@ function bimFrame(){
       if(!url)return;
       P.bid=bid;P.rows=[];P.f={};P.cols={};P.pi=0;
       var tok='';try{tok=window.parent.TOKEN||'';}catch(e){}
-      function err(e){try{window.parent.bimProgress({error:(e&&e.message)||String(e)});}catch(x){}}
+      function err(e){var o={error:(e&&e.message)||String(e)};EB.ui.progress(o);try{window.parent.bimProgress(o);}catch(x){}}
       try{
         var L=P.L=new FeatureLayer({url:url,title:'Weekly progress',outFields:['*'],customParameters:tok?{token:tok}:undefined});
         view.map.add(L);
@@ -6226,10 +6340,74 @@ function bimFrame(){
         }).catch(err);
       }catch(e){err(e);}
     };
+    function cls(b){var s=String(b.st).toLowerCase(),st;
+      if(/not\s*clear|unclear|pend|plan|sched|open|todo|^pen$|^req/.test(s))st='pending';
+      else if(/clear|releas|^rel$|^clr$|complet|done|^cmp/.test(s))st='cleared';
+      else if(/progress|ongoing|^inp$|active|under|partial/.test(s))st='ongoing';
+      else st='pending';
+      return {status:st,pct:st==='cleared'?100:st==='ongoing'?(b.pg!=null&&b.pg>=0&&b.pg<=100?b.pg:50):0,label:b.st};}
+    EB.getFloors=function(n){
+      var f=P.f;if(!P.L||!f.floor||!f.status||!P.rows.length)return null;
+      var best={},out=[],any=false,i;
+      P.rows.forEach(function(a){var v=a[f.floor.name];if(v==null)return;var k=Math.round(+v-P.base);if(k<0||k>=n)return;var lab=wkLabel(a);if(P.selW&&lab!==P.selW)return;
+        var c=best[k];if(!c||lab>c.lab)best[k]={lab:lab,st:String(a[f.status.name]),pg:f.prog&&a[f.prog.name]!=null?+a[f.prog.name]:null};});
+      for(i=0;i<n;i++){if(best[i]){any=true;out.push(cls(best[i]));}else out.push({status:'pending',pct:0,label:'No record'});}
+      return any?out:null;
+    };
+    EB.setTilt=function(t){try{view.goTo({tilt:t},{duration:600}).catch(function(){});}catch(e){}};
     view.when(function(){EB.ready=true;});
   });
 }
-const DOC='<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/dark/main.css"><style>html,body,#v{margin:0;height:100%;background:#2b2b2a}</style><scr'+'ipt src="https://js.arcgis.com/4.34/"></scr'+'ipt></head><body><div id="v"></div><scr'+'ipt>('+bimFrame.toString()+')();</scr'+'ipt></body></html>';
+const SHELL=`<calcite-shell>
+<calcite-navigation slot="header">
+<calcite-navigation-logo slot="logo" id="u-title" heading="BIM model" description="No building selected"></calcite-navigation-logo>
+<div slot="content-end" class="hd-end">
+<calcite-select id="u-b" label="Building" scale="s" width="auto"></calcite-select>
+<calcite-button id="u-ifc" scale="s" appearance="outline-fill" icon-start="download">Export IFC</calcite-button>
+<calcite-button id="u-pdf" scale="s" icon-start="file-pdf">Export PDF report</calcite-button>
+<calcite-action id="u-x" scale="s" icon="x" text="Close"></calcite-action>
+</div>
+</calcite-navigation>
+<calcite-shell-panel slot="panel-start" width="m" style="--calcite-shell-panel-width:340px;--calcite-shell-panel-max-width:340px;--calcite-shell-panel-min-width:340px">
+<calcite-panel>
+<calcite-tabs scale="s" layout="center">
+<calcite-tab-nav slot="title-group">
+<calcite-tab-title selected>Summary</calcite-tab-title><calcite-tab-title>Model</calcite-tab-title><calcite-tab-title>Weekly</calcite-tab-title><calcite-tab-title>Clearance</calcite-tab-title>
+</calcite-tab-nav>
+<calcite-tab selected><div class="pad" id="u-info"></div></calcite-tab>
+<calcite-tab><div class="pad">
+<div class="sec">3D view</div>
+<calcite-segmented-control id="u-m" scale="s" width="full"><calcite-segmented-control-item value="cmp" checked>Compare</calcite-segmented-control-item><calcite-segmented-control-item value="now">Current</calcite-segmented-control-item><calcite-segmented-control-item value="orig">Original</calcite-segmented-control-item></calcite-segmented-control>
+<calcite-label scale="s">Storeys<calcite-input-number id="u-n" scale="s" integer min="1" max="60" value="1"></calcite-input-number></calcite-label>
+<div class="sec">Show on model</div>
+<calcite-label layout="inline-space-between" scale="s">Related rubble<calcite-switch id="u-r" checked></calcite-switch></calcite-label>
+<calcite-label layout="inline-space-between" scale="s">Related EO items<calcite-switch id="u-e" checked></calcite-switch></calcite-label>
+<calcite-label layout="inline-space-between" scale="s">EO hazard radius<calcite-switch id="u-hz"></calcite-switch></calcite-label>
+<div class="sec">IFC export</div>
+<calcite-label scale="s">Height used for the IFC file<calcite-segmented-control id="u-s" scale="s" width="full"><calcite-segmented-control-item value="now" checked>Current</calcite-segmented-control-item><calcite-segmented-control-item value="orig">Original</calcite-segmented-control-item></calcite-segmented-control></calcite-label>
+</div></calcite-tab>
+<calcite-tab><div class="pad" id="u-pr"></div></calcite-tab>
+<calcite-tab><div class="pad">
+<div class="sec">Clearance progress</div><div id="i-big">0% cleared</div>
+<calcite-segmented-control id="u-isrc" scale="s" width="full"><calcite-segmented-control-item value="act">Tracker</calcite-segmented-control-item><calcite-segmented-control-item value="sim" checked>Simulate</calcite-segmented-control-item></calcite-segmented-control>
+<calcite-label scale="s">Progress<calcite-slider id="u-isl" min="0" max="100" value="0" step="1" label-handles></calcite-slider></calcite-label>
+<calcite-segmented-control id="u-imet" scale="s" width="full"><calcite-segmented-control-item value="area" checked>Area (m²)</calcite-segmented-control-item><calcite-segmented-control-item value="volume">Volume (m³)</calcite-segmented-control-item></calcite-segmented-control>
+<div id="i-ro"></div><div class="sec">Floors</div><div id="i-fl"></div>
+</div></calcite-tab>
+</calcite-tabs>
+</calcite-panel>
+</calcite-shell-panel>
+<calcite-shell-panel slot="panel-end" id="ep" width="m" collapsed resizable><calcite-action-bar slot="action-bar" id="ab" expand-disabled></calcite-action-bar><calcite-panel id="tp" closable></calcite-panel></calcite-shell-panel>
+<div id="stage"><div id="v"></div>
+<div id="insp" hidden>
+<svg id="isvg" viewBox="0 0 1650 800" preserveAspectRatio="xMidYMid meet"></svg>
+<div id="izoom"><calcite-action-group layout="vertical" scale="s"><calcite-action id="iz-in" icon="plus" text="Zoom in" scale="s"></calcite-action><calcite-action id="iz-out" icon="minus" text="Zoom out" scale="s"></calcite-action><calcite-action id="iz-rs" icon="home" text="Reset zoom" scale="s"></calcite-action></calcite-action-group></div>
+<div id="ilg"><span><i style="background:rgba(76,175,80,.7)"></i>Cleared</span><span><i style="background:rgba(255,152,0,.7)"></i>Ongoing</span><span><i style="background:rgba(160,160,160,.5)"></i>Pending</span><span><i style="background:#d32f2f;border-radius:50%"></i>EO item</span><span><i style="background:#8d6e63"></i>Rubble</span></div>
+<div id="itip"></div></div>
+<div id="vsw"><calcite-segmented-control id="u-v" scale="s"><calcite-segmented-control-item value="map" checked>Oblique</calcite-segmented-control-item><calcite-segmented-control-item value="top">Top-down</calcite-segmented-control-item><calcite-segmented-control-item value="insp">Inspection</calcite-segmented-control-item></calcite-segmented-control></div></div></calcite-shell>
+`;
+const mkDoc=()=>{const d=document.body.classList.contains('calcite-mode-dark'),V='3.3.3';
+return '<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/'+(d?'dark':'light')+'/main.css"><link rel="stylesheet" href="https://js.arcgis.com/calcite-components/'+V+'/calcite.css"><style>:root,body{--calcite-font-family:Arial;--calcite-sans-family:Arial}html,body{margin:0;height:100%}#stage{position:relative;width:100%;height:100%}#v{position:absolute;inset:0}#insp{position:absolute;inset:0;background:var(--calcite-color-foreground-1);z-index:10}#insp[hidden]{display:none}#isvg{width:100%;height:100%;display:block}#vsw{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:20;background:var(--calcite-color-foreground-1);box-shadow:0 1px 4px rgba(0,0,0,.25)}#izoom{position:absolute;top:12px;right:12px;z-index:20;background:var(--calcite-color-foreground-1);box-shadow:0 1px 4px rgba(0,0,0,.25)}#i-big{font-size:var(--calcite-font-size-3);font-weight:var(--calcite-font-weight-medium);color:var(--calcite-color-text-1)}#ilg{position:absolute;right:12px;bottom:12px;z-index:20;display:flex;gap:14px;align-items:center;padding:6px 12px;background:var(--calcite-color-foreground-1);box-shadow:0 1px 4px rgba(0,0,0,.25);font-size:12px;color:var(--calcite-color-text-2)}#ilg i{display:inline-block;width:12px;height:12px;margin-inline-end:6px;vertical-align:middle;border:1px solid var(--calcite-color-border-1)}#itip{position:absolute;pointer-events:none;opacity:0;z-index:30;transform:translate(-50%,-130%);white-space:nowrap;padding:6px 10px;font-size:13px;background:var(--calcite-color-foreground-1);color:var(--calcite-color-text-1);border:1px solid var(--calcite-color-border-1);box-shadow:0 1px 4px rgba(0,0,0,.25)}.fr2{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--calcite-color-text-1)}.fn2{min-width:28px;font-weight:600}.fb{flex:1;height:6px;border-radius:3px;background:var(--calcite-color-foreground-3);overflow:hidden}.fb div{height:100%}.fs2{min-width:56px;text-align:end;color:var(--calcite-color-text-3)}#isvg text{font-family:Arial,sans-serif;fill:var(--calcite-color-text-1)}#isvg .gs{fill:var(--calcite-color-foreground-2)}#isvg .fr{fill:none;stroke:var(--calcite-color-border-2);stroke-width:2}#isvg .gl{stroke:var(--calcite-color-border-3)}#isvg .fl{stroke:var(--calcite-color-text-2);stroke-width:1.2;stroke-linejoin:round}#isvg .fl.cleared{fill:rgba(76,175,80,.55)}#isvg .fl.ongoing{fill:rgba(255,152,0,.5)}#isvg .fl.pending{fill:rgba(160,160,160,.22)}#isvg .rf{fill:var(--calcite-color-foreground-3);stroke:var(--calcite-color-text-2);stroke-width:1.2}#isvg .fn{font-size:17px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--calcite-color-foreground-1);stroke-width:5px}#isvg .rb{fill:#d7ccc8;stroke:#5d4037;stroke-width:1.2}#isvg .rb2{fill:#bcaaa4;stroke:#5d4037;stroke-width:1.2}#isvg .rl{stroke:#5d4037;opacity:.6}#isvg .eo{fill:#d32f2f;animation:ip 1s infinite alternate}#isvg .el{font-size:15px;font-weight:700;fill:#d32f2f}#isvg .dr{stroke:#d32f2f;stroke-dasharray:4 3}#isvg .ax{stroke-width:2.5;fill:none}#isvg .al{font-size:17px;font-weight:700}#isvg .mt{font-size:16px;font-weight:700}#isvg .bg{fill:var(--calcite-color-foreground-1);stroke:var(--calcite-color-text-2);stroke-width:2}#isvg .pj{stroke:var(--calcite-color-text-3);stroke-dasharray:6 4;opacity:.7}#isvg .na{fill:var(--calcite-color-foreground-1);stroke:var(--calcite-color-text-2)}#isvg .nf{fill:var(--calcite-color-text-1)}#isvg .sw0{fill:var(--calcite-color-text-1)}#isvg .sw1{fill:var(--calcite-color-foreground-1);stroke:var(--calcite-color-text-1)}#isvg .tp{cursor:crosshair}@keyframes ip{from{opacity:.45}to{opacity:1}}@media (prefers-reduced-motion:reduce){#isvg .eo{animation:none}}.hd-end{display:flex;align-items:center;gap:8px;padding-inline-end:12px}.pad{padding:var(--calcite-spacing-lg);display:grid;gap:var(--calcite-spacing-md);align-content:start}.sec{font-size:var(--calcite-font-size--2);font-weight:var(--calcite-font-weight-medium);color:var(--calcite-color-text-3);text-transform:uppercase;letter-spacing:.06em;margin-top:var(--calcite-spacing-sm)}.sec:first-child{margin-top:0}.hb{display:grid;gap:4px}.hr{display:flex;justify-content:space-between;font-size:13px;color:var(--calcite-color-text-2)}.hr strong{color:var(--calcite-color-text-1)}.bar{height:8px;border-radius:4px;background:var(--calcite-color-foreground-3);overflow:hidden}.fill{height:100%;border-radius:4px}.f1{background:var(--calcite-color-border-1)}.f2{background:var(--calcite-color-brand)}.sw{display:inline-block;width:12px;height:12px;border-radius:2px}calcite-tab-nav{position:sticky;top:0;z-index:2;background:var(--calcite-color-foreground-1)}</style><scr'+'ipt type="module" src="https://js.arcgis.com/calcite-components/'+V+'/calcite.esm.js"></scr'+'ipt><scr'+'ipt src="https://js.arcgis.com/4.34/"></scr'+'ipt></head><body class="calcite-mode-'+(d?'dark':'light')+'">'+SHELL+'<scr'+'ipt>('+bimFrame.toString()+')();</scr'+'ipt></body></html>';};
 const cw=r=>{r=r.map(p=>[p[0],p[1]]);let A=0;r.forEach((p,i)=>{const q=r[(i+1)%r.length];A+=p[0]*q[1]-q[0]*p[1];});if(A>0)r.reverse();const a=r[0],z=r[r.length-1];if(a[0]!==z[0]||a[1]!==z[1])r.push([a[0],a[1]]);return r;};
 const hex=h=>{const n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255];};
 const EOCOL={CON:'#d4453a',SUS:'#f59e0b',DES:'#9e9e9e'};
@@ -6255,9 +6433,10 @@ function heights(){return {now:cur.now,orig:cur.orig};}
 function render(){
   if(!cur)return;
   const n=nfld(),h=heights(),d=h.orig>0&&h.now>=0?h.orig-h.now:null,f=v=>v>0?v.toFixed(1)+' m':'not in data';
-  el('bs-info').innerHTML='<tr><td>Original height</td><td><b>'+f(h.orig)+'</b></td></tr><tr><td>Current height</td><td><b>'+f(h.now)+'</b></td></tr>'
-   +'<tr><td>Height lost</td><td><b>'+(d!==null?d.toFixed(1)+' m ('+Math.round(d/h.orig*100)+'%)':'-')+'</b></td></tr>'
-   +'<tr><td>Storeys</td><td><b>'+n+'</b></td></tr><tr><td>Footprint</td><td><b>'+Math.round(cur.area)+' m²</b></td></tr><tr><td>Related rubble</td><td><b>'+cur.rel.ru.length+' ('+Math.round(cur.rel.ru.reduce((s,o)=>s+(+o.x.volume_m3||0),0)).toLocaleString()+' m³)</b></td></tr><tr><td>Related EO items</td><td><b>'+cur.rel.eo.length+' ('+cur.rel.eo.filter(e=>e.uxo_status_code!=='DES').length+' live)</b></td></tr><tr><td>Damage code</td><td><b>'+esc(String(cur.u.damage_code||'-'))+'</b></td></tr>';
+  ui('info',{orig:h.orig,now:h.now,rows:[['Storeys',String(n)],['Footprint',Math.round(cur.area)+' m²'],['Damage',String(cur.u.damage_level||cur.u.damage_code||'-'),'chip'],['Clearance status',String(cur.u.clearance_status||cur.u.clearance_status_code||'-'),'chip'],
+    ['Related rubble',cur.rel.ru.length+' ('+Math.round(cur.rel.ru.reduce((s,o)=>s+(+o.x.volume_m3||0),0)).toLocaleString()+' m³)'],['Related EO items',cur.rel.eo.length+' ('+cur.rel.eo.filter(e=>e.uxo_status_code!=='DES').length+' live)']]});
+  ui('title',cur.u.building_id+(cur.u.building_type?' · '+cur.u.building_type:''));
+  try{const w0=frame.contentWindow;if(w0&&w0.EB&&w0.EB.inspect)w0.EB.inspect(inspectData());}catch(e){}
   const w=frame.contentWindow;
   if(!(w&&w.EB&&w.EB.ready))return;
   const so=el('bs-r').checked,se=el('bs-e').checked;
@@ -6267,20 +6446,13 @@ function render(){
   const Hm=h.now||h.orig||n*3.2;try{w.EB.progressGeom(Hm/n,Hm);}catch(e){}
 }
 let PR=null;
-window.bimProgress=function(i){
-  PR=i;const b=el('bs-pr');
-  if(i.error){b.textContent='Progress layer failed: '+i.error;return;}
-  const opt=(a,sel,all)=>'<option value=""'+(sel?'':' selected')+'>'+all+'</option>'+a.map(x=>'<option'+(x===sel?' selected':'')+'>'+esc(String(x))+'</option>').join('');
-  b.innerHTML=''
-   +(i.weekField?'<label>Week<select id="bs-pw">'+opt(i.weeks,i.selW,'All weeks')+'</select></label>':'')
-   +(i.statusField?'<label>Clearance status<select id="bs-ps">'+opt(i.statuses,i.selS,'All statuses')+'</select></label>':'<small>No clearance status field in the layer.</small>')
-   +'<div><b>'+i.total+'</b> records shown'+(i.filtered?' for this building':' (no building id field, all buildings)')+'</div>'
-   +i.legend.map(l=>'<div><span style="display:inline-block;width:12px;height:12px;margin-right:6px;background:'+l[1]+'"></span>'+esc(l[0])+': '+l[2]+'</div>').join('')
-   +'<table>'+i.weekRows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+r[1]+(r[2]!==null?' / avg '+r[2].toFixed(0):'')+'</td></tr>').join('')+'</table>'
-   +'<small>'+(i.floorField?'Drawn at floor level using '+esc(i.floorField)+'.':'No floor field found: drawn as a cap on the roof.')+'</small>';
-  const go=()=>{const w=frame.contentWindow;if(w&&w.EB)w.EB.filterProgress(el('bs-pw')?el('bs-pw').value:'',el('bs-ps')?el('bs-ps').value:'');};
-  if(el('bs-pw'))el('bs-pw').onchange=go;if(el('bs-ps'))el('bs-ps').onchange=go;
-};
+window.bimProgress=function(i){PR=i;};
+function inspectData(){
+  const n=nfld(),Hm=cur.now||cur.orig||n*3.2,rub=[],rh={};
+  cur.rel.ru.forEach(o=>{rh[o.x.rubble_id]=o.h;o.x.rings.forEach(r=>{if(r&&r.length>=3)rub.push({id:o.x.rubble_id,ring:r.map(cur.conv),vol:+o.x.volume_m3||0,h:o.h,cont:o.x.contamination_type||''});});});
+  return {id:cur.u.building_id,n:n,H:Hm,orig:cur.orig,area:cur.area,fp:cur.r.map(p=>[p[0],p[1]]),rubble:rub,
+    eos:cur.rel.eo.map(e=>{const c=cur.conv(e.xy);return {id:e.eod_id,x:c[0],y:c[1],z:rh[e.in_feature_id]||0,cls:e.item_class||e.item_class_code||'',st:e.uxo_status_code};})};
+}
 function loadProgress(){
   const w=frame&&frame.contentWindow,u=el('bs-pu').value.trim().replace(/\/FeatureServer\/?$/i,'/FeatureServer/0');el('bs-pu').value=u;
   try{localStorage.setItem('bim-progress-url',u);}catch(e){}
@@ -6298,6 +6470,7 @@ function pick(){
   cur=Object.assign({u,now,orig,rel:related(u)},ring(u));
   el('bs-n').value=Math.max(1,Math.round(u.floors_total||Math.ceil((orig||now||3.2)/3.2)));
   el('bs-s').value=now>0?'now':'orig';
+  ui('form',{n:el('bs-n').value,s:el('bs-s').value,m:el('bs-m').value});
   render();loadProgress();
 }
 function ifc(){
@@ -6426,21 +6599,29 @@ async function report(){
 
 window.openBim=function(id){
   const all=list();
-  el('bs-b').innerHTML=all.map(u=>'<option>'+esc(String(u.building_id))+'</option>').join('');
-  if(id!=null)el('bs-b').value=String(id);
   if(!dlg.open)dlg.showModal();
-  if(!frame){frame=el('bs-f');frame.srcdoc=DOC;waitFrame();}
-  cur=null;el('bs-ifc').disabled=!all.length;
-  if(all.length)pick();else el('bs-info').innerHTML='<tr><td>No building footprints loaded. Load the data first.</td></tr>';
+  const dk=document.body.classList.contains('calcite-mode-dark');
+  if(frame&&frameDark!==dk){const nf=document.createElement('iframe');nf.id='bs-f';nf.title='BIM model';frame.replaceWith(nf);frame=null;}
+  if(!frame){frame=el('bs-f');frameDark=dk;frame.srcdoc=mkDoc();waitFrame();}
+  cur=null;
+  let t=0;const iv=setInterval(()=>{let ok=false;try{ok=frame.contentWindow.EB.uiReady;}catch(e){}
+    if(!ok&&++t<=300)return;clearInterval(iv);
+    const sel=id!=null?id:(all[0]&&all[0].building_id);
+    ui('init',all.map(u=>String(u.building_id)),sel);ui('ifcEnabled',all.length>0);
+    if(all.length){C['bs-b'].value=String(sel);pick();}else ui('info',{orig:0,now:0,rows:[['Status','No building footprints loaded']]});
+  },50);
 };
 el('bs-pu').value='https://ly.imsma-core.org/server/rest/services/Hosted/report_floors_weekly_tracker/FeatureServer/0';
-el('bs-pdf').onclick=report;
-el('bs-open').onclick=()=>openBim();el('bs-x').onclick=()=>dlg.close();
-el('bs-b').onchange=pick;el('bs-m').onchange=el('bs-n').oninput=el('bs-r').onchange=el('bs-e').onchange=el('bs-hz').onchange=render;
-el('bs-ifc').onclick=()=>{if(!cur)return;
+function exportIfc(){if(!cur)return;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ifc()],{type:'application/x-step'}));
   a.download=String(cur.u.building_id).replace(/[^\w.-]/g,'_')+'_'+el('bs-s').value+'.ifc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+window.bimHost={
+  set(k,v){const m={mode:'bs-m',n:'bs-n',ifcSrc:'bs-s'};if(m[k])C[m[k]].value=v;else C['bs-'+k].checked=!!v;render();},
+  building(id){C['bs-b'].value=String(id);pick();},
+  act(a){if(a==='ifc')exportIfc();else if(a==='pdf')report();else dlg.close();}
 };
+el('bs-pu').value='https://ly.imsma-core.org/server/rest/services/Hosted/report_floors_weekly_tracker/FeatureServer/0';
 })();
 </script>
 </body></html>
